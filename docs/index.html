@@ -107,7 +107,7 @@
   record.triple(5*2^1000+1,5,record.pair(1,2)))</code></pre>
 
     <h3>Generate and check mathematical evidence</h3>
-    <p>Ask Numerion to discover an ECPP prime certificate from an input modulus within explicit search budgets, then independently verify the certificate. This demonstrated class-number-one case returns <strong>1</strong> for a verified prime certificate.</p>
+    <p>Ask Numerion to discover an ECPP prime certificate from an input modulus within explicit search budgets, then independently verify the certificate. The catalog supports 97 fundamental discriminants of class numbers one through four. This demonstrated class-number-one case returns <strong>1</strong> for a verified prime certificate.</p>
     <pre><code>W = ecpp.discover_cm_discriminant(
   4701040061,163,128,4,record.triple(24,64,128))
 ecpp.verify_certificate(4701040061,W)</code></pre>
@@ -150,7 +150,7 @@ python tools/list_calc_operations.py ECPP --json</code></pre>
     <h2>Limitations and verification</h2>
     <p>Numerion can exploit proved or discovered structure, but does not claim a shortcut for every calculation. Many capabilities have explicit physical search bounds, supported representations and resource limits. A declined search is not a mathematical impossibility proof.</p>
     <p>Distinctive integrations and benchmark claims are documented with reproducible evidence. Governed work credits, CPU timings, encoded byte sizes and AI token counts are different measurements. Ask your AI to estimate and test savings on your actual project; no fixed token-savings claim applies to everyone.</p>
-    <p>General proof composition, automatic knowledge discovery, wider CM class polynomials, unrestricted nonlinear dynamics and portable exchange are active development areas.</p>
+    <p>General proof composition, automatic knowledge discovery, CM class polynomials beyond degree four, unrestricted nonlinear dynamics and portable exchange are active development areas.</p>
   </section>
 </main>
 </body>

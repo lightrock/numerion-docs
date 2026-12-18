@@ -107,7 +107,7 @@
   record.triple(5*2^1000+1,5,record.pair(1,2)))</code></pre>
 
     <h3>Generate and check mathematical evidence</h3>
-    <p>Ask Numerion to discover an ECPP prime certificate from an input modulus within explicit search budgets, then independently verify the certificate. The catalog supports 97 fundamental discriminants of class numbers one through four. Bounded factor searches can discover useful subgroups hidden inside composite curve-order candidates. Previously verified proof chains can supply reusable interior prime proofs. This demonstrated class-number-one case returns <strong>1</strong> for a verified prime certificate.</p>
+    <p>Ask Numerion to discover an ECPP prime certificate from an input modulus within explicit search budgets, then independently verify the certificate. The catalog supports 97 fundamental discriminants of class numbers one through four. Bounded factor searches can discover useful subgroups hidden inside composite curve-order candidates. Shared modular roots, quadratic norms and smooth-part extraction also support general number-theory research; ECPP reuses them directly. Previously verified proof chains can supply reusable interior prime proofs. This demonstrated class-number-one case returns <strong>1</strong> for a verified prime certificate.</p>
     <pre><code>W = ecpp.discover_cm_discriminant(
   4701040061,163,128,4,record.triple(24,64,128))
 ecpp.verify_certificate(4701040061,W)</code></pre>

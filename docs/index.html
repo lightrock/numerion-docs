@@ -112,6 +112,11 @@
   4701040061,163,128,4,record.triple(24,64,128))
 ecpp.verify_certificate(4701040061,W)</code></pre>
 
+    <h3>Discover exact invariants with certified complex arithmetic</h3>
+    <p>Native complex arithmetic encloses results in exact rational rectangles, including exponential, trigonometric and polynomial expressions. Certified modular forms and exact quadratic class groups can generate previously unshipped Hilbert and smaller gamma2 invariant polynomials, or class-group coset resolvents, by isolating their integral coefficients. The same reusable mathematics supports general research without handwritten floating-point code.</p>
+    <pre><code>H = number_theory.cm_generate_hilbert(87,256,1024)
+R = number_theory.cm_generate_resolvent(56,2,1,256,1024)</code></pre>
+
     <h3>Combine ordinary algebraic operations</h3>
     <p>Rational polynomial expressions use coefficient vectors, lowest degree first. This computes the resultant of x²−2 and x−3, returning <strong>7</strong>. Results can feed other expressions, exact observations and iteration. Modular polynomial products can reuse the exact integer multiplication engine through carry-free coefficient packing. Formal-series reciprocals, fast division and recursive GCD transformations are available through the same calculator interface.</p>
     <pre><code>polynomial.rational.resultant(
@@ -150,7 +155,7 @@ python tools/list_calc_operations.py ECPP --json</code></pre>
     <h2>Limitations and verification</h2>
     <p>Numerion can exploit proved or discovered structure, but does not claim a shortcut for every calculation. Many capabilities have explicit physical search bounds, supported representations and resource limits. A declined search is not a mathematical impossibility proof.</p>
     <p>Distinctive integrations and benchmark claims are documented with reproducible evidence. Governed work credits, CPU timings, encoded byte sizes and AI token counts are different measurements. Ask your AI to estimate and test savings on your actual project; no fixed token-savings claim applies to everyone.</p>
-    <p>General proof composition, automatic knowledge discovery, wider class invariant catalogs and general native on-demand class-field tower construction, unrestricted nonlinear dynamics and portable exchange are active development areas.</p>
+    <p>General proof composition, automatic knowledge discovery, native relative class-field edge and Weber invariant generation, unrestricted nonlinear dynamics and portable exchange are active development areas.</p>
   </section>
 </main>
 </body>

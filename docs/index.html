@@ -39,6 +39,7 @@
     <p class="lead">Exact mathematics for AI, from everyday calculations to values too large to write out.</p>
     <nav aria-label="Documentation sections">
       <a href="#start">Get started</a>
+      <a href="#math2">Math 2.0</a>
       <a href="#capabilities">Mathematics</a>
       <a href="#examples">Examples</a>
       <a href="#architecture">How it works</a>
@@ -52,6 +53,27 @@
     <p>You do not need to learn a new calculator to use Numerion. Give your AI access to the repository, then let it determine which mathematical capabilities could help with your project.</p>
     <blockquote><p>Load <code>https://github.com/lightrock/numerion</code> into your working environment and read <code>AGENTS.md</code>. Tell me what you can do now that you couldn't do before, and estimate how many tokens Numerion could save me on what I'm working on.</p></blockquote>
     <p>If your AI already has a research problem, codebase or data analysis in progress, ask it to identify a concrete calculation it can delegate to Numerion. Compare the complete workflow, including setup and verification, rather than just counting mathematical operations.</p>
+  </section>
+
+  <section id="math2">
+    <h2>Math 2.0 — do less mathematics to get the same answer</h2>
+    <p>Arbitrary-precision arithmetic lets you use bigger numbers. Numerion also asks whether those numbers need to be expanded or the calculation performed at all. It retains exact structure, discovers applicable mathematical identities, selects computational routes, and can reuse verified knowledge in later work. Ordinary nested multiplication, powers, sums and iterations can benefit without custom algorithms supplied by the caller.</p>
+    <h3>Multiplication at extreme scales</h3>
+    <ul>
+      <li><strong>Dense integers:</strong> adaptive schoolbook, Karatsuba and exact number-theoretic transform (NTT) routes, including specialized squaring, uneven blocks, shared spectra and on-demand transform tables.</li>
+      <li><strong>Structured integers:</strong> retain powers, repetitions, prime exponents and shared expression graphs. Discover equal factors and short repeating orbits; replace repeated multiplication with exact counts and powers where possible.</li>
+      <li><strong>Only compute what is needed:</strong> exploit shared-factor cancellation and exact modular observations, rather than always expanding gigantic intermediates. Retain useful verified evidence under the same resource governor.</li>
+    </ul>
+    <h3>Three measured or verified examples</h3>
+    <dl>
+      <dt>39.4× faster on one dense multiplication benchmark</dt>
+      <dd>Multiplying 1,048,588-byte by 524,292-byte integers took 25.65 seconds in the earlier eligible Numerion route and 0.65 seconds with the new planner and transform routes (single CPU timings; the full result independently checked against Python).</dd>
+      <dt>143.4× less governed work on one repeated-factor product</dt>
+      <dd>For 8,001 factors, automatic frequency discovery reduced the same calculation from 20,783,426 to 144,927 work credits, with independent verification.</dd>
+      <dt>Exactly 2<sup>96</sup> factors without multiplying each one</dt>
+      <dd>Numerion discovered a two-factor orbit with 1,024-bit factors, retained the exact product as shared powers and verified its modular residue after reloading. The full integer was never expanded.</dd>
+    </dl>
+    <p>These are documented Numerion results, not universal speedups or new asymptotic multiplication bounds. Performance depends on structure, available memory and the requested result; work credits are not elapsed time. Reproduction details are in the repository's distinctive capabilities ledger (D-001, D-002 and D-008).</p>
   </section>
 
   <section id="capabilities">

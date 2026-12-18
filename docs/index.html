@@ -83,7 +83,7 @@
       <thead><tr><th scope="col">Mathematical area</th><th scope="col">What that means for your work</th></tr></thead>
       <tbody>
         <tr><th scope="row">Exact arithmetic</th><td>Work with integers, rational and Gaussian numbers, selected exact symbolic values, modular arithmetic, and retained quantities at extreme scales.</td></tr>
-        <tr><th scope="row">Number theory</th><td>Investigate valuations, divisibility, partial factorization, prime evidence, elliptic curves, quadratic norms and bounded ECPP certificate discovery.</td></tr>
+        <tr><th scope="row">Number theory</th><td>Investigate valuations, divisibility, partial factorization, prime evidence, elliptic curves, quadratic norms, ideal class groups, finite-field extensions and bounded ECPP certificate discovery.</td></tr>
         <tr><th scope="row">Exact probability and statistics</th><td>Evaluate discrete distributions and rare tails, Fisher tests, independent-sum distributions, Bayesian updates, moments, finite Markov chains and run probabilities using exact rational arithmetic. Obtain certified rational bounds for normal, gamma (integer or half-integer shape), chi-square and Student t (integer degrees of freedom), normal quantiles, and exact integer-shape beta and two-sample permutation tests.</td></tr>
         <tr><th scope="row">Linear and polynomial algebra</th><td>Use exact matrices, determinants, solves, Smith decompositions, rational polynomials, interpolation and finite-field binary linear dynamics.</td></tr>
         <tr><th scope="row">Bit patterns and compression</th><td>Observe runs, repetitions, masked patterns, correlations and retained bit regions. Compete reversible layouts and complete encoding sizes, including fallback when a filter loses.</td></tr>
@@ -107,7 +107,7 @@
   record.triple(5*2^1000+1,5,record.pair(1,2)))</code></pre>
 
     <h3>Generate and check mathematical evidence</h3>
-    <p>Ask Numerion to discover an ECPP prime certificate from an input modulus within explicit search budgets, then independently verify the certificate. The catalog supports 97 fundamental discriminants of class numbers one through four. Bounded factor searches can discover useful subgroups hidden inside composite curve-order candidates. Shared modular roots, quadratic norms and smooth-part extraction also support general number-theory research; ECPP reuses them directly. Previously verified proof chains can supply reusable interior prime proofs. This demonstrated class-number-one case returns <strong>1</strong> for a verified prime certificate.</p>
+    <p>Ask Numerion to discover an ECPP prime certificate from an input modulus within explicit search budgets, then independently verify the certificate. The catalog supports all 97 fundamental discriminants of class numbers one through four, plus nine selected class-number five through eight families using smaller class invariants. Bounded factor searches can discover useful subgroups hidden inside composite curve-order candidates. Shared modular roots, quadratic norms and smooth-part extraction also support general number-theory research; ECPP reuses them directly. Previously verified proof chains can supply reusable interior prime proofs. This demonstrated class-number-one case returns <strong>1</strong> for a verified prime certificate.</p>
     <pre><code>W = ecpp.discover_cm_discriminant(
   4701040061,163,128,4,record.triple(24,64,128))
 ecpp.verify_certificate(4701040061,W)</code></pre>
@@ -150,7 +150,7 @@ python tools/list_calc_operations.py ECPP --json</code></pre>
     <h2>Limitations and verification</h2>
     <p>Numerion can exploit proved or discovered structure, but does not claim a shortcut for every calculation. Many capabilities have explicit physical search bounds, supported representations and resource limits. A declined search is not a mathematical impossibility proof.</p>
     <p>Distinctive integrations and benchmark claims are documented with reproducible evidence. Governed work credits, CPU timings, encoded byte sizes and AI token counts are different measurements. Ask your AI to estimate and test savings on your actual project; no fixed token-savings claim applies to everyone.</p>
-    <p>General proof composition, automatic knowledge discovery, CM class polynomials beyond degree four, unrestricted nonlinear dynamics and portable exchange are active development areas.</p>
+    <p>General proof composition, automatic knowledge discovery, wider class invariant catalogs and relative class-field tower construction, unrestricted nonlinear dynamics and portable exchange are active development areas.</p>
   </section>
 </main>
 </body>

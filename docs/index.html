@@ -113,7 +113,7 @@
 ecpp.verify_certificate(4701040061,W)</code></pre>
 
     <h3>Combine ordinary algebraic operations</h3>
-    <p>Rational polynomial expressions use coefficient vectors, lowest degree first. This computes the resultant of x²−2 and x−3, returning <strong>7</strong>. Results can feed other expressions, exact observations and iteration.</p>
+    <p>Rational polynomial expressions use coefficient vectors, lowest degree first. This computes the resultant of x²−2 and x−3, returning <strong>7</strong>. Results can feed other expressions, exact observations and iteration. Modular polynomial products can reuse the exact integer multiplication engine through carry-free coefficient packing. Formal-series reciprocals, fast division and recursive GCD transformations are available through the same calculator interface.</p>
     <pre><code>polynomial.rational.resultant(
   vector.of_three(-2,0,1),vector.of_two(-3,1))</code></pre>
   </section>

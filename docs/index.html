@@ -116,6 +116,11 @@ ecpp.verify_certificate(4701040061,W)</code></pre>
     <p>Native complex arithmetic encloses results in exact rational rectangles, including exponential, trigonometric and polynomial expressions. Certified modular forms and exact quadratic class groups can generate previously unshipped Hilbert and smaller gamma2 invariant polynomials, or class-group coset resolvents, by isolating their integral coefficients. The same reusable mathematics supports general research without handwritten floating-point code.</p>
     <pre><code>H = number_theory.cm_generate_hilbert(87,256,1024)
 R = number_theory.cm_generate_resolvent(56,2,1,256,1024)</code></pre>
+    <p>Native reciprocal Weber factors can be much smaller: the demonstrated degree-19 case has coefficients of at most 6 bits instead of 397 bits in its Hilbert polynomial. Numerion checks the cleared polynomial relation exactly, and can construct prime-index class-field towers through certified relative interpolation. Explicit discriminant-range ECPP discovery can now search beyond the shipped catalog and its old sixteen-root capacity.</p>
+    <pre><code>W = number_theory.cm_generate_weber(311,384,1024)
+C = ecpp.discover_cm_range(
+  4297589447,record.pair(310,311),128,4,record.triple(128,128,128))
+ecpp.verify_certificate(4297589447,C)</code></pre>
 
     <h3>Combine ordinary algebraic operations</h3>
     <p>Rational polynomial expressions use coefficient vectors, lowest degree first. This computes the resultant of x²−2 and x−3, returning <strong>7</strong>. Results can feed other expressions, exact observations and iteration. Modular polynomial products can reuse the exact integer multiplication engine through carry-free coefficient packing. Formal-series reciprocals, fast division and recursive GCD transformations are available through the same calculator interface.</p>
@@ -155,7 +160,7 @@ python tools/list_calc_operations.py ECPP --json</code></pre>
     <h2>Limitations and verification</h2>
     <p>Numerion can exploit proved or discovered structure, but does not claim a shortcut for every calculation. Many capabilities have explicit physical search bounds, supported representations and resource limits. A declined search is not a mathematical impossibility proof.</p>
     <p>Distinctive integrations and benchmark claims are documented with reproducible evidence. Governed work credits, CPU timings, encoded byte sizes and AI token counts are different measurements. Ask your AI to estimate and test savings on your actual project; no fixed token-savings claim applies to everyone.</p>
-    <p>General proof composition, automatic knowledge discovery, native relative class-field edge and Weber invariant generation, unrestricted nonlinear dynamics and portable exchange are active development areas.</p>
+    <p>General proof composition, automatic knowledge discovery, wider modular invariant families and automatic discovery scheduling, unrestricted nonlinear dynamics and portable exchange are active development areas.</p>
   </section>
 </main>
 </body>

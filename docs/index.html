@@ -83,7 +83,7 @@
       <thead><tr><th scope="col">Mathematical area</th><th scope="col">What that means for your work</th></tr></thead>
       <tbody>
         <tr><th scope="row">Exact arithmetic</th><td>Work with integers, rational and Gaussian numbers, selected exact symbolic values, modular arithmetic, and retained quantities at extreme scales.</td></tr>
-        <tr><th scope="row">Number theory</th><td>Investigate valuations, divisibility, prime evidence, elliptic curves, quadratic norms and bounded ECPP certificate discovery.</td></tr>
+        <tr><th scope="row">Number theory</th><td>Investigate valuations, divisibility, partial factorization, prime evidence, elliptic curves, quadratic norms and bounded ECPP certificate discovery.</td></tr>
         <tr><th scope="row">Exact probability and statistics</th><td>Evaluate discrete distributions and rare tails, Fisher tests, independent-sum distributions, Bayesian updates, moments, finite Markov chains and run probabilities using exact rational arithmetic. Obtain certified rational bounds for normal, gamma (integer or half-integer shape), chi-square and Student t (integer degrees of freedom), normal quantiles, and exact integer-shape beta and two-sample permutation tests.</td></tr>
         <tr><th scope="row">Linear and polynomial algebra</th><td>Use exact matrices, determinants, solves, Smith decompositions, rational polynomials, interpolation and finite-field binary linear dynamics.</td></tr>
         <tr><th scope="row">Bit patterns and compression</th><td>Observe runs, repetitions, masked patterns, correlations and retained bit regions. Compete reversible layouts and complete encoding sizes, including fallback when a filter loses.</td></tr>
@@ -107,7 +107,7 @@
   record.triple(5*2^1000+1,5,record.pair(1,2)))</code></pre>
 
     <h3>Generate and check mathematical evidence</h3>
-    <p>Ask Numerion to discover an ECPP prime certificate from an input modulus within explicit search budgets, then independently verify the certificate. The catalog supports 97 fundamental discriminants of class numbers one through four. This demonstrated class-number-one case returns <strong>1</strong> for a verified prime certificate.</p>
+    <p>Ask Numerion to discover an ECPP prime certificate from an input modulus within explicit search budgets, then independently verify the certificate. The catalog supports 97 fundamental discriminants of class numbers one through four. Bounded factor searches can discover useful subgroups hidden inside composite curve-order candidates. This demonstrated class-number-one case returns <strong>1</strong> for a verified prime certificate.</p>
     <pre><code>W = ecpp.discover_cm_discriminant(
   4701040061,163,128,4,record.triple(24,64,128))
 ecpp.verify_certificate(4701040061,W)</code></pre>

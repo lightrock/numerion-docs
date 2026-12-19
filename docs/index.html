@@ -131,6 +131,7 @@ number_theory.cm_retained_j_candidates(4297589447,311,128)
     <p>Numerion can also construct a fundamental Hilbert class polynomial directly from finite prime fields, with no complex arithmetic or precomputed polynomial. It discovers the complete modular root sets, proves curve orders from point evidence and the Hasse interval (or exact counting), and reconstructs the integer coefficients by Chinese remaindering. The resulting proof pair is saveable and independently replayable. The same exact order and simultaneous CRT functions work outside ECPP.</p>
     <pre><code>P = number_theory.cm_construct_invariant_bundle_crt(23,50000,24)
 number_theory.cm_verify_proven_invariant_bundle(P)</code></pre>
+    <p>Exact rational two-isogenies now connect certified elliptic curves in small prime fields. A bounded graph traversal discovers more class-polynomial roots from a verified seed, while retaining a direct search fallback and independent proof replay. The root finder, quotient curves and graph traversal are also available as general calculator mathematics.</p>
     <p>Relative towers can also be built from retained smaller full-degree Weber and gamma3 invariants, with exact matching of the leaf and replay of mapped roots.</p>
 
     <h3>Combine ordinary algebraic operations</h3>

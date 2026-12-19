@@ -141,6 +141,9 @@ C = polynomial.rational.bernstein_sign_certificate(P,record.pair(0,1),1,4,31)
 polynomial.rational.verify_bernstein_sign_certificate(P,record.pair(0,1),1,record.field(C,1))</code></pre>
     <p>Rational cyclic three-isogenies complement the two-isogeny graph. The curve providers distinguish rational kernels from rational torsion points; maximal-layer CM search uses either degree and independent certificate replay.</p>
 
+    <h3>Exact geometry, networks and tensor cuts</h3>
+    <p>Recover exact Gram matrices and affine dimension from squared distances, compute planar hulls and certified lengths, and verify uniform network energy bounds with reusable matrix proofs. Tensor cuts use exact rational or binary matrix rank; independent shared labels give exact cut bit counts without expanding the rank. Compact word-field polynomial roots also accelerate local elliptic curve kernel discovery.</p>
+
     <h3>Combine ordinary algebraic operations</h3>
     <p>Rational polynomial expressions use coefficient vectors, lowest degree first. This computes the resultant of x²−2 and x−3, returning <strong>7</strong>. Results can feed other expressions, exact observations and iteration. Modular polynomial products can reuse the exact integer multiplication engine through carry-free coefficient packing. Formal-series reciprocals, fast division and recursive GCD transformations are available through the same calculator interface.</p>
     <pre><code>polynomial.rational.resultant(

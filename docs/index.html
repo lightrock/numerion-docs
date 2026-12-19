@@ -134,6 +134,13 @@ number_theory.cm_verify_proven_invariant_bundle(P)</code></pre>
     <p>Exact rational two-isogenies now connect certified elliptic curves in small prime fields. A bounded graph traversal discovers more class-polynomial roots from a verified seed, while retaining a direct search fallback and independent proof replay. The root finder, quotient curves and graph traversal are also available as general calculator mathematics.</p>
     <p>Relative towers can also be built from retained smaller full-degree Weber and gamma3 invariants, with exact matching of the leaf and replay of mapped roots.</p>
 
+    <h3>Prove exact bounds and test stability</h3>
+    <p>Numerion can count distinct real polynomial roots in a rational interval, refine an isolated root, and certify an inequality over an entire interval using exact Bernstein coefficients and a replayable subdivision tree. Tensor-product conversion bounds multivariate polynomials over rational boxes, without floating-point sampling. Exact symmetric matrix inertia and independently verified congruence certificates support stability and quadratic-form analysis, including singular matrices and zero diagonal pivots.</p>
+    <pre><code>P = vector.of_three(1/3,-1,1)
+C = polynomial.rational.bernstein_sign_certificate(P,record.pair(0,1),1,4,31)
+polynomial.rational.verify_bernstein_sign_certificate(P,record.pair(0,1),1,record.field(C,1))</code></pre>
+    <p>Rational cyclic three-isogenies complement the two-isogeny graph. The curve providers distinguish rational kernels from rational torsion points; maximal-layer CM search uses either degree and independent certificate replay.</p>
+
     <h3>Combine ordinary algebraic operations</h3>
     <p>Rational polynomial expressions use coefficient vectors, lowest degree first. This computes the resultant of x²−2 and x−3, returning <strong>7</strong>. Results can feed other expressions, exact observations and iteration. Modular polynomial products can reuse the exact integer multiplication engine through carry-free coefficient packing. Formal-series reciprocals, fast division and recursive GCD transformations are available through the same calculator interface.</p>
     <pre><code>polynomial.rational.resultant(

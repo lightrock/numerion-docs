@@ -141,6 +141,8 @@ C = polynomial.rational.bernstein_sign_certificate(P,record.pair(0,1),1,4,31)
 polynomial.rational.verify_bernstein_sign_certificate(P,record.pair(0,1),1,record.field(C,1))</code></pre>
     <p>Rational cyclic three-isogenies complement the two-isogeny graph. The curve providers distinguish rational kernels from rational torsion points; maximal-layer CM search uses either degree and independent certificate replay.</p>
 
+    <p>Modular square-root searches can share one modulus preparation across many point candidates. Exact word-field elliptic curve order discovery uses baby-step giant-step and quadratic-twist evidence, with an independent counting fallback. Researchers can select split-prime norm families for constructing class polynomials, including index-three and index-six maximality checks.</p>
+
     <h3>Exact geometry, networks and tensor cuts</h3>
     <p>Recover exact Gram matrices and affine dimension from squared distances, compute planar hulls and certified lengths, and verify uniform network energy bounds with reusable matrix proofs. Tensor cuts use exact rational or binary matrix rank; independent shared labels give exact cut bit counts without expanding the rank. Compact word-field polynomial roots also accelerate local elliptic curve kernel discovery.</p>
 

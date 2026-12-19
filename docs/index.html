@@ -128,6 +128,11 @@ polynomial.modular.tower_root_candidates(4296016031,T,128,0)</code></pre>
     <pre><code>B = number_theory.cm_generate_invariant_bundle(311,0,384,1024)
 number_theory.cm_retained_j_candidates(4297589447,311,128)
 :save 100</code></pre>
+    <p>For a bounded family of small prime fields, Numerion can independently authenticate a class polynomial through exact elliptic-curve point counts, a rigorous coefficient bound and Chinese remaindering. The resulting proof pair is saveable and can be verified after loading without repeating analytic isolation. The same finite-field point-counting provider and signed quadratic-factor discovery are available as ordinary calculator mathematics.</p>
+    <pre><code>B = number_theory.cm_generate_invariant_bundle(87,1,256,1024)
+P = number_theory.cm_prove_invariant_bundle(B,50000,128)
+number_theory.cm_verify_proven_invariant_bundle(P)</code></pre>
+    <p>Relative towers can also be built from retained smaller full-degree Weber and gamma3 invariants, with exact matching of the leaf and replay of mapped roots.</p>
 
     <h3>Combine ordinary algebraic operations</h3>
     <p>Rational polynomial expressions use coefficient vectors, lowest degree first. This computes the resultant of x²−2 and x−3, returning <strong>7</strong>. Results can feed other expressions, exact observations and iteration. Modular polynomial products can reuse the exact integer multiplication engine through carry-free coefficient packing. Formal-series reciprocals, fast division and recursive GCD transformations are available through the same calculator interface.</p>

@@ -51,7 +51,7 @@
   </header>
   <section id="math2">
     <h2>Structure-aware computation and retained values</h2>
-    <p>Arbitrary-precision arithmetic lets you use bigger numbers. Numerion also asks whether those numbers need to be expanded or the calculation performed at all. It retains exact structure, discovers applicable mathematical identities, selects computational routes, and can reuse verified knowledge in later work. Ordinary nested multiplication, powers, sums and iterations can benefit without custom algorithms supplied by the caller.</p>
+    <p>Conventional dense arbitrary-precision arithmetic removes fixed word-size limits but still requires storage proportional to the digits of a number. Numerion began at hereditary scale, where even the number of digits, the exponent or the requested precision can itself be too large to represent densely. It retains exact structure, discovers applicable mathematical identities, selects computational routes, and can reuse verified knowledge in later work. Ordinary nested multiplication, powers, sums and iterations can benefit without custom algorithms supplied by the caller.</p>
     <h3>Multiplication at extreme scales</h3>
     <ul>
       <li><strong>Dense integers:</strong> adaptive schoolbook, Karatsuba and exact number-theoretic transform (NTT) routes, including specialized squaring, uneven blocks, shared spectra and on-demand transform tables.</li>
@@ -94,11 +94,24 @@
     <p>Take a five-bit motif and ask for five selected bits at a position more than 2<sup>1000</sup> cells away. The ordinary expression returns <strong>28</strong>, without expanding the intervening cells.</p>
     <pre><code>bits.tile_window(7,5,5*2^1000+3,5)</code></pre>
 
+    <h3>Request hereditary numerical precision and extract distant decimal digits</h3>
+    <p>With H = 2<sup>2<sup>65536</sup></sup>, the first recorded request below returns exactly <code>360824742268041237113402</code>. The second retains the exact terminating coefficient 3·2<sup>H−1</sup>·5<sup>H</sup> for 3/2 at H decimal places (residue 4 modulo 97). The next request gives strictly positive distinct endpoints [2<sup>−8H</sup>, 2<sup>−4H</sup>] with width smaller than 10<sup>−H</sup>.</p>
+    <pre><code>H=2^(2^65536)
+number.rational.radix_window(1/97,10,H,24)
+C=number.rational.decimal_coefficient(3/2,H,4)
+mod(C,97)
+E=real.certified.enclose_decimal(exp(-(4*H)),H,4*H)</code></pre>
+    <p>The native providers use governed rational digit observation, exact terminating coefficients and applicable certified analytic inequalities; arbitrary hereditary irrational digit extraction is not supported by these results. <a href="extreme.html#hereditary-enclosures">Recorded examples and scope</a> · <a href="https://github.com/lightrock/numerion/blob/b2f300571b63fcc515c4df7ad3662395cc97ef2f/evidence/hereditary-precision-ca-01/README.md">Verification record</a>.</p>
     <h3>Project a periodic cellular automaton far into the future</h3>
     <p>Rule 30 is nonlinear. On a verified five-cell repeating background, however, Numerion can use the smaller cyclic dynamics and reconstruct a selected future window. This example returns <strong>7</strong> at generation 2<sup>1000</sup>+1. It is not a general prediction of Rule 30's nonperiodic center column.</p>
     <pre><code>cellular_automata.tiled_jump_window(
   7,30,5,2^1000+1,
   record.triple(5*2^1000+1,5,record.pair(1,2)))</code></pre>
+    <p>A newer native route discovers rotational equivalence and its exact shift on a finite ring rather than requiring an explicitly tiled input. Rule 30 with eight cells and seed 1 returns state 7 at H, with full prefix 1, full period 40, rotation-quotient period 5 and shift 3.</p>
+    <pre><code>H=2^(2^65536)
+cellular_automata.ring_rotation_jump(1,30,8,H,1000)
+# triple(7,pair(1,40),pair(5,3))</code></pre>
+    <p><a href="extreme.html#rotation-jump">Rotation quotient evidence</a>. Bounded finite-ring discovery, not arbitrary nonlinear infinite-line forecasting.</p>
 
     <h3>Generate and check mathematical evidence</h3>
     <p>Ask Numerion to discover an ECPP prime certificate from an input modulus within explicit search budgets, then independently verify the certificate. The catalog supports all 97 fundamental discriminants of class numbers one through four, plus 40 selected class-number five through sixteen families using smaller class invariants. Eleven compact Weber polynomials and eleven prime-degree relative class-field towers provide additional exact discovery routes. Bounded factor searches can discover useful subgroups hidden inside composite curve-order candidates. Shared modular roots, quadratic norms and smooth-part extraction also support general number-theory research; ECPP reuses them directly. General modular interpolation, batch inversion and relative polynomial construction let researchers build their own finite algebraic towers. Previously verified proof chains can supply reusable interior prime proofs. This demonstrated class-number-one case returns <strong>1</strong> for a verified prime certificate.</p>

@@ -89,13 +89,16 @@
 </header>
 <div class="scale-note">
 <p class="answer">Think in levels, not just more zeros.</p>
-<p>A power like 2<sup>1000</sup> has 1,001 bits. The exponent T = 2<sup>2<sup>65536</sup></sup> has 2<sup>65536</sup>+1 bits. Now let R = 2<sup>T</sup>. Even the ordinary bit length of R is itself a hereditary integer. Numerion can use such values as operands, repetition counts or coordinates on supported routes — and can mix them with real disk-backed data.</p>
+<p>A power like 2<sup>1000</sup> has 1,001 bits. The exponent T = 2<sup>2<sup>65536</sup></sup> has 2<sup>65536</sup>+1 bits. Now let R = 2<sup>T</sup>. Even the ordinary bit length of R is itself a hereditary integer. Numerion can use such values as operands, repetition counts, coordinates and even requested numerical precision on supported routes — and can mix them with real disk-backed data. <a href="#hereditary-enclosures">See a certified positive-width transcendental enclosure narrower than 10<sup>−T</sup></a>.</p>
 </div>
 <h2>Explore the recorded examples</h2>
 <table class="index audience-list"><thead><tr><th scope="col">Computation</th><th scope="col">Scale and result</th></tr></thead><tbody>
 <tr><th scope="row"><a href="#file-exponent">Raise a file-backed integer to the power of another file-backed integer</a></th><td>898 MB base · 240 MB exponent · 52.576 PB virtual radicand → 21</td></tr>
 <tr><th scope="row"><a href="#hereditary-product">Multiply integers whose bit lengths are too big to write down</a></th><td>T = 2^(2^65536) · precise 64-bit window of the product</td></tr>
-<tr><th scope="row"><a href="#tower-real">Put a hereditary integer in the exponent of another power</a></th><td>Triple nested power → rational cancellation → certified real exponent</td></tr>
+<tr><th scope="row"><a href="#hereditary-enclosures">Certified transcendental enclosures at hereditary precision</a></th><td>Strictly positive retained bounds; width below 10<sup>−H</sup>, H = 2^(2^65536)</td></tr>
+<tr><th scope="row"><a href="#tower-real">Hereditary base, exponent and precision in the same calculation</a></th><td>(2^H)^H exactly; separate nontrivial real power correctly rounded to 10,000 places</td></tr>
+<tr><th scope="row"><a href="#decimal-window">Decimal digits after a hereditary offset</a></th><td>1/97 → 24 exact digits after H places; exact retained coefficient at H-place precision</td></tr>
+<tr><th scope="row"><a href="#rotation-jump">Project nonlinear Rule 30 on a rotational quotient</a></th><td>40-state period → 5-state rotation quotient; exact state 7 at H</td></tr>
 <tr><th scope="row"><a href="#decimal">Exact base-10 digit statistics at hereditary scale</a></th><td>T nested in repetition counts · count of 9s = 2T²−1</td></tr>
 <tr><th scope="row"><a href="#padic">Extract an astronomical number of exact digits at an astronomical offset</a></th><td>T = 2^(2^16) · a retained ternary window of width T</td></tr>
 <tr><th scope="row"><a href="#precision">Request an absolute error smaller than 2 to an astronomical negative power</a></th><td>Hereditary differential equation coefficient and target precision → exact solution</td></tr>
@@ -132,21 +135,69 @@ bit_window(C, T + 7, 64)</code></pre>
 <p>In a second native calculation, construct P=A×B, obtain Q=exact_div(P,A), then test Q=B. <strong>True</strong> for the complete retained values, with 14,400 B peak accounted RAM, 2,681 credits and 3.320 ms median CPU time.</p>
 <p><strong>Mathematical bibliography:</strong> finite geometric series, exact quotient windows using a lifted modulus and carry, cancellation of a proved nonzero common factor.</p>
 <p class="source">Native source: <a href="https://github.com/lightrock/numerion/blob/main/docs/EXTREME_MATHEMATICS.md#multiply-two-numbers-whose-lengths-are-themselves-un-storable">Showcase and measured resources</a> · <a href="https://github.com/lightrock/numerion/blob/main/evidence/EXTREME-SHOWCASE-01.md">Verification record</a> · <a href="https://github.com/lightrock/numerion/blob/main/c/tests/extreme_showcase.c">Native C test</a>.</p></section>
-<section id="tower-real" class="case"><h2>Put a hereditary integer in the exponent of another power</h2><p>The numerator is R = 2<sup>T</sup>, where T = 2<sup>2<sup>65536</sup></sup>. R itself is a power of two raised to a power of two raised to a power of two. Pass it through a rational, a logarithm, an exponential and a real power, without a decimal round trip.</p>
-<pre><code>T = 2^(2^65536)
-R = 2^T
-
-X = R / (2*R)
-L = log1p(X)
-V = exp(L)
-
-round_decimal(V, 12)
-round_decimal(5^L, 12)</code></pre>
-<p class="result">Certified to 12 decimal places: 1.500000000000 and 1.920471861721.</p>
-<div class="metric-strip"><div><strong>87,040 B</strong><span>peak accounted RAM</span></div><div><strong>16.603 ms</strong><span>median CPU time</span></div><div><strong>79,044</strong><span>governed work credits</span></div></div>
-<p>The first result is exact rational 3/2; the second has a nontrivial logarithmic exponent, with certified half-even rounding. The hereditary size is in the input and intermediate rational, not in the 12-place output precision.</p>
-<p><strong>Mathematical bibliography:</strong> rational shift for log1p, directed interval endpoint agreement for rounding, exact structural arithmetic.</p>
-<p class="source">Native source: <a href="https://github.com/lightrock/numerion/blob/main/docs/EXTREME_MATHEMATICS.md#cancel-an-astronomical-fraction-and-certify-a-nontrivial-real-power">Showcase and measured resources</a> · <a href="https://github.com/lightrock/numerion/blob/main/evidence/EXTREME-DISCOVERY-01.md">Verification record</a> · <a href="https://github.com/lightrock/numerion/blob/main/c/tests/extreme_showcase.c">Native C test</a>.</p></section>
+<section id="hereditary-enclosures" class="case">
+<h2>Certify a nonzero transcendental error bound at hereditary precision</h2>
+<p>Let H = 2<sup>2<sup>65536</sup></sup>. Request a decimal enclosure of absolute width at most 10<sup>−H</sup>. Even writing the requested number of places H in ordinary binary would need approximately 2.5 × 10<sup>19727</sup> bytes. The native engine can accept this precision as an exact retained value.</p>
+<pre><code>H=2^(2^65536)
+E=real.certified.enclose_decimal(exp(-(4*H)),H,4*H)
+E2=real.certified.enclose_decimal(log1p(1/(2^(4*H))),H,4*H)
+E3=real.certified.enclose_decimal((1+1/(2^(8*H)))^H,H,4*H)</code></pre>
+<p class="result">Strictly positive, distinct rational endpoints: 2<sup>−8H</sup> &lt; e<sup>−4H</sup> &lt; 2<sup>−4H</sup>. Enclosure width is nonzero and less than 10<sup>−H</sup>.</p>
+<p>Two additional native results certify a logarithm and a nontrivial real power:</p>
+<table><thead><tr><th scope="col">Transcendental expression</th><th scope="col">Retained exact enclosure</th></tr></thead><tbody>
+<tr><th scope="row">log(1+x), x = 2<sup>−4H</sup></th><td>[x−x², x]; width 2<sup>−8H</sup></td></tr>
+<tr><th scope="row">(1+2<sup>−8H</sup>)<sup>H</sup>, t = H·2<sup>−8H</sup></th><td>[1+t, 1+t+t²]; width t² &lt; 10<sup>−H</sup></td></tr>
+</tbody></table>
+<p>All three enclosures have positive width, unlike a degenerate exact-rational enclosure. They retain the bounds without constructing a dense precision grid. The last example analytically encloses a power near 1 whose base, integer exponent and requested precision all have hereditary structure; the underlying value is mathematically rational.</p>
+<p><strong>Mathematical basis:</strong> bounds on the exponential (2 &lt; e &lt; 4), local logarithm and exponential/power inequalities, exact rational and hereditary comparison. The native record includes independent physical directed-grid controls for corresponding finite analytic cases.</p>
+<p class="scope"><strong>Scope:</strong> certified absolute enclosure width, not H correctly rounded digits of an arbitrary irrational. These are supported analytic routes; the same test explicitly refuses a general ln(2) request at H-place precision rather than returning an unverified answer. No new time or peak RAM benchmark is reported for these cases.</p>
+<p class="source">Native source: <a href="https://github.com/lightrock/numerion/blob/b2f300571b63fcc515c4df7ad3662395cc97ef2f/evidence/hereditary-precision-ca-01/README.md">HEREDITARY-PRECISION-CA-01</a> · <a href="https://github.com/lightrock/numerion/blob/b2f300571b63fcc515c4df7ad3662395cc97ef2f/evidence/hereditary-precision-ca-01/calculator-input.txt">Calculator requests</a> · <a href="https://github.com/lightrock/numerion/blob/b2f300571b63fcc515c4df7ad3662395cc97ef2f/evidence/hereditary-precision-ca-01/calculator-output.txt">Recorded outputs</a>.</p>
+</section>
+<section id="tower-real" class="case">
+<h2>Put a hereditary integer in the base, exponent and requested precision of a power</h2>
+<p>Let H = 2<sup>2<sup>65536</sup></sup> and B = 2<sup>H</sup>. In the same operation, use H as the exponent and as the number of requested decimal places. Pass a power tower through rational, logarithmic and exponential arithmetic without a decimal round trip.</p>
+<pre><code>H=2^(2^65536)
+B=2^H
+E5=real.certified.enclose_decimal(B^H,H,4*H)
+E4=real.certified.enclose_decimal(exp(log1p((2^H)/(2*2^H))),H,4*H)</code></pre>
+<p class="result">Exact endpoints for B^H: both 2<sup>H²</sup>. Exact endpoints for the rational/log/exp composition: both 3/2.</p>
+<p>The entire exact endpoint values are compared by the native calculator. Here the requested hereditary precision is satisfied by mathematical exactness. For genuinely nonzero enclosure widths, see <a href="#hereditary-enclosures">the retained transcendental certificates</a>.</p>
+<h3>Correctly round a nontrivial real power to 10,000 decimal places</h3>
+<pre><code>V=5^log1p(1/2)
+C=real.certified.decimal_coefficient(V,10000,4)
+mod(C,1000000000000000000)</code></pre>
+<p class="result">10,000 correctly rounded decimal places of 5<sup>ln(3/2)</sup>; final 18 digits of the retained integer coefficient: <code>762163752413822373</code>.</p>
+<p>This is a separate native run. The full coefficient is retained, and directed decimal-grid endpoints agree on the rounded value. The 1,000-place case was additionally verified by rounding both endpoints of an independently generated 1,003-place binary-grid enclosure.</p>
+<div class="metric-strip"><div><strong>10,000</strong><span>certified decimal places in the nontrivial real-power run</span></div><div><strong>H</strong><span>retained requested precision in the exact-power and analytic enclosure tests</span></div></div>
+<p class="scope"><strong>Resources and scope:</strong> the 10,000-place run succeeded under a fresh 128-billion-work-credit and 128 MiB RAM grant; an earlier 8-billion-credit session exhausted its grant. Grants are upper allowances, not measured consumption, CPU timings or AI token counts. The finite 10,000-place result is not a claim that arbitrary transcomputational-size irrational decimal expansions have been certified.</p>
+<p class="source">Native source: <a href="https://github.com/lightrock/numerion/blob/b2f300571b63fcc515c4df7ad3662395cc97ef2f/evidence/hereditary-precision-ca-01/README.md">HEREDITARY-PRECISION-CA-01</a> · <a href="https://github.com/lightrock/numerion/blob/b2f300571b63fcc515c4df7ad3662395cc97ef2f/evidence/hereditary-precision-ca-01/calculator-input.txt">Calculator requests</a> · <a href="https://github.com/lightrock/numerion/blob/b2f300571b63fcc515c4df7ad3662395cc97ef2f/evidence/hereditary-precision-ca-01/calculator-output.txt">Recorded outputs</a> · <a href="https://github.com/lightrock/numerion/blob/b2f300571b63fcc515c4df7ad3662395cc97ef2f/evidence/hereditary-precision-ca-01/large-rounding-input.txt">10,000-place request</a> · <a href="https://github.com/lightrock/numerion/blob/b2f300571b63fcc515c4df7ad3662395cc97ef2f/evidence/hereditary-precision-ca-01/large-rounding-output.txt">Recorded output</a>.</p>
+</section>
+<section id="decimal-window" class="case">
+<h2>Extract exact decimal digits beyond a hereditary position</h2>
+<p>Let H = 2<sup>2<sup>65536</sup></sup>. Ask for only 24 digits of 1/97 after the first H digits of its fractional expansion. Independently ask the engine for the exact terminating decimal coefficient of 3/2 at H-place precision.</p>
+<pre><code>H=2^(2^65536)
+number.rational.radix_window(1/97,10,H,24)
+number.rational.radix_window(-22/7,10,H+1,18)
+C=number.rational.decimal_coefficient(3/2,H,4)
+mod(C,97)</code></pre>
+<p class="result">1/97: <code>360824742268041237113402</code> (24 digits after H fractional digits).</p>
+<p>The magnitude of −22/7 gives <code>714285714285714285</code> at offset H+1. The exact decimal coefficient of 3/2 is C = 3·2<sup>H−1</sup>·5<sup>H</sup>, with C mod 97 = <strong>4</strong>. C / 10<sup>H</sup> is exactly 3/2; all four rounding modes agree in this terminating case.</p>
+<p>Number theory supplies the digit observer: a modular power determines the relevant rational remainder, then only the requested physical window is emitted. Exact radix valuation and denominator cancellation admit a terminating decimal coefficient with hereditary scale.</p>
+<p class="scope"><strong>Scope:</strong> supported rational digit windows with governed output width, and positive terminating hereditary coefficients. The preceding H-digit prefix is never physically emitted. Arbitrary irrational digit extraction, or an arbitrary nonterminating hereditary decimal coefficient, is not established.</p>
+<p class="source">Native source: <a href="https://github.com/lightrock/numerion/blob/b2f300571b63fcc515c4df7ad3662395cc97ef2f/evidence/hereditary-precision-ca-01/README.md">HEREDITARY-PRECISION-CA-01</a> · <a href="https://github.com/lightrock/numerion/blob/b2f300571b63fcc515c4df7ad3662395cc97ef2f/evidence/hereditary-precision-ca-01/calculator-input.txt">Calculator requests</a> · <a href="https://github.com/lightrock/numerion/blob/b2f300571b63fcc515c4df7ad3662395cc97ef2f/evidence/hereditary-precision-ca-01/calculator-output.txt">Recorded outputs</a>.</p>
+</section>
+<section id="rotation-jump" class="case">
+<h2>Project nonlinear Rule 30 to hereditary time through rotational symmetry</h2>
+<p>A finite circular automaton is invariant under rotation. Numerion discovers a cycle in the quotient of states under rotation, determines the exact rotation twist and spatial stabilizer, and uses those verified facts to reconstruct the physical state at a hereditary time. No caller-supplied cycle or twist is required.</p>
+<pre><code>H=2^(2^65536)
+cellular_automata.ring_rotation_jump(1,30,8,H,1000)
+cellular_automata.ring_rotation_jump(1,170,62,H,64)</code></pre>
+<p class="result">Rule 30 output: <code>triple(7,pair(1,40),pair(5,3))</code>.</p>
+<div class="metric-strip"><div><strong>40 → 5</strong><span>full-state period vs rotation-quotient period, Rule 30</span></div><div><strong>7</strong><span>exact encoded state at generation H</span></div><div><strong>1</strong><span>full-state prefix length</span></div><div><strong>3</strong><span>rotation shift per quotient period</span></div></div>
+<p>For Rule 170 on a 62-cell ring, the verified full period is 62, quotient period 1, shift 61, and state at H is <code>1152921504606846976</code>. The new native test exhaustively checks all 4,096 rule/seed pairs on four-cell rings, including exact periods and distant states.</p>
+<p class="scope"><strong>Scope:</strong> exact finite ring dynamics with bounded quotient discovery. The 40-to-5 comparison is an eightfold reduction in period length, not a measured timing speedup. Quotient search can still be expensive; arbitrary nonlinear infinite-line forecasting is open.</p>
+<p class="source">Native source: <a href="https://github.com/lightrock/numerion/blob/b2f300571b63fcc515c4df7ad3662395cc97ef2f/evidence/hereditary-precision-ca-01/README.md">HEREDITARY-PRECISION-CA-01</a> · <a href="https://github.com/lightrock/numerion/blob/b2f300571b63fcc515c4df7ad3662395cc97ef2f/evidence/hereditary-precision-ca-01/calculator-input.txt">Calculator requests</a> · <a href="https://github.com/lightrock/numerion/blob/b2f300571b63fcc515c4df7ad3662395cc97ef2f/evidence/hereditary-precision-ca-01/calculator-output.txt">Recorded outputs</a>.</p>
+</section>
 <section id="decimal" class="case"><h2>Exact base-10 digit statistics at hereditary scale</h2><p>Ordinary decimal notation is not limited to ordinary indices. In a native signed-carry test the repetition count T = 2<sup>2<sup>65536</sup></sup> occurs twice in a nested sequence. This uses actual digit normalization, not merely printing a formula.</p>
 <pre><code>T = 2^(2^65536)
 b = 10
@@ -275,10 +326,10 @@ C mod 65521</code></pre>
 <p class="source">Native source: <a href="https://github.com/lightrock/numerion/blob/main/evidence/MATH-KB-34.md">Native research checkpoint</a>.</p></section>
 <section id="evidence" class="case">
 <h2>Native evidence and reproducibility</h2>
-<p>The fourteen primary extreme showcase cases run through ordinary native C engine interfaces; each runs independently on one computer, in one process and one thread, without caller-supplied answers or mathematical shortcuts. The page selects the cases most illustrative of enormous scale and mixed domains, alongside separately recorded native file, carry, analysis and research tests. The expressions are mathematical pseudocode, not a promise of identical calculator syntax.</p>
+<p>The fourteen primary extreme showcase cases run through ordinary native C engine interfaces; each runs independently on one computer, in one process and one thread, without caller-supplied answers or mathematical shortcuts. The page selects the cases most illustrative of enormous scale and mixed domains, alongside separately recorded native file, carry, analysis and research tests. The earlier expressions are mathematical pseudocode; the new precision and rotation examples use recorded native calculator syntax.</p>
 <p>For an authorized native checkout, run the original extreme showcase regression from the repository root:</p>
 <pre><code>bash c/tests/verify-extreme-showcase.sh</code></pre>
-<p>It checks exact results, resource cleanup and sanitizer outcomes. Source paths above identify the historical verification records and native executable tests; engine repository links may require authorized access. These results are transcribed from those records, not newly timed browser runs. The gallery renders native evidence without WASM.</p>
+<p>It checks exact results, resource cleanup and sanitizer outcomes. Source paths above identify the historical verification records and native executable tests; engine repository links may require authorized access. These results are transcribed from those records, not newly timed browser runs. The gallery renders native evidence without WASM. The newer hereditary precision and rotation checkpoint recorded 32,354 dedicated assertions, 43,991 preceding number-discovery/CA regression assertions and 1,367 native power regression cases, plus separate compilation checks. See <a href="https://github.com/lightrock/numerion/blob/b2f300571b63fcc515c4df7ad3662395cc97ef2f/evidence/hereditary-precision-ca-01/README.md">HEREDITARY-PRECISION-CA-01</a> and the linked native input/output records.</p>
 <p class="scope"><strong>Measurement boundaries:</strong> showcase CPU medians are from three independent runs of each case, sanitizer-instrumented and unoptimized. For its first four cases work and CPU time exclude initial arena/coordinate setup, but memory includes it; later cases include coordinate setup where applicable. The file benchmark separately reports warm elapsed seconds. Peak accounted RAM is not RSS; governed credits are not instructions, tokens, time or joules. No new timing claim is made for other records.</p>
 <p><strong>What has not been established:</strong> arbitrary dense multiplication at hereditary size, arbitrary digits of general irrationals at hereditary precision, arbitrary hereditary-height power towers, arbitrary nonlinear cellular-automaton evolution or general lossless compression of random data. The cost depends on the mathematical structure, query, available verified route and explicit resource grants. A request to physically emit an enormous answer has an enormous physical cost.</p>
 <p>Mathematical bibliographies above identify reported methods or documented mathematical bases. The engine's recorded bibliography is partial; it does not claim completeness. Verified lemmas, theorem dependencies and resource-governed reuse retain their usual scope and admission conditions.</p>

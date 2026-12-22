@@ -1,8 +1,8 @@
 'use strict';
-const E=window.NUMERION_EVIDENCE, I=window.NUMERION_INFRA_EVIDENCE, F=E.cases, W=E.work, $=id=>document.getElementById(id);
+const E=window.NUMERION_EVIDENCE, I=window.NUMERION_INFRA_EVIDENCE, M=window.NUMERION_MATH_EVIDENCE, F=E.cases, W=E.work, $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('en-US'), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tower=e=>'2<sup>2<sup>'+e+'</sup></sup>', metric=(v,l)=>'<div class="metric"><strong>'+v+'</strong><small>'+l+'</small></div>', buttons=(items,active,key)=>'<div class="control-grid">'+items.map(([v,t])=>'<button data-control="'+key+'" data-value="'+v+'" class="'+(v===active?'active':'')+'" aria-pressed="'+(v===active)+'">'+t+'</button>').join('')+'</div>';
-const state={tab:'scale',scale:1000,obs:0,bench:'fold',challenge:'sparse',fileCase:'huge',codecCase:'tensor',lookupCase:'resident',placement:'local',paused:matchMedia('(prefers-reduced-motion: reduce)').matches};
+const state={tab:'scale',scale:1000,obs:0,bench:'fold',challenge:'sparse',fileCase:'huge',codecCase:'tensor',lookupCase:'resident',placement:'local',numbersCase:'cancel',algebraCase:'gf2',analysisCase:'deriv',paused:matchMedia('(prefers-reduced-motion: reduce)').matches};
 const scales=[80,512,1000,4096], obs=['Remainder mod 97','Bit length','Population (H−1)','Cancel H'];
 const challenges={
  sparse:{name:'Sparse parameter space',title:'An index beyond ordinary space',question:'Can I inspect parameters at an index of 2^(2^1000) without creating the entire vector?',id:'Q967',headline:'[7, 2, 3]',description:'The exact projection reads two exceptions and a default value from a vector of extent H + 5, where H = 2^(2^1000).',detail:'Selects the far exception, its following default, then index zero. Native sparse projection, not a dense vector.',stat:['2','explicit exception positions'],scene:'sparse'},
@@ -124,8 +124,19 @@ function share(){
  infraVisual('share',title,'Schematic data flow: approved recorded results, not live remote workers.',{case:k});receipt({title,description:desc,source:d.source,question,checkpoint:I.checkpoint,extra:'Network topology contract: '+esc(I.architecture)+'. '+esc(placementCopy[state.placement])});
 }
 
-function update(){document.querySelectorAll('[data-tab]').forEach(a=>{if(a.dataset.tab===state.tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});({scale,ai,lab,files,compress,share}[state.tab])();}
-function hash(){let t=location.hash.slice(1);state.tab=['scale','ai','lab','files','compress','share'].includes(t)?t:'scale';update();}
+function mathDomain(domain){
+ const d=M.domains[domain],field=domain+'Case',c=d.cases.find(x=>x.key===state[field])||d.cases[0];
+ const mark=c.scale.startsWith('Hereditary')?'Hereditary scale':'Exact & certified';
+ const answer=esc(c.result);
+ $('panel').innerHTML='<div class="eyebrow">'+mark+' · mathematical domains</div><h2>'+esc(d.name)+'</h2><p>'+esc(d.intro)+'</p><div class="section-label">Explore a mathematical capability</div><div class="math-choices">'+d.cases.map(x=>'<button data-control="'+field+'" data-value="'+x.key+'" class="'+(x.key===c.key?'active':'')+'" aria-pressed="'+(x.key===c.key)+'">'+esc(x.label)+'</button>').join('')+'</div><div class="result math-result"><div class="section-label">Native recorded result</div><div class="math-formula">'+esc(c.formula)+'</div><div class="big'+(c.result.length>25?' long-answer':'')+'">'+answer+'</div><p>'+esc(c.detail)+'</p></div><div class="notice">'+esc(c.scope)+'</div>';
+ const notes={cancel:'Nested retained factors · cancellation · exact equality',fraction:'Common denominator · rational sum',mod:'Residue classes · selected finite observation',prime:'Prime decision versus composite decision (schematic)',padic:'Prime-local digit tree · seven lifting stages · normalized unit',complex:'Exact unit-circle relation · angles illustrative',count:'Selection lattice · count, not enumeration',poly:'Coefficient convolution · illustrative curve',gf2:'Six nonzero coefficient locations · four-bit observation (spacing schematic)',root:'Magnified certified bracket · root-count proof, not a sampled plot',field:'Quotient field · basis and algebraic relation',matrix:'Rational coefficient matrix · exact solution',matrixcycle:'Cyclic quarter-turn powers · cancellation of full orbits',tensor:'Compressed contraction · primal and reverse gradient',deriv:'Normalized line and tangent · hereditary slope is retained, not plotted to scale',taylor:'Illustrative Taylor components · exact coefficients in answer',integral:'Illustrative x⁴ curve and integration area',transcendental:'Exact cancellation · certified exponential and real power',ode:'Equilibrium solution y(t)=1 · time axis not to scale',wave:'Illustrative polynomial wave solution · hereditary time retained',special:'Illustrative beta/gamma function families · certified width in answer',moment:'Normalized moment integrand · hereditary boundary layer schematic',stats:'Illustrative prior and posterior beta density shapes',opt:'Schematic loss surface · gradient and Hessian-vector'};
+ visual('Mathematical structure',c.title,'WebGL illustration: '+notes[c.scene]+'.',{kind:'math',mode:c.scene});
+ receipt({title:esc(c.title),description:esc(c.detail),source:c.source,expr:c.expr,actual:c.actual,question:c.question,extra:'Evidence: '+esc(c.source)+'. '+esc(c.scope),checkpoint:M.checkpoint});
+}
+function numbers(){mathDomain('numbers')}function algebra(){mathDomain('algebra')}function analysis(){mathDomain('analysis')}
+
+function update(){document.querySelectorAll('[data-tab]').forEach(a=>{if(a.dataset.tab===state.tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});({scale,ai,lab,files,compress,share,numbers,algebra,analysis}[state.tab])();}
+function hash(){let t=location.hash.slice(1);state.tab=['scale','ai','lab','files','compress','share','numbers','algebra','analysis'].includes(t)?t:'scale';update();}
 window.addEventListener('hashchange',hash);
 $('panel').addEventListener('click',ev=>{let b=ev.target.closest('[data-control]');if(!b)return;let k=b.dataset.control;state[k]=['obs','scale'].includes(k)?Number(b.dataset.value):b.dataset.value;update();let next=$('panel').querySelector('[data-control="'+k+'"][data-value="'+b.dataset.value+'"]');next?.focus({preventScroll:true});});
 // WebGL renders bounded schematic geometry. All math and benchmark values above
@@ -152,6 +163,61 @@ function diskStack(x,y,z,c,n=4){
  netNode([x,y,z],c,9);
 }
 function stream(a,b,c,n=7){line(a,b,c,.69);for(let i=1;i<=n;i++)point(mix(a,b,i/(n+1)),c,5.5,.9)}
+
+function axes(){
+ for(let i=-4;i<=4;i++){line([i*.48,-1.3,0],[i*.48,1.4,0],muted,.2);line([-2,i*.32,0],[2,i*.32,0],muted,.2)}
+ line([-2.15,0,0],[2.15,0,0],cyan,.65);line([0,-1.4,0],[0,1.5,0],cyan,.65);
+}
+function curve(fn,c,n=100){let last;for(let j=0;j<=n;j++){let t=j/n,p=fn(t);if(last)line(last,p,c,.88);if(j%10===0)point(p,c,3.5,.8);last=p}}
+function mathGeometry(k){
+ if(k==='cancel'||k==='transcendental'){
+  for(let side of [-1,1]){for(let i=0;i<6;i++)cube(side*1.26,0,0,.12+i*.105,side===-1?gold:cyan,.55);stream([side*1.26,0,0],[0,.25,0],side===-1?gold:cyan,8)}
+  ring(.44,.25,mint,80,.8);netNode([0,.25,0],mint,24);
+  if(k==='transcendental'){curve(t=>[t*1.75-.85,-1.12+Math.exp(t)*.22,.45],mint);stream([0,-.12,0],[.7,-.58,.45],gold,4)}
+ }else if(k==='fraction'){
+  for(let block=0;block<3;block++){let x=(block-1)*1.4,y=.45;for(let i=0;i<36;i++){let a=tau*i/36,b=tau*(i+1)/36;let c=i<[21,10,31][block]?mint:blue;let p=[x+.48*Math.cos(a),y+.48*Math.sin(a),0],q=[x+.48*Math.cos(b),y+.48*Math.sin(b),0];line(p,q,c,.96);line([x,y,0],p,c,.45);point(p,c,3)}netNode([x,y,0],mint,7)}
+  stream([-1.4,-.5,0],[1.4,-.5,0],cyan,11);
+ }else if(k==='prime'){
+ for(let side of [-1,1]){let x=side*1.1,c=side===-1?mint:gold;for(let j=0;j<64;j++){let a=tau*j/64,b=tau*(j+1)/64;line([x+.64*Math.cos(a),.64*Math.sin(a),0],[x+.64*Math.cos(b),.64*Math.sin(b),0],c,.75)}netNode([x,0,0],c,19);if(side===1)for(let j=0;j<3;j++){let a=tau*j/3,p=[x+.46*Math.cos(a),.46*Math.sin(a),0];stream([x,0,0],p,gold,4);netNode(p,gold,7)}}
+ }else if(k==='mod'||k==='complex'||k==='matrixcycle'){
+  let n=k==='mod'?97:k==='matrixcycle'?4:72;
+  for(let j=0;j<n;j++){let a=tau*j/n,b=tau*(j+1)/n,c=k==='mod'&&j===61?mint:cyan,p=[1.32*Math.cos(a),1.32*Math.sin(a),0],q=[1.32*Math.cos(b),1.32*Math.sin(b),0];line(p,q,c,.65);point(p,c,(j===61&&k==='mod')||n===4?12:3.5,.9);if(n===4||j%12===0)line([0,0,0],p,blue,.35)}
+  const a=k==='mod'?61*tau/97:k==='complex'?.26:0;let p=[1.32*Math.cos(a),1.32*Math.sin(a),0];stream([0,0,0],p,mint,6);netNode(p,mint,18);
+  if(k==='complex'){line([0,0,0],[p[0],-p[1],0],gold,.8);line([p[0],p[1],0],[p[0],-p[1],0],gold,.6)}
+  if(k==='matrixcycle')for(let i=0;i<4;i++)line([0,0,0],[1.32*Math.cos(tau*i/4),1.32*Math.sin(tau*i/4),0],mint,.8);
+ }else if(k==='padic'||k==='count'){
+  let n=k==='padic'?7:6,root=[0,1.28,0],prev=[root];netNode(root,gold,14);
+  for(let depth=1;depth<=n;depth++){let next=[],r=.17+depth*.22,y=1.25-depth*(2.5/n),nodes=k==='padic'?7*depth:depth+1;
+   for(let j=0;j<nodes;j++){let a=tau*j/nodes+depth*.12,p=k==='padic'?[r*Math.cos(a),y,r*Math.sin(a)]:[(j-depth/2)*.45,y,0],par=prev[Math.min(prev.length-1,Math.floor(j*prev.length/nodes))],c=j===0?mint:blue;line(par,p,c,j===0?.9:.22);point(p,j===0?mint:cyan,j===0?9:4,.86);next.push(p);if(k==='count'&&j&&j-1<prev.length)line(prev[j-1],p,cyan,.32)}
+   if(k==='padic')ring(r,y,cyan,80,.28);prev=next;
+  }
+ }else if(k==='gf2'){
+  scaffold();for(let g=0;g<3;g++){let x=(g-1)*1.55;for(let b=0;b<2;b++){let p=[x+(b-.5)*.28,.78,0];cube(...p,.1,mint,.85);netNode(p,mint,11);line(p,[x,-.1,0],blue,.5)}}
+  for(let i=0;i<4;i++){let p=[(i-1.5)*.32,-.55,0],c=i<3?mint:blue;cube(...p,.13,c,.85);netNode(p,c,i<3?15:5)}
+  stream([0,.52,0],[0,-.34,0],gold,5);line([-1.9,.25,0],[1.9,.25,0],cyan,.5);
+ }else if(k==='matrix'||k==='field'||k==='tensor'){
+  scaffold();for(let i=0;i<3;i++)for(let j=0;j<3;j++){let p=[(i-1)*.65,(j-1)*.65,.05];cube(...p,.23,(i===j?mint:cyan),.52);netNode(p,i===j?mint:blue,5+((i+j)%3)*3)}
+  for(let d of [-1,1]){let p=[d*1.52,.56,.45];cube(...p,.25,d===1?mint:gold,.75);netNode(p,d===1?mint:gold,15);for(let j=0;j<3;j++)stream(p,[d*.66,(j-1)*.65,.05],d===1?mint:gold,4)}
+  if(k==='tensor')for(let a=0;a<3;a++)cube(0,0,-.65+a*.65,.67,cyan,.3);
+ }else if(k==='opt'){
+  scaffold();const f=(x,z)=>.56*x*x+.42*z*z-1.25;for(let i=-8;i<=8;i++){let x=i*.17;curve(t=>{let z=(t-.5)*2.7;return [x,f(x,z),z]},blue,50);let z=i*.17;curve(t=>{let x=(t-.5)*2.7;return[x,f(x,z),z]},cyan,50)}
+  curve(t=>{let x=1.15*(1-t),z=.9*(1-t);return[x,f(x,z)+.035,z]},gold,40);netNode([0,-1.25,0],mint,19);
+ }else if(k==='root'){
+  axes();line([-1.52,-.55,0],[-1.52,.72,0],gold,.9);line([1.52,-.55,0],[1.52,.72,0],gold,.9);
+  for(let i=0;i<14;i++){let x=-1.52+3.04*i/13;line([x,-.5,0],[x,.57,0],blue,.15)}
+  line([-1.52,-.72,0],[1.52,-.72,0],mint,.95);netNode([0,0,0],mint,24);
+ }else{
+  axes();
+  if(k==='poly'){curve(t=>{let x=t*2-1;return[x*1.8,(3+5*x+7*x*x-3*x*x*x)/8-.45,0]},mint);for(let j=0;j<4;j++){let x=-1.5+j*.96,h=[3,5,7,-3][j]/7;line([x,0,.4],[x,h,.4],gold,.7);point([x,h,.4],gold,8)}}
+  else if(k==='deriv'){curve(t=>[(t-.5)*3.4,(t-.5)*2.4,0],mint);line([-.9,-.63,.18],[.9,.63,.18],gold,.95);netNode([0,0,0],mint,18)}
+  else if(k==='taylor'){curve(t=>{let x=(t-.5)*2;return[x*1.7,Math.exp(Math.sin(x))*.95-1.0,0]},mint);curve(t=>{let x=(t-.5)*2;return[x*1.7,(1+x+x*x/2-x**4/8)*.95-1.0,.15]},gold)}
+  else if(k==='integral'||k==='moment'){let power=k==='integral'?4:30;for(let i=0;i<=80;i++){let t=i/80,x=t*2-1,y=t**power*1.65;line([x,-.66,0],[x,y-.66,0],mint,.38);if(i%8===0)point([x,y-.66,0],mint,5)}curve(t=>[t*2-1,t**power*1.65-.66,0],mint)}
+  else if(k==='wave'){for(let j=0;j<7;j++){let z=(j-3)*.29;curve(t=>[(t-.5)*3.4,(t-.5)*1.2+z*.6,z],j===6?mint:cyan); }netNode([0,0,0],gold,12)}
+  else if(k==='ode'){for(let i=0;i<9;i++){let y=-.9+i*.25;line([-1.8,y,0],[1.8,y,0],blue,.15)}curve(t=>[3.6*t-1.8,.56,0],mint);netNode([-1.8,.56,0],gold,11);netNode([1.8,.56,0],mint,15)}
+  else if(k==='special'){curve(t=>{let x=.05+.9*t;return[(t-.5)*3.3,.37/(Math.sqrt(x*(1-x)))-.95,0]},mint);curve(t=>{let x=.13+3*t;return[(t-.5)*3.3,.69*Math.exp(-x)/Math.sqrt(x)-.65,.15]},gold)}
+  else if(k==='stats'){curve(t=>[(t-.5)*3.3,8*t*(1-t)**2-.6,0],gold);curve(t=>[(t-.5)*3.3,1000*t**9*(1-t)**4-.6,.15],mint)}
+ }
+}
 
 function build(){
  points=[];lines=[];stars();
@@ -212,6 +278,8 @@ function build(){
     else{for(let i=0;i<7;i++)for(let j=0;j<7;j++){let p=[-.45+i*.15,-.65+j*.215,0];point(p,(j===2||i===4)?mint:cyan,5.5,.8);if(j<6)line(p,[p[0],p[1]+.215,0],cyan,.35);if(i<6)line(p,[p[0]+.15,p[1],0],cyan,.35)}cube(0,0,0,.74,cyan,.5)}
     for(let i=0;i<4;i++){let p=[1.25,.78-i*.5,.12*(i%2)];stream([.48,0,0],p,mint,6);cube(...p,.14,mint,.82);netNode(p,mint,10)}
   }
+ }else if(scene.kind==='math'){
+  mathGeometry(scene.mode);
  }else if(scene.kind==='topology'){
   // Illustration of candidate placement roles, never live machine counts.
   scaffold();const mode=scene.placement;

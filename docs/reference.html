@@ -40,7 +40,7 @@
     <p class="lead">Native mathematical capabilities, reproducible examples, architecture and limits.</p>
     <nav aria-label="Reference sections">
       <a href="index.html#math2">Audience introductions</a>
-      <a href="demos/index.html?v=hereditary2">Interactive demos</a>
+      <a href="demos/index.html?v=frontier1">Interactive demos</a>
       <a href="#math2">Structure-aware computing</a>
       <a href="#capabilities">Mathematical areas</a>
       <a href="#examples">Exact examples</a>
@@ -90,6 +90,15 @@
 
   <section id="examples">
     <h2>Examples</h2>
+    <h3>Observe arithmetic at hereditary tower heights</h3>
+    <p>With T = 2<sup>2<sup>65536</sup></sup>, R = 2<sup>T</sup> and S = 2<sup>R</sup>, this native example uses structured tower specifications and an admitted power expression observed modulo a word.</p>
+    <pre><code>T=2^(2^65536)
+R=2^T
+A=tetration(2,T)
+B=tetration(3,R)
+towermod(record.triple(4,A,B),1000000007)
+# 40405846</code></pre>
+    <p><a href="extreme.html#ten-frontiers">Ten-frontier native reference</a> includes executable file arithmetic, precise local transcendental enclosures at S places, higher-order calculus, retained tensors, rare-event bounds and independent-process proof reuse. Towers are specifications with supported exact observations, not unrestricted scalars.</p>
     <h3>Work with a number without writing it out</h3>
     <p>Take a five-bit motif and ask for five selected bits at a position more than 2<sup>1000</sup> cells away. The ordinary expression returns <strong>28</strong>, without expanding the intervening cells.</p>
     <pre><code>bits.tile_window(7,5,5*2^1000+3,5)</code></pre>
@@ -177,7 +186,7 @@ polynomial.rational.verify_bernstein_sign_certificate(P,record.pair(0,1),1,recor
       <dt>Guardian</dt><dd>Checks mathematical claims and their required conditions.</dd>
       <dt>En Passant</dt><dd>Retains useful verified mathematical knowledge for later calculations.</dd>
       <dt>Canonical mathematical rules</dt><dd>Describe methods, applicability and executable capabilities so they can be inspected and reused.</dd>
-      <dt>Mathematical bibliography</dt><dd>Optional actual-path reference reports identify supported mathematical rules and sources used by a calculation. Admitted proofs can also expose their dependency-specific bibliography, including through supported durable reuse. Coverage is explicitly partial; citations are not proof. <a href="demos/evidence.html?v=hereditary2#bibliography">Explore native bibliography examples.</a></dd>
+      <dt>Mathematical bibliography</dt><dd>Optional actual-path reference reports identify supported mathematical rules and sources used by a calculation. Admitted proofs can also expose their dependency-specific bibliography, including through supported durable reuse. Coverage is explicitly partial; citations are not proof. <a href="demos/evidence.html?v=frontier1#bibliography">Explore native bibliography examples.</a></dd>
       <dt>Governor</dt><dd>Accounts for computational work, memory and cancellation. Mathematical exactness is not a promise that every input fits the available grants.</dd>
     </dl>
     <p>Prefer independently verified, applicable mathematical evidence to redundant computation when admission and reuse cost less.</p>

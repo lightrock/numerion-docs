@@ -75,9 +75,9 @@
     <p class="lead">Mathematical intelligence at extraordinary scales.</p>
     <p class="definition">An exact native C mathematical engine for humans and AI, designed from the outset for <strong>hereditary scale</strong> — beyond the physical reach of conventional dense arbitrary-precision arithmetic.</p>
     <p>Arbitrary precision removes fixed word-size limits, but a dense number still needs storage proportional to its digits. At hereditary scale, even its digit count, exponent or precision may be too large to write out. <strong>What mathematics is possible with numbers that seem transcomputational?</strong> Numerion explores this frontier by retaining exact recursive structure, computing and verifying supported results without dense expansion. <a href="extreme.html">Explore hereditary scale.</a></p>
-    <p><strong>Even the requested precision is hereditary:</strong> for H = 2<sup>2<sup>65536</sup></sup>, the native engine has certified a nonzero transcendental enclosure narrower than 10<sup>−H</sup>. <a href="extreme.html#hereditary-enclosures">See the exact bounds.</a></p>
+    <p><strong>Even the tower height, derivative order and requested precision are hereditary.</strong> Let T = 2<sup>2<sup>65536</sup></sup>, R = 2<sup>T</sup> and S = 2<sup>R</sup>. Native results now include arithmetic observations on towers of height T and R, a nonzero transcendental enclosure narrower than 10<sup>−S</sup>, and actual gigabyte files combined with a hereditary-height tower. <a href="extreme.html#ten-frontiers">Explore the ten verified frontiers.</a></p>
     <nav aria-label="Documentation sections">
-      <a href="demos/index.html?v=hereditary2">Interactive demos</a>
+      <a href="demos/index.html?v=frontier1">Interactive demos</a>
       <a href="extreme.html">Extreme-scale examples</a>
       <a href="#start">Get started</a>
       <a href="#math2">Introduction for…</a>
@@ -90,7 +90,7 @@
 
   <section class="overview" aria-label="Explore Numerion interactively">
     <h2>See what the engine can do</h2>
-    <p>Explore <a href="demos/index.html?v=hereditary2">15 interactive demonstrations</a> of recorded native mathematics: from everyday arithmetic and calculus to hereditary-scale tensors, number theory, cellular automata, lossless compression and verified mathematical knowledge. The browser draws the figures; the mathematical evidence comes from native execution. For much larger mixed-domain calculations, see <a href="extreme.html"><strong>the extreme-scale native examples</strong></a>.</p>
+    <p>Explore <a href="demos/index.html?v=frontier1">15 interactive demonstrations</a> of recorded native mathematics: from everyday arithmetic and calculus to hereditary-scale tensors, number theory, cellular automata, lossless compression and verified mathematical knowledge. The browser draws the figures; the mathematical evidence comes from native execution. For much larger mixed-domain calculations, see <a href="extreme.html"><strong>the extreme-scale native examples</strong></a>.</p>
   </section>
 
   <section id="start">
@@ -111,9 +111,9 @@
       <tbody>
         <tr><th scope="row"><a href="#visitor">A curious visitor</a></th><td><strong>Multiply numbers whose bit lengths are too large to write down</strong> — obtain an exact 64-bit product window.</td></tr>
         <tr><th scope="row"><a href="#student">Math student</a></th><td><strong>Hereditary precision</strong> — certify nonzero transcendental bounds and extract exact digits after a hereditary offset.</td></tr>
-        <tr><th scope="row"><a href="#ai-researcher">AI researcher &amp; developer</a></th><td><strong>10 tensor coefficients become 4</strong> with exact current-value equivalence; explore better model representations.</td></tr>
-        <tr><th scope="row"><a href="#math-researcher">Mathematics researcher</a></th><td><strong>Rule 30 at hereditary time</strong> — discover a rotational quotient, verify its period and reuse mathematical facts.</td></tr>
-        <tr><th scope="row"><a href="#operator">Data center operator</a></th><td><strong>898 MB base, 240 MB exponent, 52.576 PB virtual root input</strong> — exact residue in 3.091 seconds.</td></tr>
+        <tr><th scope="row"><a href="#ai-researcher">AI researcher &amp; developer</a></th><td><strong>Exact contraction, gradient and curvature at logical shape T × R × S</strong> — investigate better model representations.</td></tr>
+        <tr><th scope="row"><a href="#math-researcher">Mathematics researcher</a></th><td><strong>Tower heights and derivative orders are hereditary</strong> — verify exact observations and reuse mathematical facts.</td></tr>
+        <tr><th scope="row"><a href="#operator">Data center operator</a></th><td><strong>Three files totaling over 1 GiB, combined with a tower of hereditary height</strong> — exact residue 659 in 2.962 seconds.</td></tr>
         <tr><th scope="row"><a href="#ai">An AI system (GPT, Claude, Gemini…)</a></th><td><strong>Use a power tower as an operand</strong> — ask for an exact observation, not an impossible expansion; reuse admitted knowledge.</td></tr>
       </tbody>
     </table>
@@ -136,7 +136,7 @@
       <p class="answer">Save an exact number with 2<sup>1000</sup> + 1 binary digits in a 2,685-byte session.</p>
       <p class="math-example">H = 2<sup>2<sup>1000</sup></sup></p>
       <p>H has a logical bit length far beyond any practical storage capacity. In a recorded native test, Numerion saved H inside a compact session, exited, reopened the record and again obtained the exact remainder <strong>269,165,086</strong> modulo 1,000,000,007. A separate native observation gives H modulo 97 = <strong>61</strong>.</p>
-      <p><a href="demos/index.html?v=hereditary2#scale">Explore the number</a> · <a href="demos/index.html?v=hereditary2#files">See the save and reopen test</a></p>
+      <p><a href="demos/index.html?v=frontier1#scale">Explore the number</a> · <a href="demos/index.html?v=frontier1#files">See the save and reopen test</a></p>
       <p class="scope"><strong>Scope:</strong> a retained exact representation of this power, not 2<sup>1000</sup> physically allocated bits. The saved byte count is for the complete session in this fixture.</p>
     </div>
     <p>This is <strong>hereditary scale</strong>: quantities whose sizes, exponents or addresses can themselves be represented as enormous structured mathematical values. The AI can concentrate on your question while Numerion performs and checks applicable mathematics.</p>
@@ -151,14 +151,14 @@
       <p class="answer">What is the chance of throwing 1,001 heads in a row?</p>
       <p class="math-example">(1/2)<sup>1001</sup> = 1/2<sup>1001</sup></p>
       <p>Numerion returns the exact probability, even though it is smaller than 10<sup>−300</sup>. The answer is still a nonzero rational number, not a simulation estimate. Then ask what happens when the number of trials or the model's parameters become enormous: supported exact probability and moment identities can retain the answer without constructing the denominator.</p>
-      <p><a href="demos/index.html?v=hereditary2#lab">Try the probability example</a> · <a href="demos/index.html?v=hereditary2#stats">Explore exact statistical inference</a></p>
+      <p><a href="demos/index.html?v=frontier1#lab">Try the probability example</a> · <a href="demos/index.html?v=frontier1#stats">Explore exact statistical inference</a></p>
       <p class="scope"><strong>Scope:</strong> independent fair flips; the 1,001-trial test uses a finite exponent. For a separate hereditary-coordinate Beta(2,1) CDF, the native engine independently checks that the retained probability times H² equals 1.</p>
     </div>
     <div class="evidence">
       <p class="answer">The same exact calculus rule with a hereditary coefficient.</p>
       <p class="math-example">∫₀¹ x⁴ dx = 1/5 &nbsp; · &nbsp; (Hx)′ at x = 0 is H</p>
       <p>Native rational integration produces bounds [1/5, 1/5]; the certified lower and upper values agree. In the second example H = 2<sup>2<sup>1000</sup></sup>, and the derivative retains H exactly. Even the familiar sum 7/12 + 5/18 returns 31/36, not a rounded decimal.</p>
-      <p><a href="demos/index.html?v=hereditary2#analysis">Calculus examples</a> · <a href="demos/index.html?v=hereditary2#numbers">Arithmetic and number systems</a> · <a href="demos/index.html?v=hereditary2#algebra">Algebra</a></p>
+      <p><a href="demos/index.html?v=frontier1#analysis">Calculus examples</a> · <a href="demos/index.html?v=frontier1#numbers">Arithmetic and number systems</a> · <a href="demos/index.html?v=frontier1#algebra">Algebra</a></p>
       <p class="scope"><strong>Scope:</strong> the displayed integral and derivative are specific verified polynomial quadrature and formal-series cases, not unrestricted symbolic integration or differentiation.</p>
     </div>
     <div class="evidence">
@@ -174,6 +174,7 @@
       <p><a href="extreme.html#precision">Hereditary precision in calculus</a> · <a href="extreme.html#decimal">Exact decimal digit counts</a> · <a href="extreme.html#padic">Hereditary p-adic digit windows</a></p>
       <p class="scope"><strong>Scope:</strong> certified zero-width ODE enclosure for a nilpotent system; exact digit population of supported structured sequences; not arbitrary digits of a general irrational number.</p>
     </div>
+    <p>The latest native tests go further: for T = 2<sup>2<sup>65536</sup></sup>, R = 2<sup>T</sup>, S = 2<sup>R</sup>, a T-th derivative of R·x<sup>S</sup> has exact retained degree S−T and coefficient 0 modulo 1009. The exact probability of all zero outcomes in S fair Bernoulli trials is 2<sup>−S</sup>. <a href="extreme.html#frontier-calculus">Higher-order calculus</a> · <a href="extreme.html#frontier-probability">Hereditary probability</a>.</p>
     <p>Ask your AI for the relevant assumptions, identities, proof steps and, where available, the mathematical bibliography. A language-model explanation is not itself a verified proof.</p>
     <p class="next"><strong>Try it:</strong> change the limits of the integral or the coefficient of x; ask the AI to predict the result before checking it with Numerion.</p>
   </section>
@@ -189,16 +190,22 @@
         <div><strong>10 → 4</strong><span>physical coefficients</span></div>
       </div>
       <p>Joint rank reduction and radix-class coalescence preserve the supported tensor's exact current value, even though a class has extent H = 2<sup>2<sup>1000</sup></sup>. In another native fixture an exact one-coordinate patch reduces the normalized CP loss from <strong>4 to 0</strong>, with zero loss independently reconstructed and certified by nonnegativity.</p>
-      <p><a href="demos/index.html?v=hereditary2#tensors">Tensor and radix discovery</a> · <a href="demos/index.html?v=hereditary2#symbolic">Symbolic optimization and gradients</a></p>
+      <p><a href="demos/index.html?v=frontier1#tensors">Tensor and radix discovery</a> · <a href="demos/index.html?v=frontier1#symbolic">Symbolic optimization and gradients</a></p>
       <p class="scope"><strong>Scope:</strong> supported structured CP fixtures. Exact current-value equivalence does not imply every independent parameter or derivative identity is preserved. These are not end-to-end neural-network training or model compression benchmarks.</p>
     </div>
     <p>For a larger mixed-domain example, a structured sequence of 4R enormous coefficients, where R = 2<sup>2<sup>2<sup>16</sup></sup></sup>, undergoes numeric Burrows–Wheeler ordering and a global Walsh observation, followed by an exact inverse-transform check. <a href="extreme.html#transforms">Native result and measurements</a>. This demonstrates the underlying structural signal mathematics, not a neural-network benchmark.</p>
+    <div class="evidence">
+      <p class="answer">A tensor with hereditary dimensions, parameters and exact derivatives.</p>
+      <p class="math-example">T = 2<sup>2<sup>65536</sup></sup>, R = 2<sup>T</sup>, S = 2<sup>R</sup></p>
+      <p>For a supplied compressed tensor circuit of logical shape T × R × S, Numerion verifies the contraction TRS·TR, gradient [TRS·R, TRS·T] and Hessian-vector [TRS, TRS]. Each axis has one retained class, and the five exact comparisons agree. <a href="extreme.html#frontier-tensors">Native tensor result and scope</a>.</p>
+      <p class="scope"><strong>Scope:</strong> supplied exact factors and compressed classes, not arbitrary latent tensor discovery or a measured neural-network training speedup.</p>
+    </div>
     <h3>Apply the ingredients to your own models</h3>
     <p>Explore low-rank factorizations of weight or attention-projection matrices, sparse exceptions and redundant parameters; compare contraction orders, exact gradients and Hessian-vector products, and representation or encoding costs. Native joint tensor/radix discovery can look for favorable mathematical structure and a suitable storage representation together. Exact replay can establish lossless equivalence where it applies; approximate compression must be assessed separately for error and downstream model quality.</p>
     <div class="evidence">
       <p class="answer">Structure in tensor data can also become a better physical encoding.</p>
       <p>A native 32,768-byte interleaved tensor fixture compresses to a complete <strong>375-byte</strong> nested tensor/radix frame, compared with 3,421 bytes for the direct NLC1 encoding. Native and portable exact replay recover the original bytes.</p>
-      <p><a href="demos/index.html?v=hereditary2#compress">See the complete encoding comparison</a></p>
+      <p><a href="demos/index.html?v=frontier1#compress">See the complete encoding comparison</a></p>
       <p class="scope"><strong>Scope:</strong> deliberately structured test data and a bounded encoding search, not random-input compression or a measured transformer weight-file result. Search work also has a cost.</p>
     </div>
     <p class="next"><strong>Try it:</strong> have your AI test one structured layer, contraction or optimizer fixture; measure preserved values, gradients, encoded bytes and total compute before and after. For LLM tool-loop efficiency, see the <a href="#ai">AI system introduction</a>.</p>
@@ -212,19 +219,20 @@
       <p class="answer">Observe Rule 30 at time 2<sup>2<sup>65536</sup></sup> + 1000.</p>
       <p>At a fixed distance of 49 from the moving right edge, Numerion returns the exact 64-bit word <code>b3d2d2b5cb5aa946</code> using an established dyadic recurrence, independently checked against a packed-integer prototype. A different native finite-cone calculation with fixed four-bit contexts counts permitted two-generation ancestors across a hereditary wildcard interior L = 2<sup>2<sup>65536</sup></sup>: exactly <strong>2<sup>L−4</sup></strong>, in 988 governed work credits.</p>
       <p>In a separate native eight-cell Rule 30 ring, Numerion discovers a rotational quotient of period 5 rather than a full-state period of 40, verifies its shift, and obtains the exact state <strong>7</strong> at generation H = 2<sup>2<sup>65536</sup></sup>.</p>
-      <p><a href="extreme.html#rotation-jump">Rotational quotient and exact native result</a> · <a href="demos/index.html?v=hereditary2#ca">Interactive Rule 30 figures</a></p>
+      <p><a href="extreme.html#rotation-jump">Rotational quotient and exact native result</a> · <a href="demos/index.html?v=frontier1#ca">Interactive Rule 30 figures</a></p>
       <p class="scope"><strong>Scope:</strong> fixed-distance and constrained-cone hypotheses and exact finite-ring symmetry. The 40-to-5 period reduction is not a measured timing speedup. These results do not solve the single-seed center-column problem or predict unrestricted nonlinear evolution.</p>
     </div>
     <div class="evidence">
       <p class="answer">Discover a prime certificate, then independently replay the proof.</p>
       <p>Native ECPP discovered and verified chains of 12 and 18 links for the explicit 256- and 521-bit primes 2<sup>256</sup>−2<sup>32</sup>−977 and 2<sup>521</sup>−1. Shared modular roots, class-field towers, isogenies and admitted interior prime facts can be reused in related problems.</p>
       <p>In a separate verified recurrence demand, warm exact coverage used <strong>241</strong> work credits rather than <strong>16,703</strong> for fresh admission.</p>
-      <p><a href="demos/index.html?v=hereditary2#nt">Number theory and ECPP</a> · <a href="demos/index.html?v=hereditary2#proof">Proof and knowledge reuse</a></p>
+      <p><a href="demos/index.html?v=frontier1#nt">Number theory and ECPP</a> · <a href="demos/index.html?v=frontier1#proof">Proof and knowledge reuse</a></p>
       <p class="scope"><strong>Scope:</strong> bounded discovery for specific primes and scoped recurrence reuse. Credits are internal work measures; a bounded discovery miss proves neither compositeness nor impossibility.</p>
     </div>
     <p>Go further across mathematical domains: <a href="extreme.html#mixed-primes">combine hereditary prime valuations, a normalized p-adic unit and seven Hensel lifts</a>, then verify the exact mixed residue; or <a href="extreme.html#tower-real">combine hereditary bases, exponents and requested numerical precision</a>.</p>
+    <p>For A=tetration(2,T), B=tetration(3,R) with hereditary heights T and R, the native engine obtains A<sup>B</sup> mod 1,000,000,007 = <strong>40,405,846</strong> and independently verifies the supported comparison A&lt;B. <a href="extreme.html#frontier-towers">Tower arithmetic and its limits</a>.</p>
     <h3>Mathematics that accumulates</h3>
-    <p><strong>Colossus</strong> selects applicable mathematical routes; <strong>Guardian</strong> verifies witnesses and mathematical conditions; <strong>En Passant</strong> retains admitted knowledge when beneficial. Inspect exact subjects, lemma premises, theorem dependencies and supported <a href="demos/evidence.html?v=hereditary2#bibliography">proof-specific bibliographies</a>. Reopened evidence must be independently admitted, not trusted merely because a matching record was found.</p>
+    <p><strong>Colossus</strong> selects applicable mathematical routes; <strong>Guardian</strong> verifies witnesses and mathematical conditions; <strong>En Passant</strong> retains admitted knowledge when beneficial. Inspect exact subjects, lemma premises, theorem dependencies and supported <a href="demos/evidence.html?v=frontier1#bibliography">proof-specific bibliographies</a>. Reopened evidence must be independently admitted, not trusted merely because a matching record was found.</p>
     <p class="next"><strong>Try it:</strong> establish a reusable lemma or exact relation, save its witness and ask a related query after reload. Compare the cost of fresh derivation and verified reuse.</p>
   </section>
 
@@ -240,25 +248,25 @@
         <div><strong>1,048,588 × 524,292 B</strong><span>two physical integer operand sizes</span></div>
       </div>
       <p>The adaptive multiplication planner and transform reuse return the full independently verified product. This is real CPU work; no hypothetical dense-expansion baseline is needed.</p>
-      <p><a href="demos/index.html?v=hereditary2#ai">See the measured multiplication benchmark</a></p>
+      <p><a href="demos/index.html?v=frontier1#ai">See the measured multiplication benchmark</a></p>
       <p class="scope"><strong>Scope &amp; limits:</strong> one matched native workload/build; the faster route used additional accounted peak memory. CPU seconds are not wall-clock latency, GPU utilization or metered energy.</p>
     </div>
 
     <div class="evidence">
-      <p class="answer">2. Raise a 898 MB file-backed integer to the power of a separate 240 MB file-backed integer.</p>
-      <p class="math-example">X = integer from 898 MB file; Y = integer from 240 MB file</p>
-      <pre><code>R = root(2^420608000000000000, 496)
-((X * R) + R - 1)^Y mod 251 = 21</code></pre>
-      <p>The exponent is supplied by 1.92 billion actual input bits. The mixed base has a logical extent of 106 TB + 898 MB, and the virtual radicand is 52.576 PB.</p>
+      <p class="answer">2. Combine physical gigabyte files with a power tower whose height is hereditary.</p>
+      <p class="math-example">T = 2<sup>2<sup>65536</sup></sup>; R = 2<sup>T</sup>; S = 2<sup>R</sup>; H = tetration(2,T)</p>
+      <pre><code>X = integer from /usr/bin/ls
+Y = integer from /usr/bin/bash
+Z = integer from 1 GiB generated binary noise
+((X + H)^(Y^R) + Z*S) mod 1009 = 659</code></pre>
       <div class="metric-strip">
-        <div><strong>1.138 GB</strong><span>real input files</span></div>
-        <div><strong>52.576 PB</strong><span>logical extent of a structured virtual radicand</span></div>
-        <div><strong>138,044 B</strong><span>peak engine-accounted RAM (about 135 KiB)</span></div>
-        <div><strong>3.091 s</strong><span>median elapsed time across three native warm runs</span></div>
+        <div><strong>1,075,198,872 B</strong><span>actual input and snapshot bytes</span></div>
+        <div><strong>185,833 B</strong><span>peak governor-accounted RAM</span></div>
+        <div><strong>2.962 s</strong><span>snapshot, query and independent oracle</span></div>
+        <div><strong>8.117 s</strong><span>full process elapsed including noisy source generation</span></div>
       </div>
-      <p>Governed immutable file snapshots and exact retained arithmetic reduce the root/mixed-arithmetic/modular-power calculation to a verified final remainder of <strong>21</strong>. The virtual operand is never densely expanded.</p>
-      <p><a href="extreme.html#file-exponent">Read the complete mixed-mode calculation and benchmark</a> · <a href="demos/index.html?v=hereditary2#files">Interactive file I/O evidence</a></p>
-      <p class="scope"><strong>Scope &amp; limits:</strong> the 52.576 PB is logical, not physical read traffic or storage saved from an actual dense run. The real input still occupied disk and incurred I/O. Accounted engine RAM excludes OS cache and is not process RSS.</p>
+      <p><a href="extreme.html#gigabyte-tower">Complete expression, actual I/O, RSS and native verification</a> · <a href="demos/index.html?v=frontier1#files">Interactive file arithmetic</a>. The earlier 898 MB/240 MB file example with virtual 52.576 PB radicand remains <a href="extreme.html#file-exponent">available here</a>.</p>
+      <p class="scope"><strong>Scope &amp; limits:</strong> exact word-modulus observation, not expanded exponentiation. Input bytes include synthetic noise; immutable snapshots occupy disk. Engine-accounted RAM excludes OS cache and is not process RSS (measured maximum RSS: 8,704 KiB). Executable bytes vary by system; exact native result 659 matches this run's independent oracle.</p>
     </div>
 
     <div class="evidence">
@@ -268,7 +276,7 @@
         <div><strong>359,299 → 1,690</strong><span>evaluation work credits, unseeded vs resident seed</span></div>
       </div>
       <p>A verified immutable modular16 lookup table supports repeated calculations, including after source closure. Reuse and owner-lifetime checks avoid redundant reads and work when the exact table is applicable. In another workload a raw 32,768-byte structured tensor fixture becomes a 375-byte lossless frame, reducing physical storage and the bytes that would need to be moved.</p>
-      <p><a href="demos/index.html?v=hereditary2#share">Lookup reuse and local coordination</a> · <a href="demos/index.html?v=hereditary2#compress">Lossless encoding</a></p>
+      <p><a href="demos/index.html?v=frontier1#share">Lookup reuse and local coordination</a> · <a href="demos/index.html?v=frontier1#compress">Lossless encoding</a></p>
       <p class="scope"><strong>Scope &amp; limits:</strong> the seeded work comparison excludes import cost; engine credits are not CPU time. Compression includes frame costs but is not universally beneficial. NAS/LAN, cluster and centralized placement are architectural directions; verified local tests do not constitute deployed multi-host benchmarks.</p>
     </div>
 
@@ -286,6 +294,7 @@
 
     <div class="evidence">
       <p class="answer">1. Delegate the precision as well as the calculation.</p>
+      <p>Now let S = 2<sup>2<sup>2<sup>2<sup>65536</sup></sup></sup></sup>. The native calculator verifies a strictly positive enclosure of log(1+2<sup>−4S</sup>) with nonzero width 2<sup>−8S</sup> &lt; 10<sup>−S</sup>. It returns the exact 24-digit decimal window of 1/97 after S digits: <code>360824742268041237113402</code>. <a href="extreme.html#frontier-precision">Native precision and observation</a>.</p>
       <p class="math-example">H = 2<sup>2<sup>65536</sup></sup>, &nbsp; B = 2<sup>H</sup></p>
       <p>Numerion verifies B<sup>H</sup> = 2<sup>H²</sup> with an H-place precision request, and separately certifies a nonzero enclosure of e<sup>−4H</sup> narrower than 10<sup>−H</sup>. A separate native run correctly rounds 5<sup>ln(3/2)</sup> to <strong>10,000 decimal places</strong>, retaining the full integer coefficient. Ask for the exact expression, bounds or selected observation you actually need instead of filling your context with digits.</p>
       <p><a href="extreme.html#tower-real">Exact hereditary power and 10,000-place result</a> · <a href="extreme.html#hereditary-enclosures">Certified hereditary bounds</a></p>
@@ -297,7 +306,7 @@
         <div><strong><code>2^4096+1</code></strong><span>8-byte equivalent formula</span></div>
       </div>
       <p>For H = 2<sup>2<sup>4096</sup></sup>, the bit length is exactly 2<sup>4096</sup> + 1. The compact formula carries all the mathematical information needed to continue an exact calculation; expand only if the user requires the digits. Hereditary Value Objects let supported mathematical operations preserve the structure internally as well.</p>
-      <p><a href="demos/index.html?v=hereditary2#ai">Compact answer evidence</a> · <a href="demos/index.html?v=hereditary2#scale">Hereditary observations</a></p>
+      <p><a href="demos/index.html?v=frontier1#ai">Compact answer evidence</a> · <a href="demos/index.html?v=frontier1#scale">Hereditary observations</a></p>
       <p class="scope"><strong>Scope:</strong> 154.25× fewer text bytes for an equivalent presentation, not a measured tokenizer result or a claim that the recorded native renderer emitted the formula. Actual model tokens and full tool-loop overhead depend on the interface and tokenizer.</p>
     </div>
     <div class="evidence">
@@ -307,13 +316,13 @@
         <div><strong>41,694 → 2,382</strong><span>matched native extraction work credits (~17.5× reduction)</span></div>
       </div>
       <p>Both paths obtain the same already-retained 3×3 rational matrix inverse. Ask for the complete structured result rather than requesting each entry in a separate sequence. A supported tool integration can avoid repeated call machinery and give you an exact answer for the next step.</p>
-      <p><a href="demos/index.html?v=hereditary2#ai">Reproduce the structured extraction comparison</a></p>
+      <p><a href="demos/index.html?v=frontier1#ai">Reproduce the structured extraction comparison</a></p>
       <p class="scope"><strong>Scope:</strong> native engine calls and retirements, not measured LLM API requests; excludes the earlier matrix inversion. No measured model latency or tokens.</p>
     </div>
     <div class="evidence">
       <p class="answer">3. Stop proving the same mathematics again.</p>
       <p>Native proof reuse matched an admitted relative cellular-ring recurrence and spent <strong>241 work credits</strong> rather than <strong>16,703</strong> for fresh admission (69.3× lower credits). In a separate hereditary-value example, a polynomial theorem about T = 2<sup>2<sup>65536</sup></sup> can be saved and independently replayed with its scoped mathematical dependencies and bibliography. An admitted theorem can become a reusable input to later exact reasoning.</p>
-      <p><a href="demos/index.html?v=hereditary2#proof">Recorded knowledge reuse</a> · <a href="demos/evidence.html?v=hereditary2#bibliography">Bibliography and proof provenance</a></p>
+      <p><a href="demos/index.html?v=frontier1#proof">Recorded knowledge reuse</a> · <a href="demos/evidence.html?v=frontier1#bibliography">Bibliography and proof provenance</a></p>
       <p class="scope"><strong>Scope:</strong> exact matched subjects, scopes, owned dependencies and verifier conditions; not arbitrary cached assertions, unrestricted theorem proving or guaranteed reuse speed for cold records.</p>
     </div>
     <h3>How to work with Numerion</h3>
@@ -325,7 +334,7 @@
       <li><strong>Reuse:</strong> keep useful admitted mathematical objects and dependency references, checking cold admissions and choosing reuse only when worthwhile.</li>
       <li><strong>Evaluate:</strong> compare correctness, time, tokens and resources over the full workflow; distinguish work credits, CPU time, packed bytes and model tokens.</li>
     </ol>
-    <p><a href="reference.html#using">Native integration and operation discovery</a> · <a href="reference.html#architecture">Engine contracts</a> · <a href="demos/evidence.html?v=hereditary2">Recorded evidence and reproduction</a></p>
+    <p><a href="reference.html#using">Native integration and operation discovery</a> · <a href="reference.html#architecture">Engine contracts</a> · <a href="demos/evidence.html?v=frontier1">Recorded evidence and reproduction</a></p>
     <p class="scope"><strong>Access:</strong> use an authorized native environment, calculator or C API. The gallery replays native evidence and is not an arbitrary-input engine service. Numerion augments your mathematical tool use; it does not replace your model weights or language reasoning.</p>
     <p class="next"><strong>First task:</strong> pick a calculation you would normally reason through in text. Ask Numerion for the smallest faithful result, independently check it, and compare the full model/tool workflow. Reuse the admitted result for a later related query if appropriate.</p>
   </section>
@@ -342,9 +351,9 @@
       <a id="limits" href="reference.html#limits">Limits and verification</a>
     </div>
     <p class="scope"><strong>Scope:</strong> Numerion is not a universal shortcut for arbitrary mathematics; exactness is subject to supported domains, admissible representations and resource grants. The public gallery specifies native checkpoints, source paths and measurement units. Token, energy, model-training and production-network benefits must be evaluated on actual workloads.</p>
-    <p><a href="#math2">Back to introductions</a> · <a href="demos/index.html?v=hereditary2">Interactive gallery</a></p>
+    <p><a href="#math2">Back to introductions</a> · <a href="demos/index.html?v=frontier1">Interactive gallery</a></p>
   </section>
-  <footer>Numerion · Native mathematical intelligence · <a href="demos/evidence.html?v=hereditary2">Evidence and provenance</a></footer>
+  <footer>Numerion · Native mathematical intelligence · <a href="demos/evidence.html?v=frontier1">Evidence and provenance</a></footer>
 </main>
 <script>
 (() => {

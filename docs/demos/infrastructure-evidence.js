@@ -2,6 +2,7 @@
 window.NUMERION_INFRA_EVIDENCE = {
  checkpoint:"5e73afaa22b0e60ca5543b7c608e3146a4d9524e",
  file:{
+  tower:{inputBytes:1075198872,snapshotBytes:1075198872,peakAccountedBytes:185833,seconds:2.962,fullSeconds:8.117,maxRssKiB:8704,result:659,checkpoint:"c910776dfd13292102c8e46df680bd276084beb2",source:"evidence/hereditary-frontier-01/file-backed.txt; evidence/hereditary-frontier-01/file-runtime.txt; evidence/hereditary-frontier-01/README.md"},
   huge:{inputBytes:1138000000,virtualRadicandBytes:52576000000000000,peakAccountedBytes:138044,seconds:3.091,result:21,snapshotBytes:1138000000,source:"evidence/ARCH-CLOSURE-37.md"},
   tiles:{inputBytes:134217731,bulkTileBytes:65536,smallTileBytes:4096,bulkCalls:2049,smallCalls:32769,bulkPeak:69860,smallPeak:8420,credits:268505314,source:"evidence/ARCH-CLOSURE-37.md"},
   durable:{exponent:1000,savedBytes:2685,residue:269165086,mixedResidue:281185612,source:"evidence/real-workload-01/workloads.jsonl"}

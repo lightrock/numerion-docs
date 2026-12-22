@@ -6,6 +6,24 @@ window.NUMERION_RESEARCH_EVIDENCE = {
       "intro": "Hereditary integer structure, modular arithmetic, exact factor discovery, elliptic curves, class invariants and independently replayed primality certificates.",
       "cases": [
         {
+          "key": "towerHeights",
+          "label": "Hereditary-height towers",
+          "title": "Observe arithmetic between towers whose heights are hereditary",
+          "formula": "A=tetration(2,T); B=tetration(3,R); A, B, A+B, A^B mod 1000000007",
+          "result": "A^B mod m = 40405846",
+          "detail": "Exact residues A=661944226, B=409530057, sum=71474276 and power=40405846 modulo 1,000,000,007. Native comparisons establish A<B and tetration(3,T)>A. An eighth-root observation gives 142 mod 1009.",
+          "scope": "Structured tower specifications, not unrestricted arithmetic scalars; word modulus, verified periods/transients, bounded expression depth. Crossed comparisons and general roots or division may decline.",
+          "expr": "T=2^(2^65536)\nR=2^T\nS=2^R\nA=tetration(2,T)\nB=tetration(3,R)\ntowermod(A,1000000007)\ntowermod(B,1000000007)\ntowermod(record.triple(1,A,B),1000000007)\ntowermod(record.triple(4,A,B),1000000007)\ntowercompare(A,B)\ntowermod(towerroot(A,8),1009)",
+          "actual": "661944226\n409530057\n71474276\n40405846\n-1\n142",
+          "lemma": "Verified Carmichael exponent reduction, prime-power nonunit transients and CRT.",
+          "scene": "towerHeights",
+          "source": "evidence/hereditary-frontier-01/README.md; evidence/hereditary-frontier-01/calculator-input.txt; evidence/hereditary-frontier-01/calculator-output.txt",
+          "sourceURL": "https://github.com/lightrock/numerion/blob/c910776dfd13292102c8e46df680bd276084beb2/evidence/hereditary-frontier-01/README.md",
+          "checkpoint": "c910776dfd13292102c8e46df680bd276084beb2",
+          "scale": "Hereditary frontier observation",
+          "question": "Reproduce the recorded native calculation and independently verify the exact result. Preserve its governed retained representations."
+        },
+        {
           "key": "ntfactor",
           "label": "Hereditary valuations",
           "title": "Factor without ever expanding the integer",
@@ -345,6 +363,25 @@ window.NUMERION_RESEARCH_EVIDENCE = {
       "name": "Proof, reasoning & mathematical memory",
       "intro": "Colossus: bounded, resource-aware search over admissible mathematical routes. Guardian: independent witness validation and exact scoped admission. En Passant: verified memoization and economic retention of mathematical claims.",
       "cases": [
+        {
+          "key": "proofTowerReuse",
+          "label": "Independent-process tower proof",
+          "title": "Reuse a verified Carmichael proof across native processes",
+          "formula": "λ(1009)=1008; distinct tower bases 2 and 3",
+          "result": "559 → 281 credits",
+          "detail": "The producer obtains the factor proof and exact residue 960. A separate process hits and verifies the same durable proof while obtaining different residue 548. Proof acquisition work decreases from 559 to 281 credits.",
+          "scope": "Same factor-proof acquisition measure across different tower queries; not a comparison of identical full jobs, elapsed time or generalized autonomous theorem discovery.",
+          "expr": null,
+          "actual": "producer: status=0 credits=559; residue=960\nconsumer: status=1 credits=281; residue=548",
+          "lemma": "Immutable factor-proof admission, Carmichael reduction and independent replay.",
+          "scene": "proofTowerReuse",
+          "source": "evidence/hereditary-frontier-01/proof-reuse.txt; evidence/hereditary-frontier-01/README.md",
+          "sourceURL": "https://github.com/lightrock/numerion/blob/c910776dfd13292102c8e46df680bd276084beb2/evidence/hereditary-frontier-01/README.md",
+          "checkpoint": "c910776dfd13292102c8e46df680bd276084beb2",
+          "scale": "Hereditary frontier observation",
+          "question": "Run the fresh-proof producer and consumer commands in the native verification README; independently check proof acquisition and both distinct residues.",
+          "comparison": null
+        },
         {
           "key": "proofroute",
           "label": "Colossus · route selection",

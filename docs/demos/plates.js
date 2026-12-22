@@ -133,6 +133,56 @@ function rotation30(){
  q.note('The period ratio is exact; it is not a measured timing speedup.',428);return q;
 }
 
+// Ten-frontier plates: symbolic extents, actual native observations, and measured physical resources.
+function frontierBracket(title,arg,left,right,width,target){
+ let q=plate('Exact endpoint bracket · symbolic positions',title);
+ q.tag(380,42,arg,'slate',19);q.label(380,84,title,{size:17,width:680,weight:650});
+ let l=150,r=610,y=210;
+ q.rect(l,y-23,r-l,46,'greenFill');q.outline(l,y-23,r-l,46,'green',2);
+ q.line(l,y-44,l,y+42,'green',2.5);q.line(r,y-44,r,y+42,'green',2.5);
+ q.label(l,145,left,{size:21,weight:700,color:'green',width:250});
+ q.label(r,145,right,{size:21,weight:700,color:'green',width:250});
+ q.tag(380,y,'certified exact endpoints','green',19);
+ q.line(l,274,r,274,'slate',2);q.line(l,264,l,284,'slate',2);q.line(r,264,r,284,'slate',2);
+ q.tag(380,313,width,'green',21);q.tag(380,362,target,'green',23);
+ q.note('Symbolic bracket; endpoint spacing is not a numerical scale.',427);return q;
+}
+function towerPlate(){
+ let q=plate('Tower-expression observations · residue table','A and B have hereditary heights. Only exact residues modulo 1,000,000,007 are shown; residues do not measure tower magnitudes.');
+ q.box(48,44,310,90,'A = tetration(2,T)','T = 2^(2^65536)','ochre');
+ q.box(402,44,310,90,'B = tetration(3,R)','R = 2^T','ochre');
+ q.tag(380,166,'Exact residues mod 1,000,000,007','slate',19);
+ [['A','661,944,226'],['B','409,530,057'],['A+B','71,474,276'],['A^B','40,405,846']].forEach(([n,v],i)=>{let x=48+(i%2)*354,y=192+Math.floor(i/2)*87;q.box(x,y,310,74,n,v,i===3?'green':'slate')});
+ q.note('Structured tower specifications; verified comparison A < B. Residues are not sizes.',423);return q;
+}
+function fileTower(){
+ let q=plate('Physical inputs → retained expression → exact residue','Three actual files are admitted as unsigned integers. The mixed tower expression gives residue 659 independently checked; physical file sizes, timing and accounted memory are distinct quantities.');
+ [['ls','158,632 bytes'],['bash','1,298,416 bytes'],['Generated noise','1,073,741,824 bytes']].forEach(([a,b],i)=>{let x=34+i*236;q.box(x,39,220,78,a,b,'ochre');q.arrow(x+110,120,380+(i-1)*116,158,'slate',1.7)});
+ q.box(117,165,526,101,'((X + H)^(Y^R) + Z·S) mod 1009','H = tetration(2,T); T = 2^(2^65536)','slate');
+ q.arrow(380,270,380,303,'green',2.5);
+ q.box(264,310,232,67,'659','exact verified residue','green');
+ q.note('2.962 s snapshot/query/oracle; 185,833 B accounted RAM; input snapshots remain on disk.',426);return q;
+}
+function tensorFrontier(){
+ let q=plate('Compressed factor incidence · exact calculus','Three logical axes T,R,S and two rank-2 factors sharing axis R; supplied single-class geometry, with exact contracted value, gradient and Hessian-vector.');
+ q.tag(380,32,'Logical tensor shape T × R × S','slate',22);
+ for(let [x,a] of [[110,'T'],[380,'R'],[650,'S']]){q.disk(x,102,28,'ochre');q.label(x,102,a,{size:23,weight:700,color:'#fffdf4'});}
+ q.box(100,173,204,68,'Factor 1','axes T,R','slate');q.box(456,173,204,68,'Factor 2','axes R,S','slate');
+ for(let [x,z] of [[110,202],[380,202],[380,558],[650,558]])q.line(x,130,z,172,'slate',2);
+ q.arrow(202,244,325,284,'green',2);q.arrow(558,244,435,284,'green',2);
+ q.tag(380,286,'M = T·R·S','green',19);
+ [['Value','M·T·R'],['Gradient','[M·R, M·T]'],['Hessian-vector','[M, M]']].forEach(([a,b],i)=>q.box(35+i*238,314,214,69,a,b,'green'));
+ q.note('All five scalar comparisons agree. One retained class per axis; not a dense tensor.',432);return q;
+}
+function rebasedPlate(){
+ let q=plate('Sparse binary window · compressed addresses','Native R-bit slice begins at bit S; its exact rebased value equals 1+2^(R−1). Positions are symbolic.');
+ q.tag(380,44,'T = 2^(2^65536)   R = 2^T   S = 2^R','slate',19);
+ q.box(67,154,106,82,'1','bit S','green');q.box(587,154,106,82,'1','bit S+R−1','green');
+ q.rect(192,174,376,40,'fill');q.outline(192,174,376,40,'ochre');q.tag(380,194,'0 … 0','ochre',22);
+ q.arrow(380,244,380,286,'slate',2);
+ q.tag(380,319,'1 + 2^(R−1)','green',26);
+ q.note('Rebase at S; the R-bit span is retained, not expanded or drawn to scale.',420);return q;
+}
 function build(s,st,c){
  const key=c?.key||s.mode;
  if(s.kind==='topology')return topology(s);
@@ -147,11 +197,24 @@ function build(s,st,c){
   if(s.challenge==='ca')return anchor('L');
   let q=plate('Sparse indexed array · broken scale','The exact requested projection at hereditary index H.');q.line(80,220,335,220,'slate',3);q.dashed(335,220,470,220,'ochre',3);q.line(470,220,680,220,'slate',3);for(const [x,v,l] of [[110,3,'index 0'],[520,7,'index H'],[650,2,'index H+1']]){q.disk(x,220,7,'slate');q.line(x,220,x,130,'green',2.5);q.disk(x,130,16,'green');q.label(x,130,v,{color:'#fffdf4',weight:700,size:17});q.label(x,250,l,{size:17});}q.tag(380,185,'… 2^(2^1000) …','ochre',16);q.note('Requested order: H, H+1, 0 → [7, 2, 3]',333);return q;
  }
- if(s.kind==='files'){let d=I.file[s.case];if(s.case==='tiles')return measured('Identical snapshot; physical calls each direction.',[['4 KiB tiles',d.smallCalls,'red'],['64 KiB tiles',d.bulkCalls,'green']],'Calls per direction');if(s.case==='durable')return process('Native session saved and reopened.',[['H','2^(2^1000)','ochre'],['2,685 B','saved session','slate'],['269,165,086','same residue','green']],'Immutable record → fresh process → independent exact observation.');return process('Physical files and virtual mathematical value are different quantities.',[['1.138 GB','two physical files','ochre'],['52.576 PB','virtual radicand','slate'],['21','exact remainder','green']],'Peak engine-accounted RAM: 138,044 bytes; virtual operand not expanded.');}
+ if(s.kind==='files'){if(s.case==='tower')return fileTower();let d=I.file[s.case];if(s.case==='tiles')return measured('Identical snapshot; physical calls each direction.',[['4 KiB tiles',d.smallCalls,'red'],['64 KiB tiles',d.bulkCalls,'green']],'Calls per direction');if(s.case==='durable')return process('Native session saved and reopened.',[['H','2^(2^1000)','ochre'],['2,685 B','saved session','slate'],['269,165,086','same residue','green']],'Immutable record → fresh process → independent exact observation.');return process('Physical files and virtual mathematical value are different quantities.',[['1.138 GB','two physical files','ochre'],['52.576 PB','virtual radicand','slate'],['21','exact remainder','green']],'Peak engine-accounted RAM: 138,044 bytes; virtual operand not expanded.');}
  if(s.kind==='compress')return compression(s.case);
  if(s.kind==='share'){let d=I.lookup[s.case];if(s.case==='resident')return measured('One import; comparison of subsequent evaluation costs.',[['Unseeded',d.unseeded,'red'],['Resident table',d.resident,'green']],'Governed work credits');if(s.case==='durable')return measured('Exact row generation, cold retrieval and warm retrieval.',[['Generate',d.generate,'ochre'],['Cold',d.cold,'slate'],['Warm',d.warm,'green']],'Governed work credits');if(s.case==='hereditary')return measured('Same exact retained histogram product.',[['Direct',d.direct,'red'],['Retained product',d.product,'green']],'Evaluation work credits');return process('Local durable task protocol.',[['Scoped task','immutable input','ochre'],['Native worker','governed work','slate'],['Independent check','admit result','green']],'Native spool / durable task fixtures, not a measured distributed deployment.');}
  // Cases use their semantic key, not shared legacy decorative scene names.
  switch(key){
+ case 'digitS':{let q=digitWindow('360824742268041237113402','offset');q.description='Exact fractional digits of 1/97 after S = 2^(2^(2^(2^65536))) places; omitted prefix is not constructed.';for(let l of q.labels){l.text=l.text.replace('H = 2^(2^65536)','S = 2^R; R = 2^T; T = 2^(2^65536)').replace('Preceding H','Preceding S').replace('H+','S+').replace('H-digit','S-digit')}return q;}
+ case 'bitsR':return rebasedPlate();
+ case 'mixedS':return formula('Three exact retained arithmetic identities.',[['Root','(2^(496T))^(1/496)=R','ochre'],['Divide','SR/R = S','slate'],['Cancel','(S−R)+R = S','green']],'Three entire-value comparisons agree; not unrestricted GCD/LCM.');
+ case 'precisionS':return frontierBracket('ln(1+x), x = 2^(−4S)','S = 2^R, R = 2^T, T = 2^(2^65536)','x − x²','x','width = x² = 2^(−8S)','0 < width < 10^(−S)');
+ case 'sinR':return frontierBracket('sin(x), x = 2^(−4R)','R = 2^T; T = 2^(2^65536)','x − x³','x + x³','width = 2x³','width < 2^(−R)');
+ case 'coshS':return frontierBracket('cosh(y), y = 2^(−4S)','S = 2^R; R = 2^T','1 + y²/2','1 + y²/2 + y⁴','width = y⁴','width < 2^(−S)');
+ case 'derivativeS':return formula('Exact monomial derivative coefficient observation.',[['R·x^S','hereditary degree S','ochre'],['Differentiate T times','hereditary order','slate'],['Degree S−T','coefficient mod 1009 = 0','green']],'A residue of zero is not a zero derivative. (S)₅ mod 1009 = 419.');
+ case 'integralTS':return formula('Exact sparse polynomial definite integral.',[['x^T + R·x^(T+1)','retained polynomial','ochre'],['Integrate on [0,1]','exact monomial identity','slate'],['1/(T+1)+R/(T+2)','verified rational result','green']],'T and R are hereditary; whole-result equality is verified.');
+ case 'towerHeights':return towerPlate();
+ case 'tensorS':return tensorFrontier();
+ case 'rareS':return frontierBracket('Probability of any success in T independent trials','p = 2^(−S) > 0','Tp − C(T,2)p²','Tp','positive lower endpoint','P(all zero in S fair trials) = 2^(−S)');
+ case 'hyperS':return formula('Exact hypergeometric moments with hereditary population.',[['S, R, T','population, successes, draws','ochre'],['Mean RT/S','exact rational','slate'],['Variance','mean·(S−R)/S·(S−T)/(S−1)','green']],'Both complete retained moment formulas compare exactly equal.');
+ case 'proofTowerReuse':return measured('Proof acquisition credits for the same verified factor proof across different tower queries; producer residue 960, consumer residue 548.',[['Producer: acquire',559,'ochre'],['Consumer: verified HIT',281,'green']],'Proof acquisition work credits');
  case 'decimalwindow':return digitWindow('360824742268041237113402','offset');
  case 'decimalcoefficient':return formula('Exact terminating coefficient and independently checked residue.',[['3/2','exact rational','ochre'],['3·2^(H−1)·5^H','retained integer C','slate'],['C mod 97 = 4','finite observation','green']],'C / 10^H = 3/2 exactly; H = 2^(2^65536).');
  case 'cancel':return formula('Multiplication and division preserve exact retained factors.',[['A × B','retained product','ochre'],['÷ A','shared-factor cancellation','slate'],['B','exact equality','green']],'A and B have hereditary repetition counts.');

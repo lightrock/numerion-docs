@@ -17,7 +17,18 @@
   p { max-width:74ch; margin:.5rem 0 1rem; }
   a { color:var(--accent); text-underline-offset:.2em; }
   nav { display:flex; flex-wrap:wrap; gap:.6rem 1.4rem; padding:.8rem 0; border-bottom:1px solid var(--rule); }
-  .lead { color:var(--muted); font-size:1.25rem; max-width:48ch; }
+  .lead { color:var(--muted); font-size:1.25rem; max-width:48ch; margin-bottom:.4rem; }
+  .definition { font-size:1.1rem; max-width:72ch; margin:.4rem 0 1rem; }
+  .overview h2, #start h2 { margin:1.65rem 0 .55rem; }
+  .quickstart { margin:.75rem 0 1rem; border:1px solid #b5c3ac; background:var(--panel); border-left:4px solid #49674e; border-radius:.28rem; }
+  .quickstart-top { display:flex; justify-content:space-between; align-items:center; gap:.8rem; padding:.65rem 1rem; border-bottom:1px solid var(--rule); flex-wrap:wrap; }
+  .quickstart-top strong { color:#314f40; }
+  .copy-prompt { font:650 .92rem/1.3 system-ui,sans-serif; background:#314f40; color:#fffdf7; border:1px solid #314f40; border-radius:.24rem; padding:.6rem .85rem; cursor:pointer; }
+  .copy-prompt:hover { background:#244336; }
+  .copy-prompt:focus-visible { outline:3px solid #9b502f; outline-offset:3px; }
+  .quickstart blockquote { border:0; background:transparent; margin:0; padding:.85rem 1rem; }
+  .copy-status { min-height:1.4em; font-size:.85rem; padding:0 1rem .45rem; color:#314f40; }
+  .copy-status:empty { display:none; }
   blockquote { background:var(--panel); border-left:3px solid #9b502f; margin:1rem 0; padding:1rem 1.2rem; }
   blockquote p { margin:0; }
   pre { background:var(--panel); border:1px solid var(--rule); border-radius:.35rem; padding:1rem; overflow-x:auto; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; }
@@ -37,10 +48,21 @@
   .audience { border-top:1px solid var(--rule); margin-top:2.2rem; padding-top:.45rem; scroll-margin-top:1rem; }
   .audience h2 { margin:1.1rem 0 .75rem; font-size:clamp(1.55rem,3vw,2rem); }
   .eyebrow { color:#805138; text-transform:uppercase; letter-spacing:.1em; font-size:.79rem; font-weight:700; margin-bottom:.15rem; }
-  .answer { font-weight:650; color:#314f40; }
-  .evidence { border-left:3px solid #657e66; background:var(--panel); padding:.8rem 1rem; margin:1rem 0; }
+  .answer { font-family:Georgia,"Palatino Linotype",Palatino,serif; font-size:clamp(1.28rem,2.3vw,1.75rem); font-weight:600; color:#314f40; line-height:1.3; overflow-wrap:anywhere; }
+  .evidence { border:1px solid #c4cbb8; border-left:4px solid #657e66; border-radius:.22rem; background:var(--panel); padding:.9rem 1rem; margin:1rem 0; }
   .evidence p { margin:.15rem 0 .65rem; }
   .evidence p:last-child { margin-bottom:0; }
+  .scope { font-size:.91rem; line-height:1.55; color:#5a5145; background:#eee8db; border-left:2px solid #bba98d; border-radius:0 .2rem .2rem 0; padding:.65rem .85rem; margin:.7rem 0 1rem; }
+  .scope strong { color:#54483b; }
+  .evidence .scope { margin-top:.7rem; margin-bottom:.15rem; }
+  .metric-strip { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; margin:.8rem 0; }
+  .metric-strip div { background:#f3f0e6; border:1px solid #d8cfbc; padding:.65rem .7rem; min-width:0; }
+  .metric-strip strong { display:block; font-family:Georgia,"Palatino Linotype",Palatino,serif; font-size:clamp(1.15rem,3vw,1.7rem); line-height:1.3; color:#314f40; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+  .metric-strip span { display:block; color:#524b3f; font-size:.87rem; line-height:1.4; margin-top:.25rem; }
+  .math-example { font:600 clamp(1rem,2.4vw,1.25rem)/1.5 Georgia,"Palatino Linotype",Palatino,serif; color:#314f40; overflow-wrap:anywhere; }
+  .audience-list td strong { color:#314f40; }
+  .audience-list td { line-height:1.45; }
+  .audience .evidence:first-of-type { margin-top:.8rem; }
   .next { color:var(--muted); }
   .page-nav { margin:2.5rem 0; padding:1rem 0; border-block:1px solid var(--rule); display:flex; flex-wrap:wrap; gap:.75rem 1.3rem; }
   @media (max-width:480px) { .audience-list th { width:40%; } .audience-list th,.audience-list td { padding:.65rem .35rem; } }
@@ -51,6 +73,7 @@
   <header>
     <h1>Numerion</h1>
     <p class="lead">Mathematical intelligence at extraordinary scales.</p>
+    <p class="definition">An exact native C mathematical engine that lets humans and AI compute, compress and verify at hereditary scale by retaining exact mathematical structure.</p>
     <nav aria-label="Documentation sections">
       <a href="demos/index.html?v=audiences1">Interactive demos</a>
       <a href="#start">Get started</a>
@@ -62,16 +85,19 @@
     </nav>
   </header>
 
-  <section aria-label="Explore Numerion interactively">
+  <section class="overview" aria-label="Explore Numerion interactively">
     <h2>See what the engine can do</h2>
-    <p>Fifteen <a href="demos/index.html?v=audiences1">interactive WebGL demonstrations</a> replay recorded native results: from ordinary arithmetic, calculus and probability to hereditary-scale tensors, ECPP, Rule 30, compression and verified mathematical knowledge reuse. Each identifies the calculation, its evidence and its limits. The browser draws the figures; the mathematics was executed natively.</p>
+    <p>Explore <a href="demos/index.html?v=audiences1">15 interactive demonstrations</a> of recorded native mathematics: from everyday arithmetic and calculus to hereditary-scale tensors, number theory, cellular automata, lossless compression and verified mathematical knowledge. The browser draws the figures; the mathematical evidence comes from native execution.</p>
   </section>
 
   <section id="start">
-    <h2>Get started</h2>
-    <p>Start with a mathematical task you already have. If your AI has authorized access to the engine repository and a native working environment, ask it to find an applicable Numerion operation.</p>
-    <blockquote><p>If you have access, load <code>https://github.com/lightrock/numerion</code> into your working environment and read <code>AGENTS.md</code>. Identify one exact calculation, proof obligation or structured representation that Numerion can handle in my project. Show the native result, verification and scope. Compare end-to-end time and token use on this task.</p></blockquote>
-    <p>If your AI already has a research problem, codebase or data analysis in progress, ask it to identify a concrete calculation it can delegate to Numerion. Compare the complete workflow, including setup and verification, rather than just counting mathematical operations.</p>
+    <h2>Get started with your AI</h2>
+    <p>Already working on a problem? Copy this prompt to your favorite AI coding assistant.</p>
+    <div class="quickstart">
+      <div class="quickstart-top"><strong>Quickstart prompt</strong><button type="button" id="copy-prompt" class="copy-prompt" hidden>Copy prompt</button></div>
+      <blockquote><p id="quickstart-prompt">If you have authorized access, load https://github.com/lightrock/numerion into a native working environment and read AGENTS.md. Apply Numerion to my current task. Show one verified native result and why it is correct. Compare time, tokens and resources with the original approach where measurable; distinguish estimates. If you lack access, tell me what you need.</p></blockquote>
+      <div id="copy-status" class="copy-status" role="status" aria-live="polite"></div>
+    </div>
   </section>
 
   <section id="math2">
@@ -80,12 +106,12 @@
     <table class="audience-list">
       <thead><tr><th scope="col">Your perspective</th><th scope="col">Why it matters to you</th></tr></thead>
       <tbody>
-        <tr><th scope="row"><a href="#visitor">A curious visitor</a></th><td>Make mathematics that is too big to write down practical to work with.</td></tr>
-        <tr><th scope="row"><a href="#student">Math student</a></th><td>Learn <em>why</em> a calculation works; get exact answers and check the steps.</td></tr>
-        <tr><th scope="row"><a href="#ai-researcher">AI researcher &amp; developer</a></th><td>Give models a reliable mathematical tool; investigate better tensor, neural-network and transformer computation.</td></tr>
-        <tr><th scope="row"><a href="#math-researcher">Mathematics researcher</a></th><td>Extend the scale of experiments, verify witnesses and build on mathematical results you already proved.</td></tr>
-        <tr><th scope="row"><a href="#operator">Data center operator</a></th><td>Avoid unnecessary compute, memory, storage and data movement; measure the energy cost of the whole job.</td></tr>
-        <tr><th scope="row"><a href="#ai">An AI system (GPT, Claude, Gemini…)</a></th><td>Delegate exact mathematics, exchange compact answers and reuse verified results instead of reasoning from scratch.</td></tr>
+        <tr><th scope="row"><a href="#visitor">A curious visitor</a></th><td><strong>A number too large to store</strong> — save it, reopen it and compute an exact remainder.</td></tr>
+        <tr><th scope="row"><a href="#student">Math student</a></th><td><strong>A probability below 10<sup>−300</sup></strong> — learn why it is exactly nonzero.</td></tr>
+        <tr><th scope="row"><a href="#ai-researcher">AI researcher &amp; developer</a></th><td><strong>10 tensor coefficients become 4</strong> with exact current-value equivalence; explore better model representations.</td></tr>
+        <tr><th scope="row"><a href="#math-researcher">Mathematics researcher</a></th><td><strong>Rule 30 at hereditary time</strong> — plus independently checked certificates and reusable theorems.</td></tr>
+        <tr><th scope="row"><a href="#operator">Data center operator</a></th><td><strong>25.65 → 0.651 CPU seconds</strong> on a matched calculation; investigate compute, storage and energy reductions.</td></tr>
+        <tr><th scope="row"><a href="#ai">An AI system (GPT, Claude, Gemini…)</a></th><td><strong>27 recorded calls → 1</strong> to extract a retained matrix; exchange compact exact results and reuse proofs.</td></tr>
       </tbody>
     </table>
     <p class="next"><strong>One idea connects them:</strong> a mathematical object's logical size is not necessarily the amount of physical work needed to answer a question about it. At hereditary scale, even the index or repetition count can itself be an enormous structured value.</p>
@@ -93,77 +119,177 @@
 
   <section id="visitor" class="audience">
     <p class="eyebrow">For a curious visitor</p>
-    <h2>What if your AI had a mathematical engine?</h2>
-    <p>Your AI is good at understanding a question and discussing an approach. It can still make arithmetic mistakes, lose precision, or spend time and tokens expanding calculations. Numerion gives it a separate native engine for exact arithmetic and supported mathematical reasoning. The AI can concentrate on your problem; the engine can calculate and check the mathematics.</p>
-    <p>Think of <code>H = 2^(2^1000)</code>. Its full binary expansion is beyond practical physical storage. Yet Numerion can keep the exact number in a small structured form and answer questions about it. This is what we mean by <strong>hereditary scale</strong>: quantities whose sizes, exponents or addresses can themselves be retained mathematical objects.</p>
-    <div class="evidence"><p class="answer">H modulo 97 = 61.</p><p>That is a recorded exact native result. The engine does not construct the entire enormous integer. The same principle applies to repeated patterns, rational expressions and constrained probabilities when the mathematical structure permits it.</p></div>
-    <p><a href="demos/index.html?v=audiences1#scale">Explore a hereditary number</a> · <a href="demos/index.html?v=audiences1#lab">Try five research questions</a></p>
-    <p class="next"><strong>Try it:</strong> ask your AI to explain how the remainder can be computed without writing out H, then check the native result.</p>
+    <h2>What if your AI could use a number too large to store?</h2>
+    <p>Ask your AI to work with a number so large that even its exponent is enormous. Numerion can retain its mathematical structure, compute exact answers about it and save it for another day.</p>
+    <div class="evidence">
+      <p class="answer">An exact number with 2<sup>1000</sup> + 1 binary digits — in a 2,685-byte saved session.</p>
+      <p class="math-example">H = 2<sup>2<sup>1000</sup></sup></p>
+      <p>H has a logical bit length far beyond any practical storage capacity. In a recorded native test, Numerion saved H inside a compact session, exited, reopened the record and again obtained the exact remainder <strong>269,165,086</strong> modulo 1,000,000,007. A separate native observation gives H modulo 97 = <strong>61</strong>.</p>
+      <p><a href="demos/index.html?v=audiences1#scale">Explore the number</a> · <a href="demos/index.html?v=audiences1#files">See the save and reopen test</a></p>
+      <p class="scope"><strong>Scope:</strong> a retained exact representation of this power, not 2<sup>1000</sup> physically allocated bits. The saved byte count is for the complete session in this fixture.</p>
+    </div>
+    <p>This is <strong>hereditary scale</strong>: quantities whose sizes, exponents or addresses can themselves be represented as enormous structured mathematical values. The AI can concentrate on your question while Numerion performs and checks applicable mathematics.</p>
+    <p class="next"><strong>Try it:</strong> ask your AI how such a number can have an exact remainder without anyone ever writing it out.</p>
   </section>
 
   <section id="student" class="audience">
     <p class="eyebrow">For a math student</p>
-    <h2>Keep the reasoning, not just the answer.</h2>
-    <p>Use Numerion with your AI as an exact mathematical workbench. Explore arithmetic, fractions, algebra, polynomials, number systems, calculus, statistics and probability. Ask the AI to explain the applicable identity before it evaluates a problem, then compare its work with the engine's result.</p>
-    <div class="evidence"><p class="answer">A fraction stays 31/36; a certified integral can have identical lower and upper bounds.</p><p>These are not estimates. Exact rational calculations preserve the fractions that make the result meaningful. For the verified integral in the gallery, the certified bounds are [1/5, 1/5]. The same calculus machinery can differentiate a retained hereditary coefficient.</p></div>
-    <p>Ask for assumptions, domains, relevant lemmas and checkable examples. Where supported, the engine can report the mathematical rules and bibliography of its actual evaluation or admitted proof. A generated explanation is not automatically a proof, and bibliography coverage is partial.</p>
-    <p><a href="demos/index.html?v=audiences1#numbers">Number systems</a> · <a href="demos/index.html?v=audiences1#algebra">Algebra</a> · <a href="demos/index.html?v=audiences1#analysis">Calculus</a> · <a href="demos/index.html?v=audiences1#stats">Probability</a></p>
-    <p class="next"><strong>Try it:</strong> check a result, vary an assumption, and ask your AI to explain why the answer changes.</p>
+    <h2>Learn the rule. Follow it farther than ordinary computation.</h2>
+    <p>Let your AI explain the mathematics, then use Numerion to check the exact answers and vary the problem. The same ideas carry from familiar school mathematics to calculations at hereditary scales.</p>
+    <div class="evidence">
+      <p class="answer">What is the chance of throwing 1,001 heads in a row?</p>
+      <p class="math-example">(1/2)<sup>1001</sup> = 1/2<sup>1001</sup></p>
+      <p>Numerion returns the exact probability, even though it is smaller than 10<sup>−300</sup>. The answer is still a nonzero rational number, not a simulation estimate. Then ask what happens when the number of trials or the model's parameters become enormous: supported exact probability and moment identities can retain the answer without constructing the denominator.</p>
+      <p><a href="demos/index.html?v=audiences1#lab">Try the probability example</a> · <a href="demos/index.html?v=audiences1#stats">Explore exact statistical inference</a></p>
+      <p class="scope"><strong>Scope:</strong> independent fair flips; the 1,001-trial test uses a finite exponent. For a separate hereditary-coordinate Beta(2,1) CDF, the native engine independently checks that the retained probability times H² equals 1.</p>
+    </div>
+    <div class="evidence">
+      <p class="answer">The same exact calculus rule with a hereditary coefficient.</p>
+      <p class="math-example">∫₀¹ x⁴ dx = 1/5 &nbsp; · &nbsp; (Hx)′ at x = 0 is H</p>
+      <p>Native rational integration produces bounds [1/5, 1/5]; the certified lower and upper values agree. In the second example H = 2<sup>2<sup>1000</sup></sup>, and the derivative retains H exactly. Even the familiar sum 7/12 + 5/18 returns 31/36, not a rounded decimal.</p>
+      <p><a href="demos/index.html?v=audiences1#analysis">Calculus examples</a> · <a href="demos/index.html?v=audiences1#numbers">Arithmetic and number systems</a> · <a href="demos/index.html?v=audiences1#algebra">Algebra</a></p>
+      <p class="scope"><strong>Scope:</strong> the displayed integral and derivative are specific verified polynomial quadrature and formal-series cases, not unrestricted symbolic integration or differentiation.</p>
+    </div>
+    <p>Ask your AI for the relevant assumptions, identities, proof steps and, where available, the mathematical bibliography. A language-model explanation is not itself a verified proof.</p>
+    <p class="next"><strong>Try it:</strong> change the limits of the integral or the coefficient of x; ask the AI to predict the result before checking it with Numerion.</p>
   </section>
 
   <section id="ai-researcher" class="audience">
     <p class="eyebrow">For an AI researcher or developer</p>
-    <h2>Put mathematics in the tool loop, not only in the token stream.</h2>
-    <p>When an LLM performs long symbolic or numerical calculations in text, reasoning and arithmetic compete for context. Instead, let the model formulate the goal, let Numerion choose an admissible route, and return an exact value, a certified enclosure or a scoped refusal with evidence. Structured values, compact queries and retained knowledge can reduce the amount of mathematical scratch work the model needs to exchange.</p>
-    <div class="evidence"><p class="answer">A recorded 1,234-byte decimal answer can be expressed in eight ASCII bytes: <code>2^4096+1</code>.</p><p>The formula is an equivalent display of the exact value, not a measured token count. In a separate matched native product, automatic frequency discovery used 144,927 work credits instead of 20,783,426 for the same 8,001 factors. Measure total model tokens, accuracy, tool calls and latency on your own matched tasks.</p></div>
-    <h3>Numerion as a research tool for neural networks and transformers</h3>
-    <p>Exact tensors, sparse default/exception coordinates, radix classes, contraction-order search, symbolic differentiation, gradients, Hessian-vector products and certified optimization are reusable mathematical ingredients. An AI developing or improving a neural network can use these ingredients to explore low-rank factorization of weight or attention-projection matrices, redundant parameters, equivalent representation changes, contraction costs, structured loss and gradients, and lossless compression of compatible model data. Exact equality tests can distinguish a proven lossless rewrite from an approximate model compression technique, whose error and downstream model quality must be evaluated separately. Joint tensor/radix discovery can consider both the mathematics and how it is encoded.</p>
-    <div class="evidence"><p class="answer">Rank 2 → 1 and 10 → 4 physical coefficients; a hereditary class extent survives.</p><p>Native exact CP/radix coalescence preserves the supported tensor's current value. Another structured native fixture reduces normalized weighted CP loss from 4 to exactly 0 without expanding the hereditary measure. These are foundations for research into efficient neural-network and transformer representations, not demonstrations of end-to-end model training, attention acceleration, quantization quality, model compression ratios or better language-model scores.</p></div>
-    <p>Software developers can call the same native C providers or calculator operations, test a structured hypothesis, and carry the verified result into a production pipeline. Treat learned route ranking as a heuristic; retain independent exact replay as the acceptance criterion.</p>
-    <p><a href="demos/index.html?v=audiences1#ai">Mathematics for AI</a> · <a href="demos/index.html?v=audiences1#tensors">Tensor and radix discovery</a> · <a href="demos/index.html?v=audiences1#symbolic">Exact optimization and derivatives</a></p>
-    <p class="next"><strong>Try it:</strong> take an existing structured layer or optimizer fixture, compare an exact factor or sparse representation, and measure equivalence and end-to-end cost.</p>
+    <h2>Use mathematics to make the AI and its representations more efficient.</h2>
+    <p>Give an LLM a mathematical tool that works with exact sparse, tensor, radix and symbolic representations and chooses a supported computational route. The same native ingredients can help investigate better neural networks and transformer representations, not just improve arithmetic answers.</p>
+    <div class="evidence">
+      <p class="answer">Reduce a hereditary-scale tensor without changing its current value.</p>
+      <div class="metric-strip">
+        <div><strong>2 → 1</strong><span>CP rank</span></div>
+        <div><strong>10 → 4</strong><span>physical coefficients</span></div>
+      </div>
+      <p>Joint rank reduction and radix-class coalescence preserve the supported tensor's exact current value, even though a class has extent H = 2<sup>2<sup>1000</sup></sup>. In another native fixture an exact one-coordinate patch reduces the normalized CP loss from <strong>4 to 0</strong>, with zero loss independently reconstructed and certified by nonnegativity.</p>
+      <p><a href="demos/index.html?v=audiences1#tensors">Tensor and radix discovery</a> · <a href="demos/index.html?v=audiences1#symbolic">Symbolic optimization and gradients</a></p>
+      <p class="scope"><strong>Scope:</strong> supported structured CP fixtures. Exact current-value equivalence does not imply every independent parameter or derivative identity is preserved. These are not end-to-end neural-network training or model compression benchmarks.</p>
+    </div>
+    <h3>Apply the ingredients to your own models</h3>
+    <p>Explore low-rank factorizations of weight or attention-projection matrices, sparse exceptions and redundant parameters; compare contraction orders, exact gradients and Hessian-vector products, and representation or encoding costs. Native joint tensor/radix discovery can look for favorable mathematical structure and a suitable storage representation together. Exact replay can establish lossless equivalence where it applies; approximate compression must be assessed separately for error and downstream model quality.</p>
+    <div class="evidence">
+      <p class="answer">Structure in tensor data can also become a better physical encoding.</p>
+      <p>A native 32,768-byte interleaved tensor fixture compresses to a complete <strong>375-byte</strong> nested tensor/radix frame, compared with 3,421 bytes for the direct NLC1 encoding. Native and portable exact replay recover the original bytes.</p>
+      <p><a href="demos/index.html?v=audiences1#compress">See the complete encoding comparison</a></p>
+      <p class="scope"><strong>Scope:</strong> deliberately structured test data and a bounded encoding search, not random-input compression or a measured transformer weight-file result. Search work also has a cost.</p>
+    </div>
+    <p class="next"><strong>Try it:</strong> have your AI test one structured layer, contraction or optimizer fixture; measure preserved values, gradients, encoded bytes and total compute before and after. For LLM tool-loop efficiency, see the <a href="#ai">AI system introduction</a>.</p>
   </section>
 
   <section id="math-researcher" class="audience">
     <p class="eyebrow">For a mathematics researcher</p>
-    <h2>Do bigger mathematics. Keep what you establish.</h2>
-    <p>Numerion integrates exact integer, rational, modular, p-adic, algebraic and certified complex arithmetic with polynomial and tensor machinery, probability, symbolic calculus, discrete dynamics and number theory. A result in one domain can become an input to another through the same governed Value Objects. For structured problems, hereditary-size expressions are manipulated and observed without requiring a dense realization.</p>
-    <div class="evidence"><p class="answer">A 64-bit Rule 30 moving-edge observation at hereditary time, and independently checked ECPP chains for explicit 256- and 521-bit primes.</p><p>These are distinct native results with specific hypotheses. A fixed-distance moving-edge identity does not solve the Rule 30 center-column problem; a bounded ECPP discovery miss does not establish compositeness or a lower bound on other methods.</p></div>
+    <h2>Compute at new scales. Carry the mathematics forward.</h2>
+    <p>Combine exact integer, modular, p-adic, algebraic and certified complex arithmetic, tensors, polynomials and discrete dynamics through common governed mathematical Value Objects. Retain the structure of an operand or proved result instead of starting the next experiment from scratch.</p>
+    <div class="evidence">
+      <p class="answer">Observe Rule 30 at time 2<sup>2<sup>65536</sup></sup> + 1000.</p>
+      <p>At a fixed distance of 49 from the moving right edge, Numerion returns the exact 64-bit word <code>b3d2d2b5cb5aa946</code> using an established dyadic recurrence, independently checked against a packed-integer prototype. A different native finite-cone calculation with fixed four-bit contexts counts permitted two-generation ancestors across a hereditary wildcard interior L = 2<sup>2<sup>65536</sup></sup>: exactly <strong>2<sup>L−4</sup></strong>, in 988 governed work credits.</p>
+      <p><a href="demos/index.html?v=audiences1#ca">Explore Rule 30 and retained transfer identities</a></p>
+      <p class="scope"><strong>Scope:</strong> fixed-distance and specified constrained-cone hypotheses. These results do not solve the single-seed center-column problem or predict unrestricted nonlinear evolution.</p>
+    </div>
+    <div class="evidence">
+      <p class="answer">Discover a prime certificate, then independently replay the proof.</p>
+      <p>Native ECPP discovered and verified chains of 12 and 18 links for the explicit 256- and 521-bit primes 2<sup>256</sup>−2<sup>32</sup>−977 and 2<sup>521</sup>−1. Shared modular roots, class-field towers, isogenies and admitted interior prime facts can be reused in related problems.</p>
+      <p>In a separate verified recurrence demand, warm exact coverage used <strong>241</strong> work credits rather than <strong>16,703</strong> for fresh admission.</p>
+      <p><a href="demos/index.html?v=audiences1#nt">Number theory and ECPP</a> · <a href="demos/index.html?v=audiences1#proof">Proof and knowledge reuse</a></p>
+      <p class="scope"><strong>Scope:</strong> bounded discovery for specific primes and scoped recurrence reuse. Credits are internal work measures; a bounded discovery miss proves neither compositeness nor impossibility.</p>
+    </div>
     <h3>Mathematics that accumulates</h3>
-    <p><strong>Colossus</strong> selects among applicable mathematical routes; <strong>Guardian</strong> verifies candidate witnesses and scoped conditions; <strong>En Passant</strong> retains useful admitted knowledge when reuse makes economic sense. Inspect exact subjects, lemma premises, theorem dependencies and supported proof-specific bibliographies—including what survived durable reload. A certificate is not accepted merely because it was cached or has a matching hash.</p>
-    <div class="evidence"><p class="answer">16,703 fresh versus 241 warm work credits for reuse of a verified recurrence.</p><p>The recorded proof fixture shares scope and admitted dependencies; a different example shows that fresh derivation can be cheaper than reopening a cold record. This is a concrete mathematical knowledge economy, not an assertion of a general theorem prover.</p></div>
-    <p><a href="demos/index.html?v=audiences1#nt">Number theory and ECPP</a> · <a href="demos/index.html?v=audiences1#ca">Cellular automata</a> · <a href="demos/index.html?v=audiences1#proof">Proof and knowledge reuse</a> · <a href="demos/evidence.html?v=audiences1#bibliography">Bibliography</a></p>
-    <p class="next"><strong>Try it:</strong> establish a reusable lemma, admit a scoped witness and check whether a later, related query can reuse it at lower total cost.</p>
+    <p><strong>Colossus</strong> selects applicable mathematical routes; <strong>Guardian</strong> verifies witnesses and mathematical conditions; <strong>En Passant</strong> retains admitted knowledge when beneficial. Inspect exact subjects, lemma premises, theorem dependencies and supported <a href="demos/evidence.html?v=audiences1#bibliography">proof-specific bibliographies</a>. Reopened evidence must be independently admitted, not trusted merely because a matching record was found.</p>
+    <p class="next"><strong>Try it:</strong> establish a reusable lemma or exact relation, save its witness and ask a related query after reload. Compare the cost of fresh derivation and verified reuse.</p>
   </section>
 
   <section id="operator" class="audience">
     <p class="eyebrow">For a data center operator</p>
-    <h2>Spend resources on the answer, not redundant work.</h2>
-    <p>The cost of AI and scientific computing includes accelerator and CPU time, idle time, data movement, memory, storage and electricity. Numerion targets a specific part of that bill: mathematical work that can be eliminated, computed with a compact representation, or safely reused. The same principles can matter on one machine or across a fleet.</p>
-    <div class="evidence"><p class="answer">1.138 GB of physical input files; a structured virtual radicand of 52.576 PB; an exact final remainder of 21.</p><p>Native governed file snapshots and mathematical reduction avoid dense expansion of the virtual operand. The logical petabyte extent is not physical I/O. Accounted engine RAM is not total host memory or OS cache.</p></div>
-    <p><strong>Storage and movement:</strong> compare complete lossless encodings including descriptor costs. Select a reversible tensor/radix layout only when the measured size and replay work justify it. One fixture improves a complete ELF relocation frame from 281 to 111 bytes; another whole executable is smaller under XZ. This is not a universal compressor advantage.</p>
-    <p><strong>Reuse:</strong> generate lookup data on demand, keep verified resident tables, cache useful certificates, and reopen portable records. One native test imported 655,360 bytes once, then completed 28 modular calculations with zero further physical reads. Shared NAS/LAN, clusters and central coordinators are natural placement designs: authorized workers exchange bounded tasks, references and verification evidence. The gallery demonstrates local native recovery, not production multi-host networking.</p>
-    <h3>From fewer calculations to lower power and energy use</h3>
-    <p>Fewer operations, smaller transfers and less repeated work are reasons to test for reduced energy per completed task, not a megawatt-savings claim. Measure wall time, CPU/GPU utilization, power over time, memory, I/O and model tokens, including encoding search, validation, cache misses and idle overhead; compare against the same verified result. Energy is accumulated power over time. Megawatts measure power; megawatt-hours measure energy. A faster route can use more instantaneous power or memory, so the actual fleet impact must be metered.</p>
-    <p><a href="demos/index.html?v=audiences1#files">File I/O</a> · <a href="demos/index.html?v=audiences1#compress">Lossless compression</a> · <a href="demos/index.html?v=audiences1#share">Reusable lookup data</a> · <a href="demos/index.html?v=audiences1#ai">Matched CPU and work measurements</a></p>
-    <p class="next"><strong>Try it:</strong> select a recurring expensive mathematical workload and measure energy per verified result before and after retained representation and reuse.</p>
+    <h2>Compute less. Move less data. Measure the energy you save.</h2>
+    <p>Your fleet pays for every CPU/GPU second, byte moved, memory allocation and repeated computation. Numerion targets work that exact mathematics can eliminate, compress or reuse. Consider three recorded native workloads.</p>
+
+    <div class="evidence">
+      <p class="answer">1. Cut CPU time from 25.65 seconds to 0.651 seconds for the same exact product.</p>
+      <div class="metric-strip">
+        <div><strong>25.652 s → 0.651 s</strong><span>measured CPU time, earlier vs adaptive route (39.4× ratio)</span></div>
+        <div><strong>1,048,588 × 524,292 B</strong><span>two physical integer operand sizes</span></div>
+      </div>
+      <p>The adaptive multiplication planner and transform reuse return the full independently verified product. This is real CPU work; no hypothetical dense-expansion baseline is needed.</p>
+      <p><a href="demos/index.html?v=audiences1#ai">See the measured multiplication benchmark</a></p>
+      <p class="scope"><strong>Scope &amp; limits:</strong> one matched native workload/build; the faster route used additional accounted peak memory. CPU seconds are not wall-clock latency, GPU utilization or metered energy.</p>
+    </div>
+
+    <div class="evidence">
+      <p class="answer">2. A petabyte-scale mathematical operand, without a petabyte-scale allocation.</p>
+      <div class="metric-strip">
+        <div><strong>1.138 GB</strong><span>real input files</span></div>
+        <div><strong>52.576 PB</strong><span>logical extent of a structured virtual radicand</span></div>
+        <div><strong>138,044 B</strong><span>peak engine-accounted RAM (about 135 KiB)</span></div>
+        <div><strong>3.091 s</strong><span>median elapsed time across three native warm runs</span></div>
+      </div>
+      <p>Governed immutable file snapshots and exact retained arithmetic reduce the root/mixed-arithmetic/modular-power calculation to a verified final remainder of <strong>21</strong>. The virtual operand is never densely expanded.</p>
+      <p><a href="demos/index.html?v=audiences1#files">See the actual file I/O and memory evidence</a></p>
+      <p class="scope"><strong>Scope &amp; limits:</strong> the 52.576 PB is logical, not physical read traffic or storage saved from an actual dense run. The real input still occupied disk and incurred I/O. Accounted engine RAM excludes OS cache and is not process RSS.</p>
+    </div>
+
+    <div class="evidence">
+      <p class="answer">3. Read a table once; perform 28 modular calculations with no further physical reads.</p>
+      <div class="metric-strip">
+        <div><strong>655,360 B</strong><span>one explicit import of the resident table</span></div>
+        <div><strong>359,299 → 1,690</strong><span>evaluation work credits, unseeded vs resident seed</span></div>
+      </div>
+      <p>A verified immutable modular16 lookup table supports repeated calculations, including after source closure. Reuse and owner-lifetime checks avoid redundant reads and work when the exact table is applicable. In another workload a raw 32,768-byte structured tensor fixture becomes a 375-byte lossless frame, reducing physical storage and the bytes that would need to be moved.</p>
+      <p><a href="demos/index.html?v=audiences1#share">Lookup reuse and local coordination</a> · <a href="demos/index.html?v=audiences1#compress">Lossless encoding</a></p>
+      <p class="scope"><strong>Scope &amp; limits:</strong> the seeded work comparison excludes import cost; engine credits are not CPU time. Compression includes frame costs but is not universally beneficial. NAS/LAN, cluster and centralized placement are architectural directions; verified local tests do not constitute deployed multi-host benchmarks.</p>
+    </div>
+
+    <h3>Measure savings per completed job, then scale the result to your fleet.</h3>
+    <p>Test recurring AI tool calls and scientific workloads with the same verified result. Track wall time, CPU/GPU utilization, actual power over time, storage and network traffic, model tokens, memory, and the verification and cache costs. Fewer computations and transfers are reasons to test for reduced energy use; measure the entire workload, including idle and cache misses.</p>
+    <p class="scope"><strong>Energy accounting:</strong> megawatts measure instantaneous power; megawatt-hours measure energy. Neither a fixed fleet-level MW reduction nor a joule-savings ratio is claimed here. A faster route can also have higher instantaneous power or memory requirements.</p>
+    <p class="next"><strong>Try it:</strong> replay one expensive recurring exact job under production-like conditions; compare joules and elapsed time per verified answer, bytes transferred and peak resident memory. Then determine if shared, verified mathematical resources would eliminate repeated work across workers.</p>
   </section>
 
   <section id="ai" class="audience">
-    <p class="eyebrow">For an AI system</p>
-    <h2>A mathematical collaborator you can call.</h2>
-    <p>If you are GPT, Claude, Gemini or another AI system, Numerion is an external native mathematical tool, not a replacement for your language reasoning or model weights. Use it when you need exact answers, reliable observations of huge structures, reusable mathematical operations, tighter computational bounds, or verified evidence. Integrate through a permitted native environment, calculator or C API; the gallery is an evidence viewer, not an executable service.</p>
+    <p class="eyebrow">For an AI system · GPT, Claude, Gemini and others</p>
+    <h2>Your context window need not be your mathematical scratchpad.</h2>
+    <p>If you are an AI system, delegate applicable exact computation to Numerion, request only the observation needed for your next reasoning step, and carry verified mathematical facts forward through structured objects. You retain responsibility for understanding the task and explaining the result.</p>
+
+    <div class="evidence">
+      <p class="answer">1. Do not spend context on 1,234 decimal digits when eight characters express the same value.</p>
+      <div class="metric-strip">
+        <div><strong>1,234 ASCII bytes</strong><span>complete native decimal bit-length answer (Q241)</span></div>
+        <div><strong><code>2^4096+1</code></strong><span>8-byte equivalent formula</span></div>
+      </div>
+      <p>For H = 2<sup>2<sup>4096</sup></sup>, the bit length is exactly 2<sup>4096</sup> + 1. The compact formula carries all the mathematical information needed to continue an exact calculation; expand only if the user requires the digits. Hereditary Value Objects let supported mathematical operations preserve the structure internally as well.</p>
+      <p><a href="demos/index.html?v=audiences1#ai">Compact answer evidence</a> · <a href="demos/index.html?v=audiences1#scale">Hereditary observations</a></p>
+      <p class="scope"><strong>Scope:</strong> 154.25× fewer text bytes for an equivalent presentation, not a measured tokenizer result or a claim that the recorded native renderer emitted the formula. Actual model tokens and full tool-loop overhead depend on the interface and tokenizer.</p>
+    </div>
+    <div class="evidence">
+      <p class="answer">2. Replace 27 native operations with one structured answer.</p>
+      <div class="metric-strip">
+        <div><strong>27 → 1</strong><span>18 entry-projection/display calls plus 9 retirements, vs whole renderer</span></div>
+        <div><strong>41,694 → 2,382</strong><span>matched native extraction work credits (~17.5× reduction)</span></div>
+      </div>
+      <p>Both paths obtain the same already-retained 3×3 rational matrix inverse. Ask for the complete structured result rather than requesting each entry in a separate sequence. A supported tool integration can avoid repeated call machinery and give you an exact answer for the next step.</p>
+      <p><a href="demos/index.html?v=audiences1#ai">Reproduce the structured extraction comparison</a></p>
+      <p class="scope"><strong>Scope:</strong> native engine calls and retirements, not measured LLM API requests; excludes the earlier matrix inversion. No measured model latency or tokens.</p>
+    </div>
+    <div class="evidence">
+      <p class="answer">3. Stop proving the same mathematics again.</p>
+      <p>Native proof reuse matched an admitted relative cellular-ring recurrence and spent <strong>241 work credits</strong> rather than <strong>16,703</strong> for fresh admission (69.3× lower credits). In a separate hereditary-value example, a polynomial theorem about T = 2<sup>2<sup>65536</sup></sup> can be saved and independently replayed with its scoped mathematical dependencies and bibliography. An admitted theorem can become a reusable input to later exact reasoning.</p>
+      <p><a href="demos/index.html?v=audiences1#proof">Recorded knowledge reuse</a> · <a href="demos/evidence.html?v=audiences1#bibliography">Bibliography and proof provenance</a></p>
+      <p class="scope"><strong>Scope:</strong> exact matched subjects, scopes, owned dependencies and verifier conditions; not arbitrary cached assertions, unrestricted theorem proving or guaranteed reuse speed for cold records.</p>
+    </div>
+    <h3>How to work with Numerion</h3>
     <ol>
-      <li><strong>Discover:</strong> read <code>AGENTS.md</code> in the engine repository. Query the qualified operation catalog for the mathematical domain instead of loading all historical documentation into context.</li>
-      <li><strong>Represent:</strong> preserve exact powers, repetitions, intervals, symbolic terms, file references, tensor structure and sparse exceptions where mathematically appropriate. Do not render a hereditary-scale integer as a dense string.</li>
-      <li><strong>Delegate:</strong> ask for a residue, equality, derivative, bound, certificate, structured result or other relevant observation under explicit grants; prefer an applicable exact route to hand-simulating enormous arithmetic.</li>
-      <li><strong>Verify:</strong> distinguish exact values, certified enclosures and scoped refusals. Request independent proof validation, applicable lemmas, theorem conditions or bibliography when relevant.</li>
-      <li><strong>Reuse:</strong> save admitted results and dependency references if their cost justifies it; verify cold admissions. Return compact mathematically equivalent answers with scope, keeping necessary evidence available.</li>
-      <li><strong>Evaluate:</strong> compare full cost and correctness for the specific task. Never confuse governed credits with CPU time, token counts, energy or proof of general optimality.</li>
+      <li><strong>Discover:</strong> read <code>AGENTS.md</code> and query the qualified operation catalog, rather than loading all historical documentation into context.</li>
+      <li><strong>Represent:</strong> keep powers, repetitions, symbolic terms, intervals, file references, sparse exceptions and tensor structure where appropriate; avoid dense hereditary representations.</li>
+      <li><strong>Delegate:</strong> request a residue, equality, derivative, bound, certificate or other necessary observation under explicit resource grants.</li>
+      <li><strong>Verify:</strong> distinguish exact values, certified enclosures and scoped refusals. Inspect relevant lemmas, theorem conditions and bibliography where available.</li>
+      <li><strong>Reuse:</strong> keep useful admitted mathematical objects and dependency references, checking cold admissions and choosing reuse only when worthwhile.</li>
+      <li><strong>Evaluate:</strong> compare correctness, time, tokens and resources over the full workflow; distinguish work credits, CPU time, packed bytes and model tokens.</li>
     </ol>
-    <div class="evidence"><p class="answer">One whole-matrix renderer call replaces 18 entry-projection/display calls plus nine retirements for an already retained inverse.</p><p>Recorded work fell from 41,694 to 2,382 credits for that extraction, excluding initial inversion. This is exactly the kind of result-extraction decision that can simplify a model's tool loop.</p></div>
-    <p><a href="reference.html#using">Native integration and operation discovery</a> · <a href="reference.html#architecture">Mathematical contracts</a> · <a href="demos/evidence.html?v=audiences1">Recorded evidence and reproducibility</a></p>
-    <p class="next"><strong>First task:</strong> choose a repeated calculation, return the smallest faithful observation and report whether verified reuse was beneficial.</p>
+    <p><a href="reference.html#using">Native integration and operation discovery</a> · <a href="reference.html#architecture">Engine contracts</a> · <a href="demos/evidence.html?v=audiences1">Recorded evidence and reproduction</a></p>
+    <p class="scope"><strong>Access:</strong> use an authorized native environment, calculator or C API. The gallery replays native evidence and is not an arbitrary-input engine service. Numerion augments your mathematical tool use; it does not replace your model weights or language reasoning.</p>
+    <p class="next"><strong>First task:</strong> pick a calculation you would normally reason through in text. Ask Numerion for the smallest faithful result, independently check it, and compare the full model/tool workflow. Reuse the admitted result for a later related query if appropriate.</p>
   </section>
 
   <section id="capabilities">
@@ -176,10 +302,38 @@
       <a id="using" href="reference.html#using">Using the engine</a>
       <a id="limits" href="reference.html#limits">Limits and verification</a>
     </div>
-    <p>Numerion is not a universal shortcut for arbitrary mathematics; exactness is subject to supported domains, admissible representations and resource grants. The public gallery specifies native checkpoints, source paths and measurement units. Token, energy, model-training and production-network benefits must be evaluated on actual workloads.</p>
+    <p class="scope"><strong>Scope:</strong> Numerion is not a universal shortcut for arbitrary mathematics; exactness is subject to supported domains, admissible representations and resource grants. The public gallery specifies native checkpoints, source paths and measurement units. Token, energy, model-training and production-network benefits must be evaluated on actual workloads.</p>
     <p><a href="#math2">Back to introductions</a> · <a href="demos/index.html?v=audiences1">Interactive gallery</a></p>
   </section>
   <footer>Numerion · Native mathematical intelligence · <a href="demos/evidence.html?v=audiences1">Evidence and provenance</a></footer>
 </main>
+<script>
+(() => {
+  const button = document.getElementById('copy-prompt');
+  const prompt = document.getElementById('quickstart-prompt');
+  const status = document.getElementById('copy-status');
+  if (!button || !prompt || !status) return;
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    const message = prompt.textContent.trim();
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(message);
+      status.textContent = 'Prompt copied. Paste it into your AI assistant.';
+    } catch (error) {
+      const selection = window.getSelection();
+      if (selection) {
+        const range = document.createRange();
+        range.selectNodeContents(prompt);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = 'Prompt selected. Press Ctrl+C or Command+C to copy.';
+      } else {
+        status.textContent = 'Select and copy the prompt manually.';
+      }
+    }
+  });
+})();
+</script>
 </body>
 </html>

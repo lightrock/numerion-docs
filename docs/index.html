@@ -45,7 +45,13 @@
   .audience-list { margin:1rem 0 1.5rem; background:var(--panel); border-top:2px solid #8a6f4e; }
   .audience-list th { width:36%; }
   .audience-list th a { color:var(--accent); display:inline-block; padding:.18rem 0; }
-  .audience { border-top:1px solid var(--rule); margin-top:2.2rem; padding-top:.45rem; scroll-margin-top:1rem; }
+  .audience-jump { position:sticky; top:0; z-index:5; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:.25rem; padding:.4rem 0; background:var(--paper); border-block:1px solid var(--rule); }
+  .audience-jump a { text-align:center; font-size:.87rem; line-height:1.3; padding:.65rem .2rem; border-radius:.2rem; }
+  .audience-jump a:hover { background:var(--panel); }
+  .metric-legend { font-size:.88rem; line-height:1.55; color:var(--muted); padding:.65rem .85rem; border:1px solid var(--rule); border-radius:.2rem; margin:.9rem 0 1rem; }
+  .audience { border-top:1px solid var(--rule); margin-top:2.2rem; padding-top:.45rem; scroll-margin-top:4.5rem; }
+  @media (max-width:640px) { .audience-jump { grid-template-columns:repeat(3,minmax(0,1fr)); } .audience-jump a { padding:.5rem .15rem; } .audience { scroll-margin-top:7rem; } }
+  @media print { .audience-jump { display:none; } }
   .audience h2 { margin:1.1rem 0 .75rem; font-size:clamp(1.55rem,3vw,2rem); }
   .eyebrow { color:#805138; text-transform:uppercase; letter-spacing:.1em; font-size:.79rem; font-weight:700; margin-bottom:.15rem; }
   .answer { font-family:Georgia,"Palatino Linotype",Palatino,serif; font-size:clamp(1.28rem,2.3vw,1.75rem); font-weight:600; color:#314f40; line-height:1.3; overflow-wrap:anywhere; }
@@ -106,6 +112,7 @@
   <section id="math2">
     <h2>Introduction for…</h2>
     <p>Numerion is mathematical infrastructure, not another language model. Its native engine combines exact representations, mathematical identities, bounded discovery, independent verification and reusable knowledge. The same engine has different value depending on who is using it.</p>
+    <p class="metric-legend"><strong>Reading the measurements:</strong> governed work credits are engine work-accounting units, not seconds; accounted RAM is memory tracked by the engine governor, not total process memory; CPU time is processor time, while elapsed time is wall-clock time; RSS (resident set size) is process memory resident in RAM, as reported by the operating system.</p>
     <table class="audience-list">
       <thead><tr><th scope="col">Your perspective</th><th scope="col">Why it matters to you</th></tr></thead>
       <tbody>
@@ -119,6 +126,15 @@
     </table>
     <p class="next"><strong>One idea connects them:</strong> a mathematical object's logical size is not necessarily the amount of physical work needed to answer a question about it. At hereditary scale, enormous structured values become the exponents, lengths, indices and precisions of other mathematical operations. The goal is to explore what remains computable when ordinary dense representation is physically impossible.</p>
   </section>
+
+  <nav class="audience-jump" aria-label="Jump to an introduction">
+    <a href="#visitor">Visitor</a>
+    <a href="#student">Student</a>
+    <a href="#ai-researcher">AI research</a>
+    <a href="#math-researcher">Math research</a>
+    <a href="#operator">Data center</a>
+    <a href="#ai">AI systems</a>
+  </nav>
 
   <section id="visitor" class="audience">
     <p class="eyebrow">For a curious visitor</p>
@@ -282,8 +298,8 @@ Z = integer from 1 GiB generated binary noise
 
     <h3>Measure savings per completed job, then scale the result to your fleet.</h3>
     <p>Other native cases include a <a href="extreme.html#compressed-data">49-byte experimental structured encoding with a logical extent above two petabytes</a> and a <a href="extreme.html#file-scope">file-backed branch at a seven-level hereditary address</a> where scope selection eliminates irrelevant payload reads.</p>
-    <p>Test recurring AI tool calls and scientific workloads with the same verified result. Track wall time, CPU/GPU utilization, actual power over time, storage and network traffic, model tokens, memory, and the verification and cache costs. Fewer computations and transfers are reasons to test for reduced energy use; measure the entire workload, including idle and cache misses.</p>
-    <p class="scope"><strong>Energy accounting:</strong> megawatts measure instantaneous power; megawatt-hours measure energy. Neither a fixed fleet-level MW reduction nor a joule-savings ratio is claimed here. A faster route can also have higher instantaneous power or memory requirements.</p>
+    <p>Test recurring AI tool calls and scientific workloads with the same verified result. Track wall time, CPU/GPU utilization, actual power over time, storage and network traffic, model tokens, memory, and the verification and cache costs.</p>
+    <p class="scope"><strong>Energy accounting:</strong> reducing computation and data movement may reduce energy consumption. Actual energy savings and latency must be measured on the target hardware across the entire workload, including idle time and cache misses. No fixed fleet-level savings are claimed.</p>
     <p class="next"><strong>Try it:</strong> replay one expensive recurring exact job under production-like conditions; compare joules and elapsed time per verified answer, bytes transferred and peak resident memory. Then determine if shared, verified mathematical resources would eliminate repeated work across workers.</p>
   </section>
 

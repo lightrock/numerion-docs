@@ -1,8 +1,8 @@
 'use strict';
-const E=window.NUMERION_EVIDENCE, I=window.NUMERION_INFRA_EVIDENCE, M=window.NUMERION_MATH_EVIDENCE, F=E.cases, W=E.work, $=id=>document.getElementById(id);
+const E=window.NUMERION_EVIDENCE, I=window.NUMERION_INFRA_EVIDENCE, M=window.NUMERION_MATH_EVIDENCE, R=window.NUMERION_RESEARCH_EVIDENCE, F=E.cases, W=E.work, $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('en-US'), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tower=e=>'2<sup>2<sup>'+e+'</sup></sup>', metric=(v,l)=>'<div class="metric"><strong>'+v+'</strong><small>'+l+'</small></div>', buttons=(items,active,key)=>'<div class="control-grid">'+items.map(([v,t])=>'<button data-control="'+key+'" data-value="'+v+'" class="'+(v===active?'active':'')+'" aria-pressed="'+(v===active)+'">'+t+'</button>').join('')+'</div>';
-const state={tab:'scale',scale:1000,obs:0,bench:'fold',challenge:'sparse',fileCase:'huge',codecCase:'tensor',lookupCase:'resident',placement:'local',numbersCase:'cancel',algebraCase:'gf2',analysisCase:'deriv',paused:matchMedia('(prefers-reduced-motion: reduce)').matches};
+const state={tab:'scale',scale:1000,obs:0,bench:'fold',challenge:'sparse',fileCase:'huge',codecCase:'tensor',lookupCase:'resident',placement:'local',numbersCase:'cancel',algebraCase:'gf2',analysisCase:'deriv',ntCase:'ntecpp',caCase:'caedge',proofCase:'proofreuse',paused:matchMedia('(prefers-reduced-motion: reduce)').matches};
 const scales=[80,512,1000,4096], obs=['Remainder mod 97','Bit length','Population (H−1)','Cancel H'];
 const challenges={
  sparse:{name:'Sparse parameter space',title:'An index beyond ordinary space',question:'Can I inspect parameters at an index of 2^(2^1000) without creating the entire vector?',id:'Q967',headline:'[7, 2, 3]',description:'The exact projection reads two exceptions and a default value from a vector of extent H + 5, where H = 2^(2^1000).',detail:'Selects the far exception, its following default, then index zero. Native sparse projection, not a dense vector.',stat:['2','explicit exception positions'],scene:'sparse'},
@@ -12,7 +12,7 @@ const challenges={
  algebra:{name:'Hereditary cancellation',title:'Remove vast shared intermediates',question:'What is (2H + 3) − (2H − 5) for H = 2^(2^4096)?',id:'Q243',headline:'8',description:'Both enormous shared terms cancel exactly. The engine returns 8 without displaying the integers.',detail:'The native and portable fixture agree on the exact result and status. No expanded timing baseline is possible.',stat:['13,741','evaluation credits'],scene:'algebra'}
 };
 function receipt({title,description,source,expr,actual,question,extra,checkpoint=E.commit}){
- $('receipt').innerHTML='<div><div class="eyebrow">Recorded native evidence</div><h2>'+title+'</h2><p>'+description+'</p><p style="margin-top:8px">Engine checkpoint <code>'+checkpoint.slice(0,12)+'</code> · <a href="evidence.html">Methods and source paths ↗</a></p></div><div>'+(expr?'<div class="section-label">Exact qualified request</div><pre class="code">'+esc(expr)+'</pre>':'<div class="section-label">Reproduction source</div><pre class="code">'+esc(source)+'</pre>')+(actual?'<details><summary>Full recorded answer</summary><pre class="code">'+esc(actual)+'</pre></details>':'')+(extra?'<p style="margin-top:8px">'+extra+'</p>':'')+'<div class="row" style="margin-top:10px"><button class="primary" id="copy">Copy request for your AI</button><span id="copied" class="subtle" role="status"></span></div></div>';
+ $('receipt').innerHTML='<div><div class="eyebrow">Recorded native evidence</div><h2>'+title+'</h2><p>'+description+'</p><p style="margin-top:8px">Engine checkpoint <code>'+checkpoint.slice(0,12)+'</code> · <a href="evidence.html?v=research1">Methods and source paths ↗</a></p></div><div>'+(expr?'<div class="section-label">Exact qualified request</div><pre class="code">'+esc(expr)+'</pre>':'<div class="section-label">Reproduction source</div><pre class="code">'+esc(source)+'</pre>')+(actual?'<details><summary>Full recorded answer</summary><pre class="code">'+esc(actual)+'</pre></details>':'')+(extra?'<p style="margin-top:8px">'+extra+'</p>':'')+'<div class="row" style="margin-top:10px"><button class="primary" id="copy">Copy request for your AI</button><span id="copied" class="subtle" role="status"></span></div></div>';
  const req='Using the native Numerion engine at https://github.com/lightrock/numerion, read AGENTS.md and use the appropriate governed math operations. '+question+(expr?' Execute this exact calculator expression: '+expr+'.':' Reproduce the evidence fixture '+source+'.')+' Return a compact answer with scope, verification and resource details. Do not expand hereditary-scale intermediates.';
  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(req);$('copied').textContent='Copied.'}catch{const t=document.createElement('textarea');t.value=req;t.setAttribute('readonly','');$('receipt').appendChild(t);t.select();$('copied').textContent='Select and copy the request below.'}};
 }
@@ -124,19 +124,29 @@ function share(){
  infraVisual('share',title,'Schematic data flow: approved recorded results, not live remote workers.',{case:k});receipt({title,description:desc,source:d.source,question,checkpoint:I.checkpoint,extra:'Network topology contract: '+esc(I.architecture)+'. '+esc(placementCopy[state.placement])});
 }
 
+const researchNotes={
+ ntfactor:'Retained prime-exponent tree · no expansion',ntmod:'97 residue classes · the exact selected residue',ecpp:'Prime descent and independent verification · schematic links',ecppwide:'12-link and 18-link certificate paths · node positions schematic',ecm:'Shared baby/giant scalar schedules · curve schematic',sea:'248 affine points enumerated independently, plus the point at infinity (gold)',cmtower:'Relative extension and shared class invariant roots · dependency schematic',frontier:'Bounded candidate paths stop without a certificate',caedge:'Actual 64 bits, earliest bit first, in a wrapped 8×8 strip; moving-edge cone schematic',carings:'Actual recorded 9- and 13-cell future states (bit 0 first)',catile:'Actual motifs 7, 25, 14 shown as repeated five-bit tiles; spacing schematic',caaffine:'GF(2) shift/XOR dependencies · sixteen affine tables',caanchor:'Overlapping context graph · wildcard hereditary interior (not enumeration)',capivot:'Two triangular causal cones · independent extreme-left pivots',catransfer:'Constraint paths coalesced into a weighted transfer power',cafrontier:'Fixed-distance edge versus increasing center-column distance · schematic',proofroute:'Bounded directed implication graph · selected three-edge path',proofguard:'Untrusted record → independently checked claim → admitted owner',proofreuse:'Shared verified premise bypasses repeated derivation',proofhereditary:'Retained hereditary subject → indexed proof → exact replay',proofmarkov:'Two-state exact transition matrix and retained time',proofdag:'Selected proof owners share a diamond-shaped dependency graph',prooflogic:'Guarded implications with separate premise and conclusion',proofeconomics:'Choose the cheaper admissible route, even when an archive exists'
+};
+function researchComparison(d){
+ if(!d)return '';
+ let max=Math.max(d.before,d.after);
+ return '<div class="research-compare"><div class="section-label">Matched native measurement · '+esc(d.unit)+'</div><div class="barrow"><span>'+esc(d.a)+'</span><strong>'+fmt(d.before)+'</strong><div class="bar"><i style="width:'+100*d.before/max+'%"></i></div></div><div class="barrow green"><span>'+esc(d.b)+'</span><strong>'+fmt(d.after)+'</strong><div class="bar"><i style="width:'+100*d.after/max+'%"></i></div></div></div>';
+}
+
 function mathDomain(domain){
- const d=M.domains[domain],field=domain+'Case',c=d.cases.find(x=>x.key===state[field])||d.cases[0];
+ const research=!!R.domains[domain],d=R.domains[domain]||M.domains[domain],field=domain+'Case',c=d.cases.find(x=>x.key===state[field])||d.cases[0];
  const mark=c.scale.startsWith('Hereditary')?'Hereditary scale':'Exact & certified';
  const answer=esc(c.result);
- $('panel').innerHTML='<div class="eyebrow">'+mark+' · mathematical domains</div><h2>'+esc(d.name)+'</h2><p>'+esc(d.intro)+'</p><div class="section-label">Explore a mathematical capability</div><div class="math-choices">'+d.cases.map(x=>'<button data-control="'+field+'" data-value="'+x.key+'" class="'+(x.key===c.key?'active':'')+'" aria-pressed="'+(x.key===c.key)+'">'+esc(x.label)+'</button>').join('')+'</div><div class="result math-result"><div class="section-label">Native recorded result</div><div class="math-formula">'+esc(c.formula)+'</div><div class="big'+(c.result.length>25?' long-answer':'')+'">'+answer+'</div><p>'+esc(c.detail)+'</p></div><div class="notice">'+esc(c.scope)+'</div>';
+ $('panel').innerHTML='<div class="eyebrow">'+mark+' · mathematical domains</div><h2>'+esc(d.name)+'</h2><p>'+esc(d.intro)+'</p><div class="section-label">Explore a mathematical capability</div><div class="math-choices">'+d.cases.map(x=>'<button data-control="'+field+'" data-value="'+x.key+'" class="'+(x.key===c.key?'active':'')+'" aria-pressed="'+(x.key===c.key)+'">'+esc(x.label)+'</button>').join('')+'</div><div class="result math-result"><div class="section-label">Native recorded result</div><div class="math-formula">'+esc(c.formula)+'</div><div class="big'+(c.result.length>25?' long-answer':'')+'">'+answer+'</div><p>'+esc(c.detail)+'</p></div>'+researchComparison(c.comparison)+'<div class="notice">'+esc(c.scope)+'</div>';
  const notes={cancel:'Nested retained factors · cancellation · exact equality',fraction:'Common denominator · rational sum',mod:'Residue classes · selected finite observation',prime:'Prime decision versus composite decision (schematic)',padic:'Prime-local digit tree · seven lifting stages · normalized unit',complex:'Exact unit-circle relation · angles illustrative',count:'Selection lattice · count, not enumeration',poly:'Coefficient convolution · illustrative curve',gf2:'Six nonzero coefficient locations · four-bit observation (spacing schematic)',root:'Magnified certified bracket · root-count proof, not a sampled plot',field:'Quotient field · basis and algebraic relation',matrix:'Rational coefficient matrix · exact solution',matrixcycle:'Cyclic quarter-turn powers · cancellation of full orbits',tensor:'Compressed contraction · primal and reverse gradient',deriv:'Normalized line and tangent · hereditary slope is retained, not plotted to scale',taylor:'Illustrative Taylor components · exact coefficients in answer',integral:'Illustrative x⁴ curve and integration area',transcendental:'Exact cancellation · certified exponential and real power',ode:'Equilibrium solution y(t)=1 · time axis not to scale',wave:'Illustrative polynomial wave solution · hereditary time retained',special:'Illustrative beta/gamma function families · certified width in answer',moment:'Normalized moment integrand · hereditary boundary layer schematic',stats:'Illustrative prior and posterior beta density shapes',opt:'Schematic loss surface · gradient and Hessian-vector'};
- visual('Mathematical structure',c.title,'WebGL illustration: '+notes[c.scene]+'.',{kind:'math',mode:c.scene});
- receipt({title:esc(c.title),description:esc(c.detail),source:c.source,expr:c.expr,actual:c.actual,question:c.question,extra:'Evidence: '+esc(c.source)+'. '+esc(c.scope),checkpoint:M.checkpoint});
+ visual(research?'Research mathematics':'Mathematical structure',c.title,'WebGL illustration: '+(researchNotes[c.scene]||notes[c.scene])+'.',{kind:research?'research':'math',mode:c.scene});
+ receipt({title:esc(c.title),description:esc(c.detail),source:c.source,expr:c.expr,actual:c.actual,question:c.question,extra:'Evidence: '+esc(c.source)+'. '+esc(c.scope),checkpoint:research?R.checkpoint:M.checkpoint});
 }
 function numbers(){mathDomain('numbers')}function algebra(){mathDomain('algebra')}function analysis(){mathDomain('analysis')}
 
-function update(){document.querySelectorAll('[data-tab]').forEach(a=>{if(a.dataset.tab===state.tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});({scale,ai,lab,files,compress,share,numbers,algebra,analysis}[state.tab])();}
-function hash(){let t=location.hash.slice(1);state.tab=['scale','ai','lab','files','compress','share','numbers','algebra','analysis'].includes(t)?t:'scale';update();}
+function nt(){mathDomain('nt')}function ca(){mathDomain('ca')}function proof(){mathDomain('proof')}
+function update(){document.querySelectorAll('[data-tab]').forEach(a=>{if(a.dataset.tab===state.tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});({scale,ai,lab,files,compress,share,numbers,algebra,analysis,nt,ca,proof}[state.tab])();}
+function hash(){let t=location.hash.slice(1);state.tab=['scale','ai','lab','files','compress','share','numbers','algebra','analysis','nt','ca','proof'].includes(t)?t:'scale';update();}
 window.addEventListener('hashchange',hash);
 $('panel').addEventListener('click',ev=>{let b=ev.target.closest('[data-control]');if(!b)return;let k=b.dataset.control;state[k]=['obs','scale'].includes(k)?Number(b.dataset.value):b.dataset.value;update();let next=$('panel').querySelector('[data-control="'+k+'"][data-value="'+b.dataset.value+'"]');next?.focus({preventScroll:true});});
 // WebGL renders bounded schematic geometry. All math and benchmark values above
@@ -219,6 +229,69 @@ function mathGeometry(k){
  }
 }
 
+// Visual coordinates are bounded. Exact finite bits are taken from the recorded
+// fixture, and the curve plot enumerates only the stated 257-element field.
+function researchGeometry(k){
+ function bitCell(x,y,z,on,size=.09){let c=on?mint:blue;cube(x,y,z,size,c,on?.9:.3);if(on)netNode([x,y,z],mint,7);}
+ function path(ps,c=cyan){for(let i=0;i<ps.length;i++){if(i)stream(ps[i-1],ps[i],c,3);netNode(ps[i],i===ps.length-1?mint:c,i===ps.length-1?16:9);}}
+ if(k==='ntfactor'){
+  scaffold();const p=[0,1.15,0];netNode(p,gold,20);for(let j of [-1,1]){let q=[j*1.05,.38,0];stream(p,q,cyan,9);netNode(q,mint,19);for(let i=0;i<5;i++)cube(q[0],-.48,0,.12+i*.11,j===-1?cyan:violet,.65);stream(q,[q[0],-.48,0],mint,6);ring(.6,-.95,j===-1?cyan:violet,100,.45);}
+ }else if(k==='ntmod'){
+  mathGeometry('mod');
+ }else if(k==='ecpp'||k==='ecppwide'){
+  scaffold();for(let lane=0;lane<(k==='ecppwide'?2:1);lane++){
+   let n=k==='ecppwide'?[12,18][lane]:2,z=k==='ecppwide'?(lane-.5)*1.4:0,ps=[];
+   for(let j=0;j<=n;j++){let t=j/n,a=t*tau*1.7,r=.88*(1-t)+.13;let q=[Math.cos(a)*r,-1.2+2.4*(1-t),z+Math.sin(a)*r*.65];ps.push(q);cube(...q,.06+.12*(1-t),j===n?mint:cyan,.65);point(q,j===n?mint:gold,5+j/n*3,.95)}
+   path(ps,lane?mint:cyan);let end=ps[ps.length-1];ring(.28,end[1],mint,80,.7);
+  }
+ }else if(k==='sea'){
+  // Independent direct enumeration of E over F_257; the count matches native evidence (248 affine + infinity).
+  for(let i=0;i<=8;i++){let q=(i-4)*.38;line([q,-1.25,0],[q,1.25,0],muted,.23);line([-1.53,q*.81,0],[1.53,q*.81,0],muted,.23)}
+  for(let x=0;x<257;x++){let rhs=(x*x*x+x+1)%257;for(let y=0;y<257;y++)if(y*y%257===rhs)point([(x-128)/85,(y-128)/105,0],mint,5.8,.9)}
+  let q=[0,1.64,.15];netNode(q,gold,20);ring(.29,1.64,gold,80,.65);
+ }else if(k==='ecm'||k==='cmtower'){
+  scaffold();const center=[0,.2,0];netNode(center,gold,21);
+  if(k==='ecm'){for(let j=0;j<4;j++){let a=tau*j/4,p=[.72*Math.cos(a),.15,.72*Math.sin(a)];netNode(p,cyan,14);stream(center,p,cyan,5);for(let i=0;i<5;i++){let b=a+(i-2)*.2,q=[1.64*Math.cos(b),-.65+.2*(i%3),1.64*Math.sin(b)];stream(p,q,mint,4);netNode(q,mint,7)}}}
+  else{let roots=[];for(let j=0;j<2;j++){let p=[(j-.5)*1.3,.7,0];stream([0,1.38,0],p,gold,6);netNode(p,cyan,14);for(let i=0;i<4;i++){let q=[(j-.5)*1.65,(i-1.5)*.36-.42,(i%2-.5)*.9];stream(p,q,mint,6);netNode(q,mint,10);roots.push(q)}}netNode([0,1.38,0],gold,20);}
+ }else if(k==='frontier'){
+  let root=[0,1.2,0];netNode(root,gold,17);for(let i=0;i<10;i++){let a=tau*i/10,p=[.8*Math.cos(a),.1,.8*Math.sin(a)],q=[1.55*Math.cos(a),-.9,1.55*Math.sin(a)];path([root,p],blue);line(p,q,gold,.5);cube(...q,.12,gold,.7);line([q[0]-.18,q[1]-.18,q[2]],[q[0]+.18,q[1]+.18,q[2]],gold,.85);line([q[0]+.18,q[1]-.18,q[2]],[q[0]-.18,q[1]+.18,q[2]],gold,.85)}
+ }else if(k==='caedge'){
+  // Window is the actual recorded word in bit-index order; wrapping into 8 rows is purely for display.
+  const word=BigInt('0xb3d2d2b5cb5aa946');
+  for(let i=0;i<64;i++){let x=((i%8)-3.5)*.26,y=1.05-Math.floor(i/8)*.25;bitCell(x,y,.4,(word>>BigInt(i)&1n)===1n,.10)}
+  for(let j=0;j<9;j++){let y=1.35-j*.3,x=-1.8+j*.19;line([x,y,-.9],[1.8-j*.19,y,-.9],muted,.55);point([1.8-j*.19,y,-.9],gold,6,.9)}
+  line([1.8,1.35,-.9],[.28,-1.05,-.9],gold,.85);stream([.28,-1.05,-.9],[.91,-.7,.4],cyan,8);
+ }else if(k==='carings'){
+  for(let j=0;j<2;j++){let n=j?13:9,v=j?5350:385,y=j?-.63:.68,r=1.16;for(let i=0;i<n;i++){let a=tau*i/n,b=tau*(i+1)/n,p=[r*Math.cos(a),y,r*Math.sin(a)];line(p,[r*Math.cos(b),y,r*Math.sin(b)],cyan,.52);bitCell(...p,!!(v>>i&1),.12)}ring(r,y,cyan,80,.55)}
+ }else if(k==='catile'){
+  const values=[7,25,14];for(let row=0;row<3;row++){let y=1.08-row*.84;for(let rep=0;rep<3;rep++){for(let i=0;i<5;i++){let x=(rep-1)*1.47+(i-2)*.225;bitCell(x,y,0,!!(values[row]>>i&1),.09)}let cx=(rep-1)*1.47;line([cx-.57,y-.18,0],[cx+.57,y-.18,0],gold,.67);if(row<2)stream([cx,y-.22,0],[cx,y-.65,0],cyan,4)}}
+ }else if(k==='caaffine'||k==='catransfer'){
+  scaffold();for(let i=0;i<4;i++)for(let j=0;j<4;j++){let p=[(i-1.5)*.46,.82,(j-1.5)*.46];cube(...p,.16,cyan,.55);point(p,cyan,6,.9);stream(p,[0,-.18,0],blue,3)}
+  cube(0,-.18,0,.25,gold,.85);netNode([0,-.18,0],gold,20);stream([0,-.45,0],[0,-1.0,0],mint,6);ring(.68,-1.0,mint,90,.65);netNode([0,-1.0,0],mint,17);
+ }else if(k==='caanchor'||k==='capivot'||k==='cafrontier'){
+  const n=10;for(let j=0;j<n;j++){let y=1.25-j*.275,r=.17+j*.17;line([-r,y,0],[r,y,0],blue,.5);line([-r,y,0],[-r-.17,y-.275,0],cyan,.66);line([r,y,0],[r+.17,y-.275,0],gold,.8);point([r,y,0],gold,7,.95);if(j<n-1)line([0,y,0],[0,y-.275,0],muted,.42)}
+  if(k==='capivot'){line([-.55,1.25,.45],[-2,-1.23,.45],mint,.85);line([-.55,1.25,.45],[1,-1.23,.45],mint,.58);netNode([-2,-1.23,.45],mint,15);netNode([-1.7,-1.23,0],cyan,15)}
+  else if(k==='cafrontier'){line([0,1.25,0],[0,-1.22,0],violet,.95);line([.16,1.25,0],[1.55,-1.22,0],mint,.95)}
+  else{for(let i=0;i<16;i++){let a=tau*i/16,p=[1.23*Math.cos(a),-1.23,.75*Math.sin(a)];point(p,mint,6,.85);line([0,.4,0],p,blue,.2)}}
+ }else if(k==='proofmarkov'){
+  let a=[-.95,.42,0],b=[.95,.42,0];cube(...a,.23,cyan,.75);cube(...b,.23,mint,.75);netNode(a,cyan,19);netNode(b,mint,19);curve(t=>[-.95+1.9*t,.42+.55*Math.sin(Math.PI*t),0],cyan);curve(t=>[.95-1.9*t,.42-.55*Math.sin(Math.PI*t),0],mint);
+  for(let i=0;i<5;i++)cube(0,-.72,0,.10+i*.11,gold,.55);stream([0,.0,0],[0,-.72,0],gold,5);
+ }else{
+  scaffold();
+  if(k==='proofguard'){
+   const a=[-1.38,.2,0],b=[0,.2,0],d=[1.38,.2,0];cube(...a,.32,gold,.76);diskStack(...a,gold,3);stream(a,b,cyan,8);for(let i=0;i<3;i++)cube(...b,.24+.1*i,cyan,.62);netNode(b,cyan,22);stream(b,d,mint,8);cube(...d,.32,mint,.88);netNode(d,mint,22);line([1.15,.2,0],[1.32,.02,0],mint,.95);line([1.32,.02,0],[1.65,.42,0],mint,.95);
+  }else if(k==='proofdag'||k==='prooflogic'){
+   const p=[0,1.18,0],a=[-.98,.31,0],b=[.98,.31,0],d=[0,-.75,0];for(let q of [a,b]){stream(p,q,gold,6);stream(q,d,mint,6);cube(...q,.19,cyan,.7);netNode(q,cyan,15)}cube(...p,.22,gold,.7);netNode(p,gold,16);cube(...d,.28,mint,.85);netNode(d,mint,21);if(k==='proofdag'){ring(.65,-.75,mint,80,.75);for(let i=0;i<3;i++)netNode([(i-1)*.63,-1.28,0],cyan,7)}
+  }else if(k==='proofroute'){
+   let ps=[[-1.62,.6,0],[-.52,.16,.16],[.52,.56,-.12],[1.62,-.28,0]];path(ps,mint);for(let i=0;i<3;i++){let q=[ps[i][0]+.5,ps[i][1]-.65,.65];line(ps[i],q,muted,.6);netNode(q,blue,9);line(q,ps[i+1],blue,.26);cube(...ps[i],.15,gold,.6)}cube(...ps[3],.18,mint,.8);
+  }else if(k==='proofhereditary'){
+   for(let i=0;i<6;i++)cube(-1.16,.2,0,.08+i*.108,gold,.7);netNode([-1.16,.2,0],gold,17);stream([-.48,.2,0],[.08,.2,0],cyan,7);diskStack(.08,.2,0,cyan,6);stream([.45,.2,0],[1.34,.2,0],mint,7);cube(1.34,.2,0,.26,mint,.85);netNode([1.34,.2,0],mint,19);
+  }else{
+   let a=[-1.5,.65,0],b=[1.5,.65,0],d=[0,-.82,0];netNode(a,gold,16);netNode(b,mint,16);diskStack(0,.72,0,cyan,3);let middle=[-.85,-.22,0];path([a,middle,d],gold);path([b,d],mint);cube(...d,.26,mint,.75);line(a,[0,.72,0],cyan,.6);line([0,.72,0],b,cyan,.6);
+  }
+ }
+}
+
 function build(){
  points=[];lines=[];stars();
  if(scene.kind==='scale'){
@@ -278,6 +351,8 @@ function build(){
     else{for(let i=0;i<7;i++)for(let j=0;j<7;j++){let p=[-.45+i*.15,-.65+j*.215,0];point(p,(j===2||i===4)?mint:cyan,5.5,.8);if(j<6)line(p,[p[0],p[1]+.215,0],cyan,.35);if(i<6)line(p,[p[0]+.15,p[1],0],cyan,.35)}cube(0,0,0,.74,cyan,.5)}
     for(let i=0;i<4;i++){let p=[1.25,.78-i*.5,.12*(i%2)];stream([.48,0,0],p,mint,6);cube(...p,.14,mint,.82);netNode(p,mint,10)}
   }
+ }else if(scene.kind==='research'){
+  researchGeometry(scene.mode);
  }else if(scene.kind==='math'){
   mathGeometry(scene.mode);
  }else if(scene.kind==='topology'){

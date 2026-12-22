@@ -13,3 +13,6 @@
 /* Mathematical domain explorer. The complete qualified request lives in the evidence receipt. */
 .math-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.math-choices button{border:1px solid var(--line);background:#101c2a;color:var(--muted);text-align:left;padding:9px 10px;border-radius:8px;font-size:12px;line-height:1.25;cursor:pointer}.math-choices button.active{background:#173e48;border-color:#5dc6ca;color:var(--ink)}.math-choices button:hover{border-color:var(--cyan)}.math-result{display:grid;gap:8px}.math-formula{font-family:var(--mono);font-size:13px;color:var(--cyan);overflow-wrap:anywhere}.math-result .long-answer{font-size:clamp(23px,2.6vw,34px);letter-spacing:-.035em}.math-result .big{overflow-wrap:anywhere}.math-result p{font-size:13px}
 @media(max-width:560px){.math-choices button{padding:10px 8px}.math-result .big{font-size:30px}}
+
+.research-compare{display:grid;gap:7px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#0b1623}.research-compare .section-label{margin:0}.research-compare .barrow{font-size:11px;gap:3px 8px}.research-compare .barrow strong{font-size:12px}.research-compare .bar{height:6px}
+@media(min-width:1000px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.tabs a{padding:10px 12px}.tabs a small{font-size:11px}.tabs a{font-size:13px}}

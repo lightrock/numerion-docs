@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Verified native Numerion computations: file-backed exponents, hereditary integer products, extreme exact precision, and mixed mathematical domains.">
+<title>Extreme-scale mathematics · Numerion</title>
+<style>
+  :root { color-scheme:light; --ink:#292722; --muted:#5e574d; --accent:#315363; --rule:#d5cbb8; --paper:#f4efe3; --panel:#fdfaf3; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.65 system-ui,sans-serif; }
+  main { max-width:58rem; margin:auto; padding:clamp(1.2rem,5vw,3.5rem); }
+  h1,h2,h3 { font-family:Georgia,"Palatino Linotype",Palatino,serif; line-height:1.2; letter-spacing:-.025em; font-weight:600; }
+  h1 { font-size:clamp(2.6rem,7vw,4rem); margin:0; font-weight:500; color:#292722; }
+  h2 { font-size:1.65rem; margin:2.4rem 0 .8rem; }
+  h3 { font-size:1.12rem; margin:1.2rem 0 .35rem; }
+  p { max-width:74ch; margin:.5rem 0 1rem; }
+  a { color:var(--accent); text-underline-offset:.2em; }
+  nav { display:flex; flex-wrap:wrap; gap:.6rem 1.4rem; padding:.8rem 0; border-bottom:1px solid var(--rule); }
+  .lead { color:var(--muted); font-size:1.25rem; max-width:48ch; margin-bottom:.4rem; }
+  .definition { font-size:1.1rem; max-width:72ch; margin:.4rem 0 1rem; }
+  .overview h2, #start h2 { margin:1.65rem 0 .55rem; }
+  .quickstart { margin:.75rem 0 1rem; border:1px solid #b5c3ac; background:var(--panel); border-left:4px solid #49674e; border-radius:.28rem; }
+  .quickstart-top { display:flex; justify-content:space-between; align-items:center; gap:.8rem; padding:.65rem 1rem; border-bottom:1px solid var(--rule); flex-wrap:wrap; }
+  .quickstart-top strong { color:#314f40; }
+  .copy-prompt { font:650 .92rem/1.3 system-ui,sans-serif; background:#314f40; color:#fffdf7; border:1px solid #314f40; border-radius:.24rem; padding:.6rem .85rem; cursor:pointer; }
+  .copy-prompt:hover { background:#244336; }
+  .copy-prompt:focus-visible { outline:3px solid #9b502f; outline-offset:3px; }
+  .quickstart blockquote { border:0; background:transparent; margin:0; padding:.85rem 1rem; }
+  .copy-status { min-height:1.4em; font-size:.85rem; padding:0 1rem .45rem; color:#314f40; }
+  .copy-status:empty { display:none; }
+  blockquote { background:var(--panel); border-left:3px solid #9b502f; margin:1rem 0; padding:1rem 1.2rem; }
+  blockquote p { margin:0; }
+  pre { background:var(--panel); border:1px solid var(--rule); border-radius:.35rem; padding:1rem; overflow-x:auto; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; }
+  code { font-size:.92em; overflow-wrap:anywhere; }
+  dl { margin:.5rem 0; }
+  dt { font-weight:650; margin:.8rem 0 .15rem; }
+  dd { margin:0 0 .7rem; }
+  table { width:100%; border-collapse:collapse; text-align:left; }
+  th,td { vertical-align:top; padding:.75rem .5rem; border-bottom:1px solid var(--rule); }
+  th { font-weight:650; }
+  footer { color:var(--muted); margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule); font-size:.9rem; }
+  nav a { font-weight:550; }
+  a:focus-visible { outline:2px solid #9b502f; outline-offset:3px; }
+  .audience-list { margin:1rem 0 1.5rem; background:var(--panel); border-top:2px solid #8a6f4e; }
+  .audience-list th { width:36%; }
+  .audience-list th a { color:var(--accent); display:inline-block; padding:.18rem 0; }
+  .audience { border-top:1px solid var(--rule); margin-top:2.2rem; padding-top:.45rem; scroll-margin-top:1rem; }
+  .audience h2 { margin:1.1rem 0 .75rem; font-size:clamp(1.55rem,3vw,2rem); }
+  .eyebrow { color:#805138; text-transform:uppercase; letter-spacing:.1em; font-size:.79rem; font-weight:700; margin-bottom:.15rem; }
+  .answer { font-family:Georgia,"Palatino Linotype",Palatino,serif; font-size:clamp(1.28rem,2.3vw,1.75rem); font-weight:600; color:#314f40; line-height:1.3; overflow-wrap:anywhere; }
+  .evidence { border:1px solid #c4cbb8; border-left:4px solid #657e66; border-radius:.22rem; background:var(--panel); padding:.9rem 1rem; margin:1rem 0; }
+  .evidence p { margin:.15rem 0 .65rem; }
+  .evidence p:last-child { margin-bottom:0; }
+  .scope { font-size:.91rem; line-height:1.55; color:#5a5145; background:#eee8db; border-left:2px solid #bba98d; border-radius:0 .2rem .2rem 0; padding:.65rem .85rem; margin:.7rem 0 1rem; }
+  .scope strong { color:#54483b; }
+  .evidence .scope { margin-top:.7rem; margin-bottom:.15rem; }
+  .metric-strip { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; margin:.8rem 0; }
+  .metric-strip div { background:#f3f0e6; border:1px solid #d8cfbc; padding:.65rem .7rem; min-width:0; }
+  .metric-strip strong { display:block; font-family:Georgia,"Palatino Linotype",Palatino,serif; font-size:clamp(1.15rem,3vw,1.7rem); line-height:1.3; color:#314f40; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+  .metric-strip span { display:block; color:#524b3f; font-size:.87rem; line-height:1.4; margin-top:.25rem; }
+  .math-example { font:600 clamp(1rem,2.4vw,1.25rem)/1.5 Georgia,"Palatino Linotype",Palatino,serif; color:#314f40; overflow-wrap:anywhere; }
+  .audience-list td strong { color:#314f40; }
+  .audience-list td { line-height:1.45; }
+  .audience .evidence:first-of-type { margin-top:.8rem; }
+  .next { color:var(--muted); }
+  .page-nav { margin:2.5rem 0; padding:1rem 0; border-block:1px solid var(--rule); display:flex; flex-wrap:wrap; gap:.75rem 1.3rem; }
+  @media (max-width:480px) { .audience-list th { width:40%; } .audience-list th,.audience-list td { padding:.65rem .35rem; } }
+  .case { border-top:1px solid var(--rule); margin-top:2.3rem; padding-top:.4rem; scroll-margin-top:1rem; }
+  .case h2 { margin-top:.8rem; }
+  .case pre { font-size:1rem; }
+  .result { color:#314f40; font-weight:650; font-size:1.15rem; overflow-wrap:anywhere; }
+  .source { font-size:.9rem; color:var(--muted); overflow-wrap:anywhere; }
+  .index th { width:44%; }
+  .index td { font-size:.95rem; }
+  .scale-note { border-left:4px solid #8a6f4e; background:var(--panel); padding:1rem; margin:1.2rem 0; }
+  .scale-note p:last-child { margin-bottom:0; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Mathematics at hereditary scale</h1>
+<p class="lead">The size of the number is not necessarily the size of the computation.</p>
+<p class="definition">These are recorded native Numerion results, not proposed benchmarks. Real files become integers and exponents; recursively represented integers become lengths, precisions, addresses and inputs to other mathematical domains. Exact answers can remain meaningful even when the sizes of their operands cannot themselves be written out.</p>
+<nav aria-label="Documentation"><a href="index.html">Introductions</a><a href="demos/index.html?v=audiences1">Interactive demos</a><a href="reference.html">Technical reference</a><a href="#evidence">Evidence and limits</a></nav>
+</header>
+<div class="scale-note">
+<p class="answer">Think in levels, not just more zeros.</p>
+<p>A power like 2<sup>1000</sup> has 1,001 bits. The exponent T = 2<sup>2<sup>65536</sup></sup> has 2<sup>65536</sup>+1 bits. Now let R = 2<sup>T</sup>. Even the ordinary bit length of R is itself a hereditary integer. Numerion can use such values as operands, repetition counts or coordinates on supported routes — and can mix them with real disk-backed data.</p>
+</div>
+<h2>Explore the recorded examples</h2>
+<table class="index audience-list"><thead><tr><th scope="col">Computation</th><th scope="col">Scale and result</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#file-exponent">Raise a file-backed integer to the power of another file-backed integer</a></th><td>898 MB base · 240 MB exponent · 52.576 PB virtual radicand → 21</td></tr>
+<tr><th scope="row"><a href="#hereditary-product">Multiply integers whose bit lengths are too big to write down</a></th><td>T = 2^(2^65536) · precise 64-bit window of the product</td></tr>
+<tr><th scope="row"><a href="#tower-real">Put a hereditary integer in the exponent of another power</a></th><td>Triple nested power → rational cancellation → certified real exponent</td></tr>
+<tr><th scope="row"><a href="#decimal">Exact base-10 digit statistics at hereditary scale</a></th><td>T nested in repetition counts · count of 9s = 2T²−1</td></tr>
+<tr><th scope="row"><a href="#padic">Extract an astronomical number of exact digits at an astronomical offset</a></th><td>T = 2^(2^16) · a retained ternary window of width T</td></tr>
+<tr><th scope="row"><a href="#precision">Request an absolute error smaller than 2 to an astronomical negative power</a></th><td>Hereditary differential equation coefficient and target precision → exact solution</td></tr>
+<tr><th scope="row"><a href="#mixed-primes">Mix hereditary valuations with a different prime's lifted polynomial root</a></th><td>2-, 3- and 7-adic arithmetic · exact mixed residue 32554</td></tr>
+<tr><th scope="row"><a href="#transforms">Transform a signal whose length and coefficients are both nested powers</a></th><td>4R signal entries · Burrows–Wheeler → global Walsh → inverse replay</td></tr>
+<tr><th scope="row"><a href="#haar">Use a hereditary signal-processing result as another algorithm's repetition count</a></th><td>Exact Haar coefficient R+4 drives finite-state cycle discovery</td></tr>
+<tr><th scope="row"><a href="#discovery">Discover sparse differences across a hereditary address space</a></th><td>Two exact corrections, separated by T = 2^(2^65536)</td></tr>
+<tr><th scope="row"><a href="#file-scope">Observe a file-backed bit at a seven-level hereditary address</a></th><td>Zero payload reads for low observations; exactly one byte for the high digit</td></tr>
+<tr><th scope="row"><a href="#compressed-data">Do exact arithmetic on a 49-byte record denoting more than two petabytes</a></th><td>49 physical bytes · 2,251,799,813,685,260 logical bytes</td></tr>
+<tr><th scope="row"><a href="#tower-research">Use a twelve-level hereditary construction in certified modular repetition</a></th><td>Native research probe · six-component exact block summary</td></tr>
+</tbody></table>
+<section id="file-exponent" class="case"><h2>Raise a file-backed integer to the power of another file-backed integer</h2><p>Load two real, seeded noisy binary files as exact integers. The exponent alone is an integer supplied by <strong>1.92 billion input bits</strong>. Combine the base with a root of a petabyte-scale virtual number, then perform modular exponentiation.</p>
+<pre><code>X = load_file("base-898MB.bin")
+Y = load_file("exponent-240MB.bin")
+R = root(2^420608000000000000, 496)
+
+answer = ((X * R) + R - 1)^Y mod 251</code></pre>
+<p class="result">Exact answer: 21.</p>
+<div class="metric-strip"><div><strong>898 MB + 240 MB</strong><span>actual input files</span></div><div><strong>52.576 PB</strong><span>logical size of the radicand</span></div><div><strong>106 TB + 898 MB</strong><span>logical extent of the mixed base</span></div><div><strong>138,044 B</strong><span>peak governor-accounted RAM</span></div><div><strong>3.091 s</strong><span>median elapsed time, three rotated native warm runs</span></div><div><strong>1.138 GB</strong><span>actual immutable disk snapshots</span></div></div>
+<p>The caller supplies neither the root nor the modular shortcuts. The independent oracle verifies the residue; the engine imports the actual files and performs the retained root, arithmetic and modular power.</p>
+<p class="scope"><strong>Scope:</strong> the output is the exact remainder, not an expanded power. Physical file imports and snapshots cost real I/O and storage; accounted RAM excludes OS cache and total process memory. The logical sizes are not measured physical traffic. This is the ARCH-37 native benchmark.</p>
+<p><strong>Mathematical bibliography:</strong> Fermat exponent reduction under a proved prime modulus, finite geometric series, binary modular powering.</p>
+<p class="source">Native source: <a href="https://github.com/lightrock/numerion/blob/main/examples/astronomical_values.c">Native C example</a> · <a href="https://github.com/lightrock/numerion/blob/main/evidence/README_ENGINE_01.md">Independent oracle</a> · <a href="https://github.com/lightrock/numerion/blob/main/evidence/ARCH-CLOSURE-37.md">Matched benchmark</a>.</p></section>
+<section id="hereditary-product" class="case"><h2>Multiply integers whose bit lengths are too big to write down</h2><p>Let T = 2<sup>2<sup>65536</sup></sup>. Merely writing T in ordinary binary would require approximately <strong>2.5 × 10<sup>19727</sup> bytes</strong>. Now use T to specify the size of each of two distinct repeated-pattern binary operands.</p>
+<pre><code>T = 2^(2^65536)
+A = repeat_bits("011", (T + 2) / 3)
+B = repeat_bits("10011", (T + 4) / 5)
+
+C = A * B
+bit_window(C, T + 7, 64)</code></pre>
+<p class="result">Exact 64-bit window: <code>0xF433E867D0CFA19F</code>.</p>
+<p>Each operand has logical extent T+2 or T+4 bits. The window starts at position T+7, counting from the least significant bit.</p>
+<div class="metric-strip"><div><strong>22,084 B</strong><span>peak accounted RAM</span></div><div><strong>3.210 ms</strong><span>median CPU time</span></div><div><strong>4,806</strong><span>governed work credits</span></div></div>
+<p>In a second native calculation, construct P=A×B, obtain Q=exact_div(P,A), then test Q=B. <strong>True</strong> for the complete retained values, with 14,400 B peak accounted RAM, 2,681 credits and 3.320 ms median CPU time.</p>
+<p><strong>Mathematical bibliography:</strong> finite geometric series, exact quotient windows using a lifted modulus and carry, cancellation of a proved nonzero common factor.</p>
+<p class="source">Native source: <a href="https://github.com/lightrock/numerion/blob/main/docs/EXTREME_MATHEMATICS.md#multiply-two-numbers-whose-lengths-are-themselves-un-storable">Showcase and measured resources</a> · <a href="https://github.com/lightrock/numerion/blob/main/evidence/EXTREME-SHOWCASE-01.md">Verification record</a> · <a href="https://github.com/lightrock/numerion/blob/main/c/tests/extreme_showcase.c">Native C test</a>.</p></section>
+<section id="tower-real" class="case"><h2>Put a hereditary integer in the exponent of another power</h2><p>The numerator is R = 2<sup>T</sup>, where T = 2<sup>2<sup>65536</sup></sup>. R itself is a power of two raised to a power of two raised to a power of two. Pass it through a rational, a logarithm, an exponential and a real power, without a decimal round trip.</p>
+<pre><code>T = 2^(2^65536)
+R = 2^T
+
+X = R / (2*R)
+L = log1p(X)
+V = exp(L)
+
+round_decimal(V, 12)
+round_decimal(5^L, 12)</code></pre>
+<p class="result">Certified to 12 decimal places: 1.500000000000 and 1.920471861721.</p>
+<div class="metric-strip"><div><strong>87,040 B</strong><span>peak accounted RAM</span></div><div><strong>16.603 ms</strong><span>median CPU time</span></div><div><strong>79,044</strong><span>governed work credits</span></div></div>
+<p>The first result is exact rational 3/2; the second has a nontrivial logarithmic exponent, with certified half-even rounding. The hereditary size is in the input and intermediate rational, not in the 12-place output precision.</p>
+<p><strong>Mathematical bibliography:</strong> rational shift for log1p, directed interval endpoint agreement for rounding, exact structural arithmetic.</p>
+<p class="source">Native source: <a href="https://github.com/lightrock/numerion/blob/main/docs/EXTREME_MATHEMATICS.md#cancel-an-astronomical-fraction-and-certify-a-nontrivial-real-power">Showcase and measured resources</a> · <a href="https://github.com/lightrock/numerion/blob/main/evidence/EXTREME-DISCOVERY-01.md">Verification record</a> · <a href="https://github.com/lightrock/numerion/blob/main/c/tests/extreme_showcase.c">Native C test</a>.</p></section>
+<section id="decimal" class="case"><h2>Exact base-10 digit statistics at hereditary scale</h2><p>Ordinary decimal notation is not limited to ordinary indices. In a native signed-carry test the repetition count T = 2<sup>2<sup>65536</sup></sup> occurs twice in a nested sequence. This uses actual digit normalization, not merely printing a formula.</p>
+<pre><code>T = 2^(2^65536)
+b = 10
+S = repeat(concat(repeat((-1,b),T),0),T)
+# normalize the signed contributions, low place first:
+# incoming carry = -1, radix = b
+count_digit(S, target=9, incoming=-1, radix=10)
+terminal_carry(S, incoming=-1, radix=10)</code></pre>
+<p class="result">Exact number of 9 digits = 2T² − 1; terminal carry = 0.</p>
+<p>The whole count was independently compared as an exact hereditary value. The sequence has 2T²+T logical positions. The base-10 query used <strong>11,204 governed credits</strong>, excluding construction and earlier inputs. The same nested family was verified in radices 2, 3, 5, 10, 16 and 256.</p>
+<p class="scope"><strong>Scope:</strong> a supported nested signed-carry population and terminal transfer, not a fully materialized decimal word or arbitrary digits of an irrational number. Mathematical basis: Euclidean carry recurrence, block transfer composition and stabilization of repeated carry maps.</p>
+<p class="source">Native source: <a href="https://github.com/lightrock/numerion/blob/main/evidence/CALC-01-NATIVE-31.md">Native carry test and independent comparisons</a>.</p></section>
+<section id="padic" class="case"><h2>Extract an astronomical number of exact digits at an astronomical offset</h2><p>T itself has 19,729 decimal digits. Use it both as a digit position and as a requested precision in a rational 3-adic expansion.</p>
+<pre><code>T = 2^(2^16)
+X = -1 / 8
+
+D = padic_window(X, prime=3, offset=T, width=T)
+D mod 81</code></pre>
+<p class="result">D mod 81 = 10; the first four digits of the retained window are 1, 0, 1, 0 in increasing place order.</p>
+<div class="metric-strip"><div><strong>21,842 B</strong><span>peak accounted RAM</span></div><div><strong>4.455 ms</strong><span>median CPU time</span></div><div><strong>4,347</strong><span>governed work credits</span></div></div>
+<p>The complete requested window is retained exactly; only the short modular observation is exported. This is p-adic precision, not a claim of arbitrary real decimal precision.</p>
+<p><strong>Mathematical bibliography:</strong> rational p-adic tail from a prime-power congruence.</p>
+<p class="source">Native source: <a href="https://github.com/lightrock/numerion/blob/main/docs/EXTREME_MATHEMATICS.md#extract-an-astronomical-window-of-p-adic-digits">Showcase and measured resources</a> · <a href="https://github.com/lightrock/numerion/blob/main/evidence/EXTREME-SHOWCASE-01.md">Verification record</a> · <a href="https://github.com/lightrock/numerion/blob/main/c/tests/extreme_showcase.c">Native C test</a>.</p></section>
+<section id="precision" class="case"><h2>Request an absolute error smaller than 2 to an astronomical negative power</h2><p>Set N = 2<sup>2<sup>1000</sup></sup>. Solve the rational constant-coefficient initial-value problem at t=1 with a requested enclosure width of 2<sup>−N</sup>.</p>
+<pre><code>N = 2^(2^1000)
+A = [[0,N],[0,0]]
+x'(t) = A*x(t)
+x(0)  = [0,1]
+t = 1
+requested absolute width = 2^(-N)
+calculus.ode.affine_adaptive_enclosure(...)</code></pre>
+<p class="result">Verified lower and upper endpoint vectors both equal [N, 1]. Exact width: 0.</p>
+<p>A²=0, so the remaining Taylor terms vanish exactly. The ordinary native affine ODE provider certifies the zero tail without constructing the tolerance. This demonstrates a hereditary precision request fulfilled by exactness, not the enumeration of N digits of a general transcendental.</p>
+<p class="source">Native source: <a href="https://github.com/lightrock/numerion/blob/main/evidence/gpt-math-04-06/README.md">Native analysis verification</a> · <a href="https://github.com/lightrock/numerion/blob/main/tools/verify-gpt-analysis.py">Independent consumer checks</a>.</p></section>
+<section id="mixed-primes" class="case"><h2>Mix hereditary valuations with a different prime's lifted polynomial root</h2><p>Prime multiplicities themselves are hereditary integers. Transfer a retained normalized unit from one number system into a calculation involving an independently verified square root in another.</p>
+<pre><code>T = 2^(2^16)
+X = 2^T * 3^(T + 7)
+
+valuation(X, 2) = T
+valuation(X, 3) = T + 7
+
+U = padic_unit(X, prime=3, precision=T+1)
+
+# Solve r^2 = 2 modulo 7^128, starting with r=3 modulo 7.
+r = 3
+for k in [1, 2, 4, 8, 16, 32, 64]:
+    r = hensel_square(2, r, prime=7, precision=k)
+
+valuation(r^2 - 2, 7) = 128
+
+Y = (U * r) mod 7^128
+Y mod 65521</code></pre>
+<p class="result">Exact final residue: 32554.</p>
+<p>The complete root representative and final 108-digit residue agree with an independent digit-by-digit oracle. The seven Hensel lifts reach 128 digits of 7-adic root precision; the hereditary precision T+1 is in the ternary normalization.</p>
+<div class="metric-strip"><div><strong>78,445 B</strong><span>peak accounted RAM</span></div><div><strong>47.514 ms</strong><span>median CPU time</span></div><div><strong>1,457,787</strong><span>governed work credits</span></div></div>
+<p><strong>Mathematical bibliography:</strong> Hensel/Newton precision doubling with invertible derivative, rational prime valuation, finite geometric series.</p>
+<p class="source">Native source: <a href="https://github.com/lightrock/numerion/blob/main/docs/EXTREME_MATHEMATICS.md#combine-three-prime-local-number-systems-and-solve-a-polynomial-equation">Showcase and measured resources</a> · <a href="https://github.com/lightrock/numerion/blob/main/evidence/EXTREME-PADIC-01.md">Verification record</a> · <a href="https://github.com/lightrock/numerion/blob/main/c/tests/extreme_showcase.c">Native C test</a>.</p></section>
+<section id="transforms" class="case"><h2>Transform a signal whose length and coefficients are both nested powers</h2><p>Here R = 2<sup>2<sup>2<sup>16</sup></sup></sup> is both a coefficient scale and a repetition count. Transform an exact integer-valued sequence of 4R entries.</p>
+<pre><code>T = 2^(2^16)
+R = 2^T
+
+A = R - 1
+B = R + 5
+C = 2*R + 7
+
+V = repeat_sequence([A, B, A, C], R)
+
+(W, primary) = burrows_wheeler(V)
+F = walsh_hadamard_at(W, R)
+
+F mod 65521
+inverse_burrows_wheeler(W, primary)</code></pre>
+<p class="result">Walsh coefficient mod 65521 = 255; inverse transform recovered the four original coefficients at a hereditary position.</p>
+<div class="metric-strip"><div><strong>42,278 B</strong><span>peak accounted RAM</span></div><div><strong>27.552 ms</strong><span>median CPU time</span></div><div><strong>86,448</strong><span>governed work credits</span></div></div>
+<p>The numeric BWT has four retained groups; no full sequence or transform is exported. The primary row is zero. This combines structured sequence arithmetic, ordering, signal analysis, modular projection and inverse verification.</p>
+<p><strong>Mathematical bibliography:</strong> BWT rank doubling and inverse LF mapping, Walsh signed prefix-block summation, geometric series and quotient windows.</p>
+<p class="source">Native source: <a href="https://github.com/lightrock/numerion/blob/main/docs/EXTREME_MATHEMATICS.md#transform-an-astronomical-sequence-then-analyze-its-frequency-content">Showcase and measured resources</a> · <a href="https://github.com/lightrock/numerion/blob/main/evidence/EXTREME-MIXED-01.md">Verification record</a> · <a href="https://github.com/lightrock/numerion/blob/main/c/tests/extreme_showcase.c">Native C test</a>.</p></section>
+<section id="haar" class="case"><h2>Use a hereditary signal-processing result as another algorithm's repetition count</h2><p>R = 2<sup>2<sup>2<sup>16</sup></sup></sup>. The output of a transform becomes the unmodified input to another mathematical domain.</p>
+<pre><code>T = 2^(2^16)
+R = 2^T
+
+V = concatenate(repeat_sequence([1], R),
+                repeat_sequence([R + 5], R))
+
+D = haar_detail(V, origin=0, width=2*R)
+
+# Two symbols; columns give next state for symbols 0 and 1.
+transition = [
+    [1,2], [2,1], [3,2], [4,3], [5,4],
+    [6,5], [7,6], [8,7], [0,8]
+]
+
+F = finite_state_repeat(transition, word=[0,1],
+                        initial=0, repetitions=D)</code></pre>
+<p class="result">Detail coefficient R+4; final state 6; transient 2; cycle 7.</p>
+<div class="metric-strip"><div><strong>46,374 B</strong><span>peak accounted RAM</span></div><div><strong>14.197 ms</strong><span>median CPU time</span></div><div><strong>22,511</strong><span>governed work credits</span></div></div>
+<p>The finite-state provider discovers its exact cycle automatically; neither a reduced exponent nor a known period is supplied by the caller.</p>
+<p><strong>Mathematical bibliography:</strong> Haar half-block differences, finite-state orbit transient and period, geometric series.</p>
+<p class="source">Native source: <a href="https://github.com/lightrock/numerion/blob/main/docs/EXTREME_MATHEMATICS.md#use-a-haar-wavelet-coefficient-to-drive-an-astronomical-finite-state-computation">Showcase and measured resources</a> · <a href="https://github.com/lightrock/numerion/blob/main/evidence/EXTREME-COMPOSED-01.md">Verification record</a> · <a href="https://github.com/lightrock/numerion/blob/main/c/tests/extreme_showcase.c">Native C test</a>.</p></section>
+<section id="discovery" class="case"><h2>Discover sparse differences across a hereditary address space</h2><p>Start with a retained periodic binary word. Change two bits at radically different positions, then ask the discovery provider to recover the sparse patch without giving it the correction locations.</p>
+<pre><code>T = 2^(2^65536)
+A = periodic_bits("011", width=T)
+
+B = set_bit(set_bit(A, 0, 0), T, 1)
+C = discover_sparse_patch(A, B, max_changes=2)
+
+C == B
+hamming_distance(A,C)
+C mod 65521</code></pre>
+<p class="result">Exact equality true; Hamming distance 2; remainder 46825.</p>
+<div class="metric-strip"><div><strong>22,200 B</strong><span>peak accounted RAM</span></div><div><strong>5.711 ms</strong><span>median CPU time</span></div><div><strong>10,050</strong><span>governed work credits</span></div></div>
+<p>A one-correction budget refuses without changing output or ownership; the two-correction retry succeeds. This is verified sparse correction discovery, not a general compression guarantee for unrelated files.</p>
+<p class="source">Native source: <a href="https://github.com/lightrock/numerion/blob/main/docs/EXTREME_MATHEMATICS.md#discover-two-differences-separated-by-an-astronomical-distance">Showcase and measured resources</a> · <a href="https://github.com/lightrock/numerion/blob/main/evidence/EXTREME-DISCOVERY-01.md">Verification record</a> · <a href="https://github.com/lightrock/numerion/blob/main/c/tests/extreme_showcase.c">Native C test</a>.</p></section>
+<section id="file-scope" class="case"><h2>Observe a file-backed bit at a seven-level hereditary address</h2><p>A native scope test places a 16-byte file-backed branch at a seven-level hereditary origin. The branch makes no contribution to the low residue. A low word residue, certificate and p-adic residue require <strong>zero payload bytes read</strong>; a requested high digit requires exactly <strong>one payload byte</strong>.</p>
+<p>This is mixed physical and hereditary addressing: a real backing file participates in a retained value even when the position of its contribution is itself a deep structured integer.</p>
+<p class="scope"><strong>Scope:</strong> measured read traffic for the observations only, excluding original file admission. It is not a claim that a noisy file can be compressed or imported without I/O.</p>
+<p class="source">Native source: <a href="https://github.com/lightrock/numerion/blob/main/c/tests/xor_scope_probe.c">Native scope test</a> · <a href="https://github.com/lightrock/numerion/blob/main/docs/EXTREME_MATHEMATICS.md#more-verified-capabilities">Documented result</a>.</p></section>
+<section id="compressed-data" class="case"><h2>Do exact arithmetic on a 49-byte record denoting more than two petabytes</h2><p>An experimental recursive XOR record denotes 2,251,799,813,685,260 logical bytes. Compute an exact bit population and a modular observation directly from the retained representation.</p>
+<div class="metric-strip"><div><strong>49 B</strong><span>experimental encoded record</span></div><div><strong>2,251,799,813,685,260 B</strong><span>logical byte extent (~2.252 PB)</span></div><div><strong>9,063,494,250,083,173</strong><span>exact population of set bits</span></div><div><strong>3,482,006,343</strong><span>exact remainder modulo 4,294,967,291</span></div><div><strong>25,102 B</strong><span>peak accounted RAM</span></div></div>
+<p class="scope"><strong>Scope:</strong> structured experimental fixture, not a universal compression ratio or compression of a physically imported petabyte file.</p>
+<p class="source">Native source: <a href="https://github.com/lightrock/numerion/blob/main/evidence/ARCH-CLOSURE-40.md">Native reproduction evidence</a>.</p></section>
+<section id="tower-research" class="case"><h2>Use a twelve-level hereditary construction in certified modular repetition</h2><p>A native test-only mathematical knowledge probe uses a repetition count constructed by twelve unary intern levels starting from zero (T<sub>11</sub> in the research convention T<sub>0</sub>=1). It evaluates a six-component modular block composition under modulus 12, with certified Carmichael value 2.</p>
+<p class="result">T mod 96 = 64; exact summary (2, 3, 5, 7, 11, 4).</p>
+<p>The summary matches an independent 160-step literal evaluation. Governed work was 1,444 credits, including exact checks but excluding certificate acquisition and initial tower admission. The method uses certified sufficient repetition periods and a transient bound.</p>
+<p class="scope"><strong>Research scope:</strong> this is a real native test of deep hereditary construction and certified repetition, not an exposed general tetration operation, unrestricted tower arithmetic, or universal constant-time evaluation.</p>
+<p class="source">Native source: <a href="https://github.com/lightrock/numerion/blob/main/evidence/MATH-KB-34.md">Native research checkpoint</a>.</p></section>
+<section id="evidence" class="case">
+<h2>Native evidence and reproducibility</h2>
+<p>The fourteen primary extreme showcase cases run through ordinary native C engine interfaces; each runs independently on one computer, in one process and one thread, without caller-supplied answers or mathematical shortcuts. The page selects the cases most illustrative of enormous scale and mixed domains, alongside separately recorded native file, carry, analysis and research tests. The expressions are mathematical pseudocode, not a promise of identical calculator syntax.</p>
+<p>For an authorized native checkout, run the original extreme showcase regression from the repository root:</p>
+<pre><code>bash c/tests/verify-extreme-showcase.sh</code></pre>
+<p>It checks exact results, resource cleanup and sanitizer outcomes. Source paths above identify the historical verification records and native executable tests; engine repository links may require authorized access. These results are transcribed from those records, not newly timed browser runs. The gallery renders native evidence without WASM.</p>
+<p class="scope"><strong>Measurement boundaries:</strong> showcase CPU medians are from three independent runs of each case, sanitizer-instrumented and unoptimized. For its first four cases work and CPU time exclude initial arena/coordinate setup, but memory includes it; later cases include coordinate setup where applicable. The file benchmark separately reports warm elapsed seconds. Peak accounted RAM is not RSS; governed credits are not instructions, tokens, time or joules. No new timing claim is made for other records.</p>
+<p><strong>What has not been established:</strong> arbitrary dense multiplication at hereditary size, arbitrary digits of general irrationals at hereditary precision, arbitrary hereditary-height power towers, arbitrary nonlinear cellular-automaton evolution or general lossless compression of random data. The cost depends on the mathematical structure, query, available verified route and explicit resource grants. A request to physically emit an enormous answer has an enormous physical cost.</p>
+<p>Mathematical bibliographies above identify reported methods or documented mathematical bases. The engine's recorded bibliography is partial; it does not claim completeness. Verified lemmas, theorem dependencies and resource-governed reuse retain their usual scope and admission conditions.</p>
+<p><a href="https://github.com/lightrock/numerion/blob/main/docs/EXTREME_MATHEMATICS.md">Full fourteen-case native showcase</a> · <a href="https://github.com/lightrock/numerion/blob/main/docs/EXTREME_MATHEMATICS_LIMITS.md">Deferred research challenges</a> · <a href="demos/evidence.html?v=audiences1">Gallery evidence and bibliography</a></p>
+</section>
+<footer><a href="index.html">Numerion</a> · <a href="demos/index.html?v=audiences1">Interactive gallery</a> · <a href="#evidence">Native provenance</a></footer>
+</main>
+</body></html>

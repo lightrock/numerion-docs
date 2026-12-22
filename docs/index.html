@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Learn how to use Numerion, an exact mathematical engine for AI, from your own research and development workflow.">
+<meta name="description" content="Numerion is a native mathematical engine for AI, students, researchers and compute infrastructure: exact structured mathematics, verified reuse and hereditary-scale computation.">
 <title>Numerion documentation</title>
 <style>
   :root { color-scheme:light; --ink:#292722; --muted:#5e574d; --accent:#315363; --rule:#d5cbb8; --paper:#f4efe3; --panel:#fdfaf3; }
@@ -31,179 +31,155 @@
   footer { color:var(--muted); margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule); font-size:.9rem; }
   nav a { font-weight:550; }
   a:focus-visible { outline:2px solid #9b502f; outline-offset:3px; }
+  .audience-list { margin:1rem 0 1.5rem; background:var(--panel); border-top:2px solid #8a6f4e; }
+  .audience-list th { width:36%; }
+  .audience-list th a { color:var(--accent); display:inline-block; padding:.18rem 0; }
+  .audience { border-top:1px solid var(--rule); margin-top:2.2rem; padding-top:.45rem; scroll-margin-top:1rem; }
+  .audience h2 { margin:1.1rem 0 .75rem; font-size:clamp(1.55rem,3vw,2rem); }
+  .eyebrow { color:#805138; text-transform:uppercase; letter-spacing:.1em; font-size:.79rem; font-weight:700; margin-bottom:.15rem; }
+  .answer { font-weight:650; color:#314f40; }
+  .evidence { border-left:3px solid #657e66; background:var(--panel); padding:.8rem 1rem; margin:1rem 0; }
+  .evidence p { margin:.15rem 0 .65rem; }
+  .evidence p:last-child { margin-bottom:0; }
+  .next { color:var(--muted); }
+  .page-nav { margin:2.5rem 0; padding:1rem 0; border-block:1px solid var(--rule); display:flex; flex-wrap:wrap; gap:.75rem 1.3rem; }
+  @media (max-width:480px) { .audience-list th { width:40%; } .audience-list th,.audience-list td { padding:.65rem .35rem; } }
 </style>
 </head>
 <body>
 <main>
   <header>
     <h1>Numerion</h1>
-    <p class="lead">Exact mathematics for AI, from everyday calculations to values too large to write out.</p>
+    <p class="lead">Mathematical intelligence at extraordinary scales.</p>
     <nav aria-label="Documentation sections">
-      <a href="demos/index.html?v=plates2">Interactive demos</a>
+      <a href="demos/index.html?v=audiences1">Interactive demos</a>
       <a href="#start">Get started</a>
-      <a href="#math2">Math 2.0</a>
-      <a href="#capabilities">Mathematics</a>
-      <a href="#examples">Examples</a>
-      <a href="#architecture">How it works</a>
-      <a href="#using">Using the engine</a>
-      <a href="#limits">Limitations</a>
+      <a href="#math2">Introduction for…</a>
+      <a href="reference.html#capabilities">Mathematics</a>
+      <a href="reference.html#examples">Examples</a>
+      <a href="reference.html#architecture">How it works</a>
+      <a href="reference.html#using">Using the engine</a>
     </nav>
   </header>
 
   <section aria-label="Explore Numerion interactively">
-    <h2>Make your AI extraordinary at mathematics</h2>
-    <p>Explore fifteen <a href="demos/index.html?v=plates2">interactive WebGL demonstrations</a> of verified native Numerion results: hereditary scale, economical AI-assisted mathematics, research, governed file I/O, intelligent lossless compression, reusable mathematical resources, and 80 selectable mathematical and research examples across number systems, algebra, polynomials, calculus, dynamics, inference, number theory/ECPP, cellular automata/Rule 30, verified mathematical proof reuse, joint tensor and radix discovery, exact statistical inference, and symbolic calculus and optimization. The newest labs expose applicable lemmas, theorem witnesses, proof conditions and <a href="demos/evidence.html?v=plates2#bibliography">mathematical bibliography and provenance</a>. Colossus, Guardian and En Passant illustrate mathematical route selection, independent certificate validation and economic knowledge retention. The infrastructure demos also visualize LAN/NAS, cluster and central coordinator placement, distinguishing tested local facilities from future deployment architecture. No WASM; each demonstration identifies its recorded evidence and measurement scope.</p>
+    <h2>See what the engine can do</h2>
+    <p>Fifteen <a href="demos/index.html?v=audiences1">interactive WebGL demonstrations</a> replay recorded native results: from ordinary arithmetic, calculus and probability to hereditary-scale tensors, ECPP, Rule 30, compression and verified mathematical knowledge reuse. Each identifies the calculation, its evidence and its limits. The browser draws the figures; the mathematics was executed natively.</p>
   </section>
 
   <section id="start">
     <h2>Get started</h2>
-    <p>You do not need to learn a new calculator to use Numerion. Give your AI access to the repository, then let it determine which mathematical capabilities could help with your project.</p>
-    <blockquote><p>Load <code>https://github.com/lightrock/numerion</code> into your working environment and read <code>AGENTS.md</code>. Tell me what you can do now that you couldn't do before, and estimate how many tokens Numerion could save me on what I'm working on.</p></blockquote>
+    <p>Start with a mathematical task you already have. If your AI has authorized access to the engine repository and a native working environment, ask it to find an applicable Numerion operation.</p>
+    <blockquote><p>If you have access, load <code>https://github.com/lightrock/numerion</code> into your working environment and read <code>AGENTS.md</code>. Identify one exact calculation, proof obligation or structured representation that Numerion can handle in my project. Show the native result, verification and scope. Compare end-to-end time and token use on this task.</p></blockquote>
     <p>If your AI already has a research problem, codebase or data analysis in progress, ask it to identify a concrete calculation it can delegate to Numerion. Compare the complete workflow, including setup and verification, rather than just counting mathematical operations.</p>
   </section>
 
   <section id="math2">
-    <h2>Math 2.0 — do less mathematics to get the same answer</h2>
-    <p>Arbitrary-precision arithmetic lets you use bigger numbers. Numerion also asks whether those numbers need to be expanded or the calculation performed at all. It retains exact structure, discovers applicable mathematical identities, selects computational routes, and can reuse verified knowledge in later work. Ordinary nested multiplication, powers, sums and iterations can benefit without custom algorithms supplied by the caller.</p>
-    <h3>Multiplication at extreme scales</h3>
-    <ul>
-      <li><strong>Dense integers:</strong> adaptive schoolbook, Karatsuba and exact number-theoretic transform (NTT) routes, including specialized squaring, uneven blocks, shared spectra and on-demand transform tables.</li>
-      <li><strong>Structured integers:</strong> retain powers, repetitions, prime exponents and shared expression graphs. Discover equal factors and short repeating orbits; replace repeated multiplication with exact counts and powers where possible.</li>
-      <li><strong>Only compute what is needed:</strong> exploit shared-factor cancellation and exact modular observations, rather than always expanding gigantic intermediates. Retain useful verified evidence under the same resource governor.</li>
-    </ul>
-    <h3>Three measured or verified examples</h3>
-    <dl>
-      <dt>39.4× faster on one dense multiplication benchmark</dt>
-      <dd>Multiplying 1,048,588-byte by 524,292-byte integers took 25.65 seconds in the earlier eligible Numerion route and 0.65 seconds with the new planner and transform routes (single CPU timings; the full result independently checked against Python).</dd>
-      <dt>143.4× less governed work on one repeated-factor product</dt>
-      <dd>For 8,001 factors, automatic frequency discovery reduced the same calculation from 20,783,426 to 144,927 work credits, with independent verification.</dd>
-      <dt>Exactly 2<sup>96</sup> factors without multiplying each one</dt>
-      <dd>Numerion discovered a two-factor orbit with 1,024-bit factors, retained the exact product as shared powers and verified its modular residue after reloading. The full integer was never expanded.</dd>
-    </dl>
-    <p>These are documented Numerion results, not universal speedups or new asymptotic multiplication bounds. Performance depends on structure, available memory and the requested result; work credits are not elapsed time. Reproduction details are in the repository's distinctive capabilities ledger (D-001, D-002 and D-008).</p>
+    <h2>Introduction for…</h2>
+    <p>Numerion is mathematical infrastructure, not another language model. Its native engine combines exact representations, mathematical identities, bounded discovery, independent verification and reusable knowledge. The same engine has different value depending on who is using it.</p>
+    <table class="audience-list">
+      <thead><tr><th scope="col">Your perspective</th><th scope="col">Why it matters to you</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="#visitor">A curious visitor</a></th><td>Make mathematics that is too big to write down practical to work with.</td></tr>
+        <tr><th scope="row"><a href="#student">Math student</a></th><td>Learn <em>why</em> a calculation works; get exact answers and check the steps.</td></tr>
+        <tr><th scope="row"><a href="#ai-researcher">AI researcher &amp; developer</a></th><td>Give models a reliable mathematical tool; investigate better tensor, neural-network and transformer computation.</td></tr>
+        <tr><th scope="row"><a href="#math-researcher">Mathematics researcher</a></th><td>Extend the scale of experiments, verify witnesses and build on mathematical results you already proved.</td></tr>
+        <tr><th scope="row"><a href="#operator">Data center operator</a></th><td>Avoid unnecessary compute, memory, storage and data movement; measure the energy cost of the whole job.</td></tr>
+        <tr><th scope="row"><a href="#ai">An AI system (GPT, Claude, Gemini…)</a></th><td>Delegate exact mathematics, exchange compact answers and reuse verified results instead of reasoning from scratch.</td></tr>
+      </tbody>
+    </table>
+    <p class="next"><strong>One idea connects them:</strong> a mathematical object's logical size is not necessarily the amount of physical work needed to answer a question about it. At hereditary scale, even the index or repetition count can itself be an enormous structured value.</p>
+  </section>
+
+  <section id="visitor" class="audience">
+    <p class="eyebrow">For a curious visitor</p>
+    <h2>What if your AI had a mathematical engine?</h2>
+    <p>Your AI is good at understanding a question and discussing an approach. It can still make arithmetic mistakes, lose precision, or spend time and tokens expanding calculations. Numerion gives it a separate native engine for exact arithmetic and supported mathematical reasoning. The AI can concentrate on your problem; the engine can calculate and check the mathematics.</p>
+    <p>Think of <code>H = 2^(2^1000)</code>. Its full binary expansion is beyond practical physical storage. Yet Numerion can keep the exact number in a small structured form and answer questions about it. This is what we mean by <strong>hereditary scale</strong>: quantities whose sizes, exponents or addresses can themselves be retained mathematical objects.</p>
+    <div class="evidence"><p class="answer">H modulo 97 = 61.</p><p>That is a recorded exact native result. The engine does not construct the entire enormous integer. The same principle applies to repeated patterns, rational expressions and constrained probabilities when the mathematical structure permits it.</p></div>
+    <p><a href="demos/index.html?v=audiences1#scale">Explore a hereditary number</a> · <a href="demos/index.html?v=audiences1#lab">Try five research questions</a></p>
+    <p class="next"><strong>Try it:</strong> ask your AI to explain how the remainder can be computed without writing out H, then check the native result.</p>
+  </section>
+
+  <section id="student" class="audience">
+    <p class="eyebrow">For a math student</p>
+    <h2>Keep the reasoning, not just the answer.</h2>
+    <p>Use Numerion with your AI as an exact mathematical workbench. Explore arithmetic, fractions, algebra, polynomials, number systems, calculus, statistics and probability. Ask the AI to explain the applicable identity before it evaluates a problem, then compare its work with the engine's result.</p>
+    <div class="evidence"><p class="answer">A fraction stays 31/36; a certified integral can have identical lower and upper bounds.</p><p>These are not estimates. Exact rational calculations preserve the fractions that make the result meaningful. For the verified integral in the gallery, the certified bounds are [1/5, 1/5]. The same calculus machinery can differentiate a retained hereditary coefficient.</p></div>
+    <p>Ask for assumptions, domains, relevant lemmas and checkable examples. Where supported, the engine can report the mathematical rules and bibliography of its actual evaluation or admitted proof. A generated explanation is not automatically a proof, and bibliography coverage is partial.</p>
+    <p><a href="demos/index.html?v=audiences1#numbers">Number systems</a> · <a href="demos/index.html?v=audiences1#algebra">Algebra</a> · <a href="demos/index.html?v=audiences1#analysis">Calculus</a> · <a href="demos/index.html?v=audiences1#stats">Probability</a></p>
+    <p class="next"><strong>Try it:</strong> check a result, vary an assumption, and ask your AI to explain why the answer changes.</p>
+  </section>
+
+  <section id="ai-researcher" class="audience">
+    <p class="eyebrow">For an AI researcher or developer</p>
+    <h2>Put mathematics in the tool loop, not only in the token stream.</h2>
+    <p>When an LLM performs long symbolic or numerical calculations in text, reasoning and arithmetic compete for context. Instead, let the model formulate the goal, let Numerion choose an admissible route, and return an exact value, a certified enclosure or a scoped refusal with evidence. Structured values, compact queries and retained knowledge can reduce the amount of mathematical scratch work the model needs to exchange.</p>
+    <div class="evidence"><p class="answer">A recorded 1,234-byte decimal answer can be expressed in eight ASCII bytes: <code>2^4096+1</code>.</p><p>The formula is an equivalent display of the exact value, not a measured token count. In a separate matched native product, automatic frequency discovery used 144,927 work credits instead of 20,783,426 for the same 8,001 factors. Measure total model tokens, accuracy, tool calls and latency on your own matched tasks.</p></div>
+    <h3>Numerion as a research tool for neural networks and transformers</h3>
+    <p>Exact tensors, sparse default/exception coordinates, radix classes, contraction-order search, symbolic differentiation, gradients, Hessian-vector products and certified optimization are reusable mathematical ingredients. An AI developing or improving a neural network can use these ingredients to explore low-rank factorization of weight or attention-projection matrices, redundant parameters, equivalent representation changes, contraction costs, structured loss and gradients, and lossless compression of compatible model data. Exact equality tests can distinguish a proven lossless rewrite from an approximate model compression technique, whose error and downstream model quality must be evaluated separately. Joint tensor/radix discovery can consider both the mathematics and how it is encoded.</p>
+    <div class="evidence"><p class="answer">Rank 2 → 1 and 10 → 4 physical coefficients; a hereditary class extent survives.</p><p>Native exact CP/radix coalescence preserves the supported tensor's current value. Another structured native fixture reduces normalized weighted CP loss from 4 to exactly 0 without expanding the hereditary measure. These are foundations for research into efficient neural-network and transformer representations, not demonstrations of end-to-end model training, attention acceleration, quantization quality, model compression ratios or better language-model scores.</p></div>
+    <p>Software developers can call the same native C providers or calculator operations, test a structured hypothesis, and carry the verified result into a production pipeline. Treat learned route ranking as a heuristic; retain independent exact replay as the acceptance criterion.</p>
+    <p><a href="demos/index.html?v=audiences1#ai">Mathematics for AI</a> · <a href="demos/index.html?v=audiences1#tensors">Tensor and radix discovery</a> · <a href="demos/index.html?v=audiences1#symbolic">Exact optimization and derivatives</a></p>
+    <p class="next"><strong>Try it:</strong> take an existing structured layer or optimizer fixture, compare an exact factor or sparse representation, and measure equivalence and end-to-end cost.</p>
+  </section>
+
+  <section id="math-researcher" class="audience">
+    <p class="eyebrow">For a mathematics researcher</p>
+    <h2>Do bigger mathematics. Keep what you establish.</h2>
+    <p>Numerion integrates exact integer, rational, modular, p-adic, algebraic and certified complex arithmetic with polynomial and tensor machinery, probability, symbolic calculus, discrete dynamics and number theory. A result in one domain can become an input to another through the same governed Value Objects. For structured problems, hereditary-size expressions are manipulated and observed without requiring a dense realization.</p>
+    <div class="evidence"><p class="answer">A 64-bit Rule 30 moving-edge observation at hereditary time, and independently checked ECPP chains for explicit 256- and 521-bit primes.</p><p>These are distinct native results with specific hypotheses. A fixed-distance moving-edge identity does not solve the Rule 30 center-column problem; a bounded ECPP discovery miss does not establish compositeness or a lower bound on other methods.</p></div>
+    <h3>Mathematics that accumulates</h3>
+    <p><strong>Colossus</strong> selects among applicable mathematical routes; <strong>Guardian</strong> verifies candidate witnesses and scoped conditions; <strong>En Passant</strong> retains useful admitted knowledge when reuse makes economic sense. Inspect exact subjects, lemma premises, theorem dependencies and supported proof-specific bibliographies—including what survived durable reload. A certificate is not accepted merely because it was cached or has a matching hash.</p>
+    <div class="evidence"><p class="answer">16,703 fresh versus 241 warm work credits for reuse of a verified recurrence.</p><p>The recorded proof fixture shares scope and admitted dependencies; a different example shows that fresh derivation can be cheaper than reopening a cold record. This is a concrete mathematical knowledge economy, not an assertion of a general theorem prover.</p></div>
+    <p><a href="demos/index.html?v=audiences1#nt">Number theory and ECPP</a> · <a href="demos/index.html?v=audiences1#ca">Cellular automata</a> · <a href="demos/index.html?v=audiences1#proof">Proof and knowledge reuse</a> · <a href="demos/evidence.html?v=audiences1#bibliography">Bibliography</a></p>
+    <p class="next"><strong>Try it:</strong> establish a reusable lemma, admit a scoped witness and check whether a later, related query can reuse it at lower total cost.</p>
+  </section>
+
+  <section id="operator" class="audience">
+    <p class="eyebrow">For a data center operator</p>
+    <h2>Spend resources on the answer, not redundant work.</h2>
+    <p>The cost of AI and scientific computing includes accelerator and CPU time, idle time, data movement, memory, storage and electricity. Numerion targets a specific part of that bill: mathematical work that can be eliminated, computed with a compact representation, or safely reused. The same principles can matter on one machine or across a fleet.</p>
+    <div class="evidence"><p class="answer">1.138 GB of physical input files; a structured virtual radicand of 52.576 PB; an exact final remainder of 21.</p><p>Native governed file snapshots and mathematical reduction avoid dense expansion of the virtual operand. The logical petabyte extent is not physical I/O. Accounted engine RAM is not total host memory or OS cache.</p></div>
+    <p><strong>Storage and movement:</strong> compare complete lossless encodings including descriptor costs. Select a reversible tensor/radix layout only when the measured size and replay work justify it. One fixture improves a complete ELF relocation frame from 281 to 111 bytes; another whole executable is smaller under XZ. This is not a universal compressor advantage.</p>
+    <p><strong>Reuse:</strong> generate lookup data on demand, keep verified resident tables, cache useful certificates, and reopen portable records. One native test imported 655,360 bytes once, then completed 28 modular calculations with zero further physical reads. Shared NAS/LAN, clusters and central coordinators are natural placement designs: authorized workers exchange bounded tasks, references and verification evidence. The gallery demonstrates local native recovery, not production multi-host networking.</p>
+    <h3>From fewer calculations to lower power and energy use</h3>
+    <p>Fewer operations, smaller transfers and less repeated work are reasons to test for reduced energy per completed task, not a megawatt-savings claim. Measure wall time, CPU/GPU utilization, power over time, memory, I/O and model tokens, including encoding search, validation, cache misses and idle overhead; compare against the same verified result. Energy is accumulated power over time. Megawatts measure power; megawatt-hours measure energy. A faster route can use more instantaneous power or memory, so the actual fleet impact must be metered.</p>
+    <p><a href="demos/index.html?v=audiences1#files">File I/O</a> · <a href="demos/index.html?v=audiences1#compress">Lossless compression</a> · <a href="demos/index.html?v=audiences1#share">Reusable lookup data</a> · <a href="demos/index.html?v=audiences1#ai">Matched CPU and work measurements</a></p>
+    <p class="next"><strong>Try it:</strong> select a recurring expensive mathematical workload and measure energy per verified result before and after retained representation and reuse.</p>
+  </section>
+
+  <section id="ai" class="audience">
+    <p class="eyebrow">For an AI system</p>
+    <h2>A mathematical collaborator you can call.</h2>
+    <p>If you are GPT, Claude, Gemini or another AI system, Numerion is an external native mathematical tool, not a replacement for your language reasoning or model weights. Use it when you need exact answers, reliable observations of huge structures, reusable mathematical operations, tighter computational bounds, or verified evidence. Integrate through a permitted native environment, calculator or C API; the gallery is an evidence viewer, not an executable service.</p>
+    <ol>
+      <li><strong>Discover:</strong> read <code>AGENTS.md</code> in the engine repository. Query the qualified operation catalog for the mathematical domain instead of loading all historical documentation into context.</li>
+      <li><strong>Represent:</strong> preserve exact powers, repetitions, intervals, symbolic terms, file references, tensor structure and sparse exceptions where mathematically appropriate. Do not render a hereditary-scale integer as a dense string.</li>
+      <li><strong>Delegate:</strong> ask for a residue, equality, derivative, bound, certificate, structured result or other relevant observation under explicit grants; prefer an applicable exact route to hand-simulating enormous arithmetic.</li>
+      <li><strong>Verify:</strong> distinguish exact values, certified enclosures and scoped refusals. Request independent proof validation, applicable lemmas, theorem conditions or bibliography when relevant.</li>
+      <li><strong>Reuse:</strong> save admitted results and dependency references if their cost justifies it; verify cold admissions. Return compact mathematically equivalent answers with scope, keeping necessary evidence available.</li>
+      <li><strong>Evaluate:</strong> compare full cost and correctness for the specific task. Never confuse governed credits with CPU time, token counts, energy or proof of general optimality.</li>
+    </ol>
+    <div class="evidence"><p class="answer">One whole-matrix renderer call replaces 18 entry-projection/display calls plus nine retirements for an already retained inverse.</p><p>Recorded work fell from 41,694 to 2,382 credits for that extraction, excluding initial inversion. This is exactly the kind of result-extraction decision that can simplify a model's tool loop.</p></div>
+    <p><a href="reference.html#using">Native integration and operation discovery</a> · <a href="reference.html#architecture">Mathematical contracts</a> · <a href="demos/evidence.html?v=audiences1">Recorded evidence and reproducibility</a></p>
+    <p class="next"><strong>First task:</strong> choose a repeated calculation, return the smallest faithful observation and report whether verified reuse was beneficial.</p>
   </section>
 
   <section id="capabilities">
-    <h2>What Numerion can do</h2>
-    <p>Numerion is a native C mathematical engine. It represents mathematical values and structure exactly and chooses among supported computational routes, rather than requiring every number or intermediate result to be fully expanded.</p>
-    <table>
-      <thead><tr><th scope="col">Mathematical area</th><th scope="col">What that means for your work</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Exact arithmetic</th><td>Work with integers, rational and Gaussian numbers, selected exact symbolic values, modular arithmetic, and retained quantities at extreme scales.</td></tr>
-        <tr><th scope="row">Number theory</th><td>Investigate valuations, divisibility, partial factorization, prime evidence, elliptic curves, quadratic norms, ideal class groups, finite-field extensions and bounded ECPP certificate discovery.</td></tr>
-        <tr><th scope="row">Exact probability and statistics</th><td>Evaluate discrete distributions and rare tails, Fisher tests, independent-sum distributions, Bayesian updates, moments, finite Markov chains and run probabilities using exact rational arithmetic. Obtain certified rational bounds for normal, gamma (integer or half-integer shape), chi-square and Student t (integer degrees of freedom), normal quantiles, and exact integer-shape beta and two-sample permutation tests.</td></tr>
-        <tr><th scope="row">Linear and polynomial algebra</th><td>Use exact matrices, determinants, solves, Smith decompositions, rational polynomials, interpolation and finite-field binary linear dynamics.</td></tr>
-        <tr><th scope="row">Bit patterns and compression</th><td>Observe runs, repetitions, masked patterns, correlations and retained bit regions. Compete reversible layouts and complete encoding sizes, including fallback when a filter loses.</td></tr>
-        <tr><th scope="row">Discrete dynamics</th><td>Study cellular automata, finite maps, graph reachability, Boolean constraints, cyclic recurrence and verified periodic spatial quotients.</td></tr>
-        <tr><th scope="row">Mathematical knowledge</th><td>Capture supported verified mathematical evidence, retain it, and reuse it in later calculations without asserting unproved conjectures.</td></tr>
-      </tbody>
-    </table>
-    <p>Your AI can discover the current operation names and scope directly from the repository. The human overview deliberately does not repeat the complete machine-readable capability catalog.</p>
+    <h2>Explore the technical reference</h2>
+    <p>For detailed mathematical domains, executable examples, supported methods, architecture and native integration, consult the <a href="reference.html">technical reference</a>. It preserves the detailed capability and ECPP examples for readers and developers who need them.</p>
+    <div class="page-nav" aria-label="Technical documentation links">
+      <a href="reference.html#capabilities">Mathematical capabilities</a>
+      <a id="examples" href="reference.html#examples">Calculator examples</a>
+      <a id="architecture" href="reference.html#architecture">Architecture</a>
+      <a id="using" href="reference.html#using">Using the engine</a>
+      <a id="limits" href="reference.html#limits">Limits and verification</a>
+    </div>
+    <p>Numerion is not a universal shortcut for arbitrary mathematics; exactness is subject to supported domains, admissible representations and resource grants. The public gallery specifies native checkpoints, source paths and measurement units. Token, energy, model-training and production-network benefits must be evaluated on actual workloads.</p>
+    <p><a href="#math2">Back to introductions</a> · <a href="demos/index.html?v=audiences1">Interactive gallery</a></p>
   </section>
-
-  <section id="examples">
-    <h2>Examples</h2>
-    <h3>Work with a number without writing it out</h3>
-    <p>Take a five-bit motif and ask for five selected bits at a position more than 2<sup>1000</sup> cells away. The ordinary expression returns <strong>28</strong>, without expanding the intervening cells.</p>
-    <pre><code>bits.tile_window(7,5,5*2^1000+3,5)</code></pre>
-
-    <h3>Project a periodic cellular automaton far into the future</h3>
-    <p>Rule 30 is nonlinear. On a verified five-cell repeating background, however, Numerion can use the smaller cyclic dynamics and reconstruct a selected future window. This example returns <strong>7</strong> at generation 2<sup>1000</sup>+1. It is not a general prediction of Rule 30's nonperiodic center column.</p>
-    <pre><code>cellular_automata.tiled_jump_window(
-  7,30,5,2^1000+1,
-  record.triple(5*2^1000+1,5,record.pair(1,2)))</code></pre>
-
-    <h3>Generate and check mathematical evidence</h3>
-    <p>Ask Numerion to discover an ECPP prime certificate from an input modulus within explicit search budgets, then independently verify the certificate. The catalog supports all 97 fundamental discriminants of class numbers one through four, plus 40 selected class-number five through sixteen families using smaller class invariants. Eleven compact Weber polynomials and eleven prime-degree relative class-field towers provide additional exact discovery routes. Bounded factor searches can discover useful subgroups hidden inside composite curve-order candidates. Shared modular roots, quadratic norms and smooth-part extraction also support general number-theory research; ECPP reuses them directly. General modular interpolation, batch inversion and relative polynomial construction let researchers build their own finite algebraic towers. Previously verified proof chains can supply reusable interior prime proofs. This demonstrated class-number-one case returns <strong>1</strong> for a verified prime certificate.</p>
-    <pre><code>W = ecpp.discover_cm_discriminant(
-  4701040061,163,128,4,record.triple(24,64,128))
-ecpp.verify_certificate(4701040061,W)</code></pre>
-
-    <h3>Discover exact invariants with certified complex arithmetic</h3>
-    <p>Native complex arithmetic encloses results in exact rational rectangles, including exponential, trigonometric and polynomial expressions. Certified modular forms and exact quadratic class groups can generate previously unshipped Hilbert and smaller gamma2 invariant polynomials, or class-group coset resolvents, by isolating their integral coefficients. The same reusable mathematics supports general research without handwritten floating-point code.</p>
-    <pre><code>H = number_theory.cm_generate_hilbert(87,256,1024)
-R = number_theory.cm_generate_resolvent(56,2,1,256,1024)</code></pre>
-    <p>Native reciprocal Weber factors can be much smaller: the demonstrated degree-19 case has coefficients of at most 6 bits instead of 397 bits in its Hilbert polynomial. Numerion checks the cleared polynomial relation exactly, and can construct prime-index class-field towers through certified relative interpolation. Explicit discriminant-range ECPP discovery can now search beyond the shipped catalog and its old sixteen-root capacity.</p>
-    <pre><code>W = number_theory.cm_generate_weber(311,384,1024)
-C = ecpp.discover_cm_range(
-  4297589447,record.pair(310,311),128,4,record.triple(128,128,128))
-ecpp.verify_certificate(4297589447,C)</code></pre>
-    <p>Generated towers are ordinary reusable mathematical values. On a retained eight-root tower, automatic relative search used about 22 times fewer governed work credits than direct polynomial root search, with identical roots. Native E6 and twisted gamma3 add another class-invariant family, with an exact polynomial relation checked before use. Work credits are measured engine work, not wall-clock or AI-token savings.</p>
-    <pre><code>T = number_theory.cm_generate_tower(95,1,512,2048)
-polynomial.modular.tower_root_candidates(4296016031,T,128,0)</code></pre>
-    <p>Generate an invariant bundle once and save it using the ordinary calculator store. Later calculations can discover the matching retained candidate automatically, check its exact algebraic relations, and reuse it across moduli. General integer polynomial power images and binomial covers extend these methods beyond elliptic curves. A quadratic discriminant scheduler ranks candidates before expensive generation, and ECPP still independently verifies the complete prime certificate.</p>
-    <pre><code>B = number_theory.cm_generate_invariant_bundle(311,0,384,1024)
-number_theory.cm_retained_j_candidates(4297589447,311,128)
-:save 100</code></pre>
-    <p>Numerion can also construct a fundamental Hilbert class polynomial directly from finite prime fields, with no complex arithmetic or precomputed polynomial. It discovers the complete modular root sets, proves curve orders from point evidence and the Hasse interval (or exact counting), and reconstructs the integer coefficients by Chinese remaindering. The resulting proof pair is saveable and independently replayable. The same exact order and simultaneous CRT functions work outside ECPP.</p>
-    <pre><code>P = number_theory.cm_construct_invariant_bundle_crt(23,50000,24)
-number_theory.cm_verify_proven_invariant_bundle(P)</code></pre>
-    <p>Exact rational two-isogenies now connect certified elliptic curves in small prime fields. A bounded graph traversal discovers more class-polynomial roots from a verified seed, while retaining a direct search fallback and independent proof replay. The root finder, quotient curves and graph traversal are also available as general calculator mathematics.</p>
-    <p>Relative towers can also be built from retained smaller full-degree Weber and gamma3 invariants, with exact matching of the leaf and replay of mapped roots.</p>
-
-    <h3>Prove exact bounds and test stability</h3>
-    <p>Numerion can count distinct real polynomial roots in a rational interval, refine an isolated root, and certify an inequality over an entire interval using exact Bernstein coefficients and a replayable subdivision tree. Tensor-product conversion bounds multivariate polynomials over rational boxes, without floating-point sampling. Exact symmetric matrix inertia and independently verified congruence certificates support stability and quadratic-form analysis, including singular matrices and zero diagonal pivots.</p>
-    <pre><code>P = vector.of_three(1/3,-1,1)
-C = polynomial.rational.bernstein_sign_certificate(P,record.pair(0,1),1,4,31)
-polynomial.rational.verify_bernstein_sign_certificate(P,record.pair(0,1),1,record.field(C,1))</code></pre>
-    <p>Rational cyclic three-isogenies complement the two-isogeny graph. The curve providers distinguish rational kernels from rational torsion points; maximal-layer CM search uses either degree and independent certificate replay.</p>
-
-    <p>Modular square-root searches can share one modulus preparation across many point candidates. Exact word-field elliptic curve order discovery uses baby-step giant-step and quadratic-twist evidence, with an independent counting fallback. Researchers can select split-prime norm families for constructing class polynomials, including index-three and index-six maximality checks.</p>
-
-    <p>General elliptic division polynomials and formal Frobenius arithmetic compute exact Schoof trace residues, even beyond machine-word field sizes. Independent prime certificates and Hasse-interval uniqueness turn those residues into verified curve orders. General odd-prime cyclic kernels and Vélu quotients are reusable; degree-five kernel discovery includes quadratic kernels, broadening explicit CM norm schedules to indices dividing 30. This is a foundation for wider-field point counting, not yet a complete fast SEA implementation.</p>
-
-    <p>Shared modular polynomial composition, distinct-degree factor profiles and exact projective-line cycle counts also support algebraic dynamical systems, finite-field analysis and Frobenius studies. General odd-prime cyclic kernel discovery and sign-sensitive kernel eigenvalues provide reusable Elkies and Atkin foundations. They give conditional trace information rather than an unsupported primality or cardinality claim.</p>
-
-    <p>Numerion now constructs classical modular polynomials on demand from exact formal q-series, and can combine Schoof, Elkies kernel eigenvalues and Atkin trace candidates using bounded CRT sets. A prime certificate and a unique integer in the Hasse interval are required for an exact curve order. General prime-degree isogeny graph edges include seven-isogenies for CM discovery. Projective formal torsion operations are available for direct comparison with affine arithmetic.</p>
-
-    <p>General coprime-modulus CRT shares preparation across residue columns. Compact normalized class invariants can be reconstructed directly from finite-field evidence or recovered from existing authenticated Hilbert witnesses. ECPP search reuses modulus preparation and repeated subgroup work while retaining independent certificate replay.</p>
-    <p>Formal Eisenstein series use a linear divisor-power sieve; Hecke polynomial specializations and gradients share one recovery across many curve invariants. Exact finite-field root multiplicities, bounded rational isogeny graphs and independent kernel-row interpolation are native operations with explicit completeness conditions.</p>
-    <p>Small cyclic kernels can now be reconstructed directly from normalized isogenous curves or modular polynomial roots using formal differential series, rational reconstruction and square roots. Exact kernel group identities, Vélu quotient coefficients and rational-map replay check the result without the full division polynomial. These formal-series capabilities can also be used independently of elliptic curves. Native C also supports division-free characteristic polynomials and complete rational root images over composite residue rings, generates modular polynomials through formal Hecke traces at larger prime levels, and generates smaller genus-zero eta modular-curve parametrizations on demand, specializes modular polynomials without constructing the full matrix, and reuses the same exact root-image and interpolation machinery for other algebraic calculations. General modular Euler-linear differential equations can be solved by divide-and-conquer convolution with exact replay. Precision-doubling Newton reconstruction and degree-bounded half-GCD rational reconstruction provide additional algorithm choices; nonunit denominators are rejected.</p>
-
-    <h3>Exact geometry, networks and tensor cuts</h3>
-    <p>Recover exact Gram matrices and affine dimension from squared distances, compute planar hulls and certified lengths, and verify uniform network energy bounds with reusable matrix proofs. Tensor cuts use exact rational or binary matrix rank; independent shared labels give exact cut bit counts without expanding the rank. Compact word-field polynomial roots also accelerate local elliptic curve kernel discovery.</p>
-
-    <h3>Combine ordinary algebraic operations</h3>
-    <p>Rational polynomial expressions use coefficient vectors, lowest degree first. This computes the resultant of x²−2 and x−3, returning <strong>7</strong>. Results can feed other expressions, exact observations and iteration. Modular polynomial products can reuse the exact integer multiplication engine through carry-free coefficient packing. Formal-series reciprocals, fast division and recursive GCD transformations are available through the same calculator interface.</p>
-    <pre><code>polynomial.rational.resultant(
-  vector.of_three(-2,0,1),vector.of_two(-3,1))</code></pre>
-  </section>
-
-  <section id="architecture">
-    <h2>How it works</h2>
-    <dl>
-      <dt>Value Objects</dt><dd>Retain exact mathematical values, including repeated or symbolic structure, instead of forcing a dense expansion.</dd>
-      <dt>Colossus</dt><dd>Finds and compares applicable mathematical routes.</dd>
-      <dt>Guardian</dt><dd>Checks mathematical claims and their required conditions.</dd>
-      <dt>En Passant</dt><dd>Retains useful verified mathematical knowledge for later calculations.</dd>
-      <dt>Canonical mathematical rules</dt><dd>Describe methods, applicability and executable capabilities so they can be inspected and reused.</dd>
-      <dt>Mathematical bibliography</dt><dd>Optional actual-path reference reports identify supported mathematical rules and sources used by a calculation. Admitted proofs can also expose their dependency-specific bibliography, including through supported durable reuse. Coverage is explicitly partial; citations are not proof. <a href="demos/evidence.html?v=plates2#bibliography">Explore native bibliography examples.</a></dd>
-      <dt>Governor</dt><dd>Accounts for computational work, memory and cancellation. Mathematical exactness is not a promise that every input fits the available grants.</dd>
-    </dl>
-    <p>Never calculate what accumulated mathematical evidence can establish.</p>
-  </section>
-
-  <section id="using">
-    <h2>Using the engine</h2>
-    <p>The native C library is the foundation. The calculator is one way for your AI or your program to use the engine. Native callers and scripts share the mathematical providers and retained Value Objects.</p>
-    <h3>Native calculator</h3>
-    <p>From the repository root on a supported shell with the C build tools, build and start the calculator:</p>
-    <pre><code>bash tools/build-native-calculator.sh
-mkdir -p calculator-store
-build/native-calculator/numerion-calculator --store calculator-store</code></pre>
-    <h3>For AI and maintainers</h3>
-    <p>Read <code>AGENTS.md</code> first. The operation catalog can be searched by a mathematical domain or use case:</p>
-    <pre><code>python tools/list_calc_operations.py "cellular automata"
-python tools/list_calc_operations.py ECPP --json</code></pre>
-    <p>The repository's Markdown reference documents, ledgers, C headers, canonical rules and executable evidence are maintained for detailed AI and developer use. Human readers can stay on this HTML guide. The AI should consult <code>docs/development/CURRENT.md</code>, <code>docs/NATIVE_CALCULATOR.md</code>, <code>docs/architecture/MATHEMATICAL_DOMAINS.md</code> and <code>docs/DISTINCTIVE_CAPABILITIES.md</code> when needed, not load every historical file.</p>
-  </section>
-
-  <section id="limits">
-    <h2>Limitations and verification</h2>
-    <p>Numerion can exploit proved or discovered structure, but does not claim a shortcut for every calculation. Many capabilities have explicit physical search bounds, supported representations and resource limits. A declined search is not a mathematical impossibility proof.</p>
-    <p>Distinctive integrations and benchmark claims are documented with reproducible evidence. Governed work credits, CPU timings, encoded byte sizes and AI token counts are different measurements. Ask your AI to estimate and test savings on your actual project; no fixed token-savings claim applies to everyone.</p>
-    <p>General proof composition, automatic knowledge discovery, wider modular invariant families and automatic discovery scheduling, unrestricted nonlinear dynamics and portable exchange are active development areas.</p>
-  </section>
+  <footer>Numerion · Native mathematical intelligence · <a href="demos/evidence.html?v=audiences1">Evidence and provenance</a></footer>
 </main>
 </body>
 </html>

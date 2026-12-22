@@ -16,3 +16,6 @@
 
 .research-compare{display:grid;gap:7px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#0b1623}.research-compare .section-label{margin:0}.research-compare .barrow{font-size:11px;gap:3px 8px}.research-compare .barrow strong{font-size:12px}.research-compare .bar{height:6px}
 @media(min-width:1000px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.tabs a{padding:10px 12px}.tabs a small{font-size:11px}.tabs a{font-size:13px}}
+
+.math-lemma{padding:10px 12px;border:1px solid #365362;background:#112b31;border-radius:9px}.math-lemma .section-label{margin:0 0 4px;color:var(--mint)}.math-lemma p{font-size:12px;line-height:1.5}
+@media(min-width:1200px){.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}.tabs a{padding:9px 9px;gap:8px;font-size:12px}.tabs a small{font-size:10.5px}.tabnum{font-size:18px}}

@@ -2,7 +2,7 @@
 const E=window.NUMERION_EVIDENCE, I=window.NUMERION_INFRA_EVIDENCE, M=window.NUMERION_MATH_EVIDENCE, R=window.NUMERION_RESEARCH_EVIDENCE, X=window.NUMERION_FRONTIER_EVIDENCE, F=E.cases, W=E.work, $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('en-US'), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tower=e=>'2<sup>2<sup>'+e+'</sup></sup>', metric=(v,l)=>'<div class="metric"><strong>'+v+'</strong><small>'+l+'</small></div>', buttons=(items,active,key)=>'<div class="control-grid">'+items.map(([v,t])=>'<button data-control="'+key+'" data-value="'+v+'" class="'+(v===active?'active':'')+'" aria-pressed="'+(v===active)+'">'+t+'</button>').join('')+'</div>';
-const state={tab:'scale',scale:1000,obs:0,bench:'fold',challenge:'sparse',fileCase:'huge',codecCase:'tensor',lookupCase:'resident',placement:'local',numbersCase:'cancel',algebraCase:'gf2',analysisCase:'deriv',ntCase:'ntecpp',caCase:'caedge',proofCase:'proofreuse',tensorsCase:'tcontract',statsCase:'sbeta',symbolicCase:'ocp',paused:matchMedia('(prefers-reduced-motion: reduce)').matches};
+const state={tab:'scale',scale:1000,obs:0,bench:'fold',challenge:'sparse',fileCase:'huge',codecCase:'tensor',lookupCase:'resident',placement:'local',numbersCase:'decimalwindow',algebraCase:'gf2',analysisCase:'hereditaryprecision',ntCase:'ntecpp',caCase:'carotation',proofCase:'proofreuse',tensorsCase:'tcontract',statsCase:'sbeta',symbolicCase:'ocp',paused:matchMedia('(prefers-reduced-motion: reduce)').matches};
 const scales=[80,512,1000,4096], obs=['Remainder mod 97','Bit length','Population (H−1)','Cancel H'];
 const challenges={
  sparse:{name:'Sparse parameter space',title:'Inspect a parameter at a hereditary index',question:'Can I inspect parameters at an index of 2^(2^1000) without creating the entire vector?',id:'Q967',headline:'[7, 2, 3]',description:'The exact projection reads two exceptions and a default value from a vector of extent H + 5, where H = 2^(2^1000).',detail:'Selects the far exception, its following default, then index zero. Native sparse projection, not a dense vector.',stat:['2','explicit exception positions'],scene:'sparse'},
@@ -12,7 +12,7 @@ const challenges={
  algebra:{name:'Hereditary cancellation',title:'Cancel common hereditary terms',question:'What is (2H + 3) − (2H − 5) for H = 2^(2^4096)?',id:'Q243',headline:'8',description:'Both enormous shared terms cancel exactly. The engine returns 8 without displaying the integers.',detail:'The native and portable fixture agree on the exact result and status. No expanded timing baseline is possible.',stat:['13,741','evaluation credits'],scene:'algebra'}
 };
 function receipt({title,description,source,expr,actual,question,extra,checkpoint=E.commit}){
- $('receipt').innerHTML='<div><div class="eyebrow">Recorded native evidence</div><h2>'+title+'</h2><p>'+description+'</p><p style="margin-top:8px">Engine checkpoint <code>'+checkpoint.slice(0,12)+'</code> · <a href="evidence.html?v=audiences1">Methods and source paths ↗</a> · <a href="evidence.html?v=audiences1#bibliography">Mathematical bibliography ↗</a></p></div><div>'+(expr?'<div class="section-label">Reproducible qualified request</div><pre class="code">'+esc(expr)+'</pre>':'<div class="section-label">Reproduction source</div><pre class="code">'+esc(source)+'</pre>')+(actual?'<details><summary>Full recorded answer</summary><pre class="code">'+esc(actual)+'</pre></details>':'')+(extra?'<p style="margin-top:8px">'+extra+'</p>':'')+'<div class="row" style="margin-top:10px"><button class="primary" id="copy">Copy request for your AI</button><span id="copied" class="subtle" role="status"></span></div></div>';
+ $('receipt').innerHTML='<div><div class="eyebrow">Recorded native evidence</div><h2>'+title+'</h2><p>'+description+'</p><p style="margin-top:8px">Engine checkpoint <code>'+checkpoint.slice(0,12)+'</code> · <a href="evidence.html?v=hereditary2">Methods and source paths ↗</a> · <a href="evidence.html?v=hereditary2#bibliography">Mathematical bibliography ↗</a></p></div><div>'+(expr?'<div class="section-label">Reproducible qualified request</div><pre class="code">'+esc(expr)+'</pre>':'<div class="section-label">Reproduction source</div><pre class="code">'+esc(source)+'</pre>')+(actual?'<details><summary>Full recorded answer</summary><pre class="code">'+esc(actual)+'</pre></details>':'')+(extra?'<p style="margin-top:8px">'+extra+'</p>':'')+'<div class="row" style="margin-top:10px"><button class="primary" id="copy">Copy request for your AI</button><span id="copied" class="subtle" role="status"></span></div></div>';
  const req='Using the native Numerion engine at https://github.com/lightrock/numerion, read AGENTS.md and use the appropriate governed math operations. '+question+(expr?' Execute this exact calculator expression: '+expr+'.':' Reproduce the evidence fixture '+source+'.')+' Return a compact exact answer or certified enclosure where supported, with assumptions, verification and resource details. Report scoped refusals honestly. Do not expand hereditary-scale intermediates.';
  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(req);$('copied').textContent='Copied.'}catch{const t=document.createElement('textarea');t.value=req;t.setAttribute('readonly','');$('receipt').appendChild(t);t.select();$('copied').textContent='Select and copy the request below.'}};
 }
@@ -137,12 +137,12 @@ const bibliographyNotes={
 };
 function bibliographyNote(domain){
  const note=bibliographyNotes[domain];
- return note?'<div class="math-lemma"><div class="section-label">Mathematical bibliography &amp; provenance</div><p>'+esc(note)+' <a href="evidence.html?v=audiences1#bibliography">Recorded examples and scope ↗</a></p></div>':'';
+ return note?'<div class="math-lemma"><div class="section-label">Mathematical bibliography &amp; provenance</div><p>'+esc(note)+' <a href="evidence.html?v=hereditary2#bibliography">Recorded examples and scope ↗</a></p></div>':'';
 }
 const domainPresentation={
   "numbers": {
     "heading": "Exact number systems at hereditary scale",
-    "intro": "A single engine can combine integer, rational, modular, p-adic, complex and selected algebraic operations. Shared structure is retained through supported calculations, so a finite observation or exact equality need not expand huge intermediates. Ordinary fractions remain exact too."
+    "intro": "A single engine can combine integer, rational, modular, p-adic, complex and selected algebraic operations. Exact decimal windows at hereditary positions and retained terminating coefficients use the same mathematical structure as ordinary fractions; finite observations need not expand huge intermediates."
   },
   "algebra": {
     "heading": "Algebra, polynomials and structured linear mathematics",
@@ -150,7 +150,7 @@ const domainPresentation={
   },
   "analysis": {
     "heading": "Exact and certified calculus",
-    "intro": "Differentiate, integrate, bound and solve within explicit mathematical domains. Retain hereditary coefficients, orders and time horizons when an identity permits, with rational enclosures or exact answers rather than unjustified floating-point approximations."
+    "intro": "Differentiate, integrate, bound and solve within explicit mathematical domains. Numerion now verifies nonzero transcendental enclosures at hereditary requested precision, retains exact powers at that scale, and separately certifies a nontrivial real power to 10,000 decimal places."
   },
   "nt": {
     "heading": "Number theory and independently verified prime certificates",
@@ -158,7 +158,7 @@ const domainPresentation={
   },
   "ca": {
     "heading": "Cellular automata: prove structure before jumping",
-    "intro": "Rule 30 and related automata offer exact opportunities for finite quotients, constrained history counts and fixed moving-edge observations. An applicable recurrence or transfer identity can replace row-by-row evolution at hereditary time; no general nonlinear shortcut is assumed."
+    "intro": "Rule 30 and related automata offer exact opportunities for finite quotients, constrained history counts and fixed moving-edge observations. A new native route discovers rotational-equivalence cycles and their exact shifts, reducing the full-state period from 40 to a quotient period of 5 in the recorded nonlinear fixture. No general nonlinear shortcut is assumed."
   },
   "proof": {
     "heading": "Executable mathematical knowledge and independent verification",
@@ -188,7 +188,7 @@ const casePresentationTitles={
   "dynamics": "Sum matrix powers using verified finite order",
   "tensor": "Differentiate a weighted hereditary tensor",
   "deriv": "Differentiate with a retained hereditary coefficient",
-  "real": "Cancel first, then certify a real power",
+  "real": "Correctly round a real power to 10,000 decimal places",
   "ode": "Verify an exact equilibrium over hereditary time",
   "moments": "Evaluate a moment at hereditary order",
   "opt": "Compute loss, gradient and curvature without dense expansion",
@@ -223,9 +223,9 @@ function mathDomain(domain){
  const mark=c.scale.startsWith('Hereditary')?'Hereditary scale':'Supported exact or certified mathematics';
  const copy=domainPresentation[domain], caseTitle=casePresentationTitles[c.key]||c.title;
  const answer=esc(c.result);
- $('panel').innerHTML='<div class="eyebrow">'+mark+' · mathematical domains</div><h2>'+esc(copy.heading)+'</h2><p>'+esc(copy.intro)+'</p><div class="section-label">Explore a mathematical capability</div><div class="math-choices">'+d.cases.map(x=>'<button data-control="'+field+'" data-value="'+x.key+'" class="'+(x.key===c.key?'active':'')+'" aria-pressed="'+(x.key===c.key)+'">'+esc(x.label)+'</button>').join('')+'</div><div class="result math-result"><div class="section-label">Native recorded result</div><div class="math-formula">'+esc(c.formula)+'</div><div class="big'+(c.result.length>25?' long-answer':'')+'">'+answer+'</div><p>'+esc(c.detail)+'</p></div>'+researchComparison(c.comparison)+(c.lemma?'<div class="math-lemma"><div class="section-label">Applicable mathematical identity or proof condition</div><p>'+esc(c.lemma)+'</p></div>':'')+'<div class="notice">'+esc(c.scope)+'</div>'+bibliographyNote(domain);
+ $('panel').innerHTML='<div class="eyebrow">'+mark+' · mathematical domains</div><h2>'+esc(copy.heading)+'</h2><p>'+esc(copy.intro)+'</p><div class="section-label">Explore a mathematical capability</div><div class="math-choices">'+d.cases.map(x=>'<button data-control="'+field+'" data-value="'+x.key+'" class="'+(x.key===c.key?'active':'')+'" aria-pressed="'+(x.key===c.key)+'">'+esc(x.label)+'</button>').join('')+'</div><div class="result math-result"><div class="section-label">Native recorded result</div><div class="math-formula">'+esc(c.formula)+'</div><div class="big'+(c.result.length>20?' long-answer':'')+'">'+answer+'</div><p>'+esc(c.detail)+'</p></div>'+researchComparison(c.comparison)+(c.lemma?'<div class="math-lemma"><div class="section-label">Applicable mathematical identity or proof condition</div><p>'+esc(c.lemma)+'</p></div>':'')+'<div class="notice">'+esc(c.scope)+'</div>'+bibliographyNote(domain);
  visual(frontier?'Exact mathematical structure':research?'Research mathematics':'Mathematical structure',caseTitle,'',{kind:frontier?'frontier':research?'research':'math',mode:c.scene},c);
- receipt({title:esc(caseTitle),description:esc(c.detail),source:c.source,expr:c.expr,actual:c.actual,question:c.question,extra:'Evidence: '+esc(c.source)+'. '+esc(c.scope)+(c.lemma?' <br><strong>Proof basis:</strong> '+esc(c.lemma):''),checkpoint:frontier?X.checkpoint:research?R.checkpoint:M.checkpoint});
+ receipt({title:esc(caseTitle),description:esc(c.detail),source:c.source,expr:c.expr,actual:c.actual,question:c.question,extra:'Evidence: '+esc(c.source)+'. '+(c.sourceURL?'<a href="'+esc(c.sourceURL)+'">Pinned native verification record ↗</a> · ':'')+esc(c.scope)+(c.lemma?' <br><strong>Proof basis:</strong> '+esc(c.lemma):''),checkpoint:c.checkpoint||(frontier?X.checkpoint:research?R.checkpoint:M.checkpoint)});
 }
 function numbers(){mathDomain('numbers')}function algebra(){mathDomain('algebra')}function analysis(){mathDomain('analysis')}
 

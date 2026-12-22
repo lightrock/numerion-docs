@@ -66,6 +66,73 @@ function residue(){let q=plate('Residue clock','A finite residue of the heredita
 function unit(which,title){let q=plate('Complex plane · unit circle',title);q.unitCircle(which);return q;}
 function compression(k){let d=I.codec[k],rows=k==='tensor'?[['Original',d.inputBytes,'ochre'],['Direct NLC1',d.direct,'slate'],['Tree NTR1',d.prior,'plum'],['Selected NMX1',d.winner,'green']]:k==='reloc'?[['Original .rela.plt',d.inputBytes,'ochre'],['Direct frame',d.direct,'slate'],['Selected frame',d.winner,'green']]:k==='binary'?[['Original ls',d.inputBytes,'ochre'],['zlib 9',d.zlib,'slate'],['XZ default',d.xz,'green'],['Numerion',d.winner,'plum']]:[['Original gzip',d.inputBytes,'slate'],['Raw frame',d.winner,'ochre']];return measured('Complete encoded sizes, including framing overhead.',rows,'Complete bytes');}
 function topology(s){let q=plate('Deployment topology · proposed architecture','Schematic placement, not observed network performance.');let center=s.placement==='hub'?'Coordinator':s.placement==='cluster'?'Task descriptor':'Authorized peer';q.box(262,30,236,75,center,'scope + grant','ochre');for(let i=0;i<3;i++){let x=65+i*250;q.box(x,188,130,84,s.placement==='lan'?'Peer '+(i+1):'Worker '+(i+1),'verify locally','slate');q.arrow(380,105,x+65,188);q.arrow(x+65,272,380,342,'green');}q.box(250,342,260,80,s.placement==='lan'?'Shared NAS':'Immutable artifacts','local evidence only','green');return q}
+// Recorded digit observations and normalized hereditary precision diagrams.
+// Coordinate transformations are mathematical illustrations, never timed runs.
+function digitWindow(digits,kind){
+ let q=plate('Exact decimal window · compressed position',kind==='offset'?'Native 24-digit window of 1/97 immediately after hereditary fractional position H. The preceding prefix is not enumerated.':'Last 18 decimal digits of the retained 10,000-place rounded coefficient. The omitted prefix is not drawn to scale.');
+ const n=digits.length,w=Math.min(31,624/n),x=(W-n*w)/2,y=212;
+ q.tag(380,41,kind==='offset'?'H = 2^(2^65536)':'10,000 correctly rounded decimal places','slate',22);
+ q.label(380,84,kind==='offset'?'Preceding H fractional digits':'Preceding 9,982 fractional places',{size:16,weight:650});
+ q.rect(92,111,576,42,'fill');q.outline(92,111,576,42,'ochre',1.6);q.dashed(111,132,182,132,'ochre',2.4);q.dashed(578,132,649,132,'ochre',2.4);
+ q.label(380,132,kind==='offset'?'omitted prefix · never constructed':'omitted from this figure',{color:'ink',size:17,weight:650,width:480});
+ q.arrow(380,156,380,195,'slate',2.5);
+ [...digits].forEach((d,i)=>{let X=x+i*w;q.rect(X+1,y,w-2,50,'greenFill');q.outline(X+1,y,w-2,50,'green',1.2);q.label(X+w/2,y+25,d,{size:19,weight:750,color:'green'});});
+ q.line(x,279,x+n*w,279,'slate',1.5);q.line(x,272,x,286,'slate',1.6);q.line(x+n*w,272,x+n*w,286,'slate',1.6);
+ q.label(x,300,kind==='offset'?'H+1':'9,983',{align:'left',weight:650,size:16,color:'slate'});q.label(x+n*w,300,kind==='offset'?'H+24':'10,000',{align:'right',weight:650,size:16,color:'slate'});
+ q.tag(380,346,kind==='offset'?'24 exact fractional digits':'18 exact coefficient suffix digits','green',22);
+ q.note(kind==='offset'?'Positions are fractional-digit indices. The omitted H-digit span is symbolic.':'The full rounded coefficient is retained; only its exact suffix is shown.',417);return q;
+}
+function expPrecision(){
+ let q=plate('Certified interval · normalized logarithmic coordinate','Exact retained bounds 2^(-8H) and 2^(-4H) on exp(-4H), displayed against target 10^(-H) using a=-log2(value)/H. Increasing a means smaller positive value.');
+ const X=a=>75+a*610/9,Y=244,th=Math.log2(10);
+ q.tag(380,31,'H = 2^(2^65536)','slate',22);
+ q.label(380,65,'a = −log₂(value) / H  ·  larger a means smaller value',{size:16,weight:650,width:690});
+ q.dashed(X(th),108,X(th),Y+38,'ochre',2);q.label(X(th),93,'10^(−H) target',{size:16,weight:700,color:'ochre'});
+ q.rect(X(4),165,X(8)-X(4),56,'greenFill');q.outline(X(4),165,X(8)-X(4),56,'green',2);
+ q.tag((X(4)+X(8))/2,193,'certified interval','green',18);
+ q.line(X(4),155,X(4),Y+5,'green',2.1);q.line(X(8),155,X(8),Y+5,'green',2.1);
+ q.tag(X(4),139,'2^(−4H)','green',20);q.tag(X(8),139,'2^(−8H)','green',20);
+ q.line(X(0),Y,X(9),Y,'ink',1.9);for(let a of [0,2,4,6,8]){q.line(X(a),Y-5,X(a),Y+6,'ink',1.6);q.label(X(a),Y+20,a,{size:15,color:'slate'});}
+ q.disk(X(4),Y,5,'green');q.disk(X(8),Y,5,'green');
+ q.label(X(th)-7,296,'a = log₂(10)',{size:15,align:'right',color:'ochre',weight:650});
+ q.arrow(X(4)+10,298,X(8),298,'green',2);q.tag((X(4)+X(8))/2,320,'all enclosed values < 10^(−H)','green',17);
+ q.tag(380,365,'0 < enclosure width < 10^(−H)','green',25);
+ q.note('Axis shows exact normalized exponent coordinates, not decimal digit expansion.',425);return q;
+}
+function analyticBound(kind){
+ const isLog=kind==='log',q=plate('Exact endpoint bracket · symbolic positions',isLog?'The verified log1p interval is [x−x²,x], x=2^(-4H); its width is exactly x².':'The verified near-one power interval is [1+t,1+t+t²], t=H·2^(-8H); its width is exactly t².');
+ q.tag(380,35,'H = 2^(2^65536)','slate',21);
+ q.tag(380,78,isLog?'x = 2^(−4H)':'t = H · 2^(−8H)','ochre',22);
+ q.label(380,113,isLog?'Enclose log(1+x)':'Enclose (1+2^(−8H))^H',{size:20,weight:650});
+ let l=173,r=587,y=229;
+ q.rect(l,y-22,r-l,44,'greenFill');q.outline(l,y-22,r-l,44,'green',2);q.line(l,y-40,l,y+40,'green',2.5);q.line(r,y-40,r,y+40,'green',2.5);
+ q.tag(l,164,isLog?'x − x²':'1 + t','green',23);q.tag(r,164,isLog?'x':'1 + t + t²','green',23);
+ q.label(380,y,'verified enclosure',{size:20,color:'green',weight:700});
+ q.line(l,286,r,286,'slate',2);q.line(l,276,l,296,'slate',2);q.line(r,276,r,296,'slate',2);
+ q.tag(380,315,isLog?'width = x² = 2^(−8H)':'width = t²','green',23);
+ q.tag(380,364,'0 < width < 10^(−H)','green',24);
+ q.note('Symbolic bracket; endpoint locations are not plotted on a numerical scale.',423);return q;
+}
+function rotation30(){
+ const q=plate('Exact ring state + period-length comparison','Native Rule 30 eight-cell state at hereditary time H is 7. Full period 40 and rotation-quotient period 5; the two bars share a linear period scale.');
+ q.tag(380,27,'Rule 30 · H = 2^(2^65536)','slate',20);
+ q.tag(180,70,'Exact eight-cell ring','slate',17);
+ const cx=180,cy=205,rad=94;q.ring(cx,cy,rad,'slate',2);
+ bits(7,8).forEach((b,i)=>{let a=-Math.PI/2+i*TAU/8,x=cx+rad*Math.cos(a),y=cy+rad*Math.sin(a);q.disk(x,y,17,b?'green':'fill');q.ring(x,y,17,b?'green':'ochre',1.5);q.label(x,y,b,{color:b?'#fffdf4':'ink',size:17,weight:700});});
+ q.tag(cx,cy-10,'state','slate',17);q.tag(cx,cy+20,'7','green',30);
+ q.label(cx,cy+124,'Bit 0 at top, clockwise',{size:14,width:255});
+ q.line(347,61,347,344,'grid',1.5);
+ q.tag(548,70,'Recorded cycle lengths','slate',17);
+ const l=390,r=690,ww=r-l;
+ for(let n=0;n<=40;n+=10){let x=l+ww*n/40;q.line(x,135,x,279,'grid',1);q.label(x,299,n,{size:13,color:'slate'});}
+ q.line(l,279,r,279,'ink',1.7);
+ q.label(l,115,'Full-state period',{align:'left',size:16,weight:650});q.rect(l,144,ww,35,'ochre');q.tag(r-12,160,'40','#fffdf4',19);
+ q.label(l,211,'Rotation-quotient period',{align:'left',size:16,weight:650});q.rect(l,230,ww*5/40,35,'green');q.tag(l+ww*5/40+16,247,'5','green',19);
+ q.tag(548,326,'8× smaller period','green',20);
+ q.tag(380,376,'Full prefix 1  ·  shift 3 per quotient period','slate',18);
+ q.note('The period ratio is exact; it is not a measured timing speedup.',428);return q;
+}
+
 function build(s,st,c){
  const key=c?.key||s.mode;
  if(s.kind==='topology')return topology(s);
@@ -85,6 +152,8 @@ function build(s,st,c){
  if(s.kind==='share'){let d=I.lookup[s.case];if(s.case==='resident')return measured('One import; comparison of subsequent evaluation costs.',[['Unseeded',d.unseeded,'red'],['Resident table',d.resident,'green']],'Governed work credits');if(s.case==='durable')return measured('Exact row generation, cold retrieval and warm retrieval.',[['Generate',d.generate,'ochre'],['Cold',d.cold,'slate'],['Warm',d.warm,'green']],'Governed work credits');if(s.case==='hereditary')return measured('Same exact retained histogram product.',[['Direct',d.direct,'red'],['Retained product',d.product,'green']],'Evaluation work credits');return process('Local durable task protocol.',[['Scoped task','immutable input','ochre'],['Native worker','governed work','slate'],['Independent check','admit result','green']],'Native spool / durable task fixtures, not a measured distributed deployment.');}
  // Cases use their semantic key, not shared legacy decorative scene names.
  switch(key){
+ case 'decimalwindow':return digitWindow('360824742268041237113402','offset');
+ case 'decimalcoefficient':return formula('Exact terminating coefficient and independently checked residue.',[['3/2','exact rational','ochre'],['3·2^(H−1)·5^H','retained integer C','slate'],['C mod 97 = 4','finite observation','green']],'C / 10^H = 3/2 exactly; H = 2^(2^65536).');
  case 'cancel':return formula('Multiplication and division preserve exact retained factors.',[['A × B','retained product','ochre'],['÷ A','shared-factor cancellation','slate'],['B','exact equality','green']],'A and B have hereditary repetition counts.');
  case 'radicals':return formula('Nonzero common algebraic factor cancels.',[['i√(3·2^T)','numerator','ochre'],['i√(3·2^T)','denominator','slate'],['1','exact quotient','green']],'T = 2^40 as exponent in the displayed radicand.');
  case 'fractions':{let q=plate('Fraction strip · common denominator','Exact rational addition with 36 equal parts.');for(let [i,n,col] of [[0,21,'ochre'],[1,10,'slate'],[2,31,'green']]){let y=84+i*117;q.tag(85,y+15,['7/12','5/18','31/36'][i],col,20);for(let j=0;j<36;j++){q.rect(160+j*14.5,y,13,35,j<n?col:'fill');}q.label(697,y+18,n+'/36',{align:'right',weight:700,color:col,size:16});}q.note('Same denominator: 21 + 10 = 31 parts of 36.',425);return q}
@@ -104,7 +173,11 @@ function build(s,st,c){
  case 'deriv':{let q=plate('Normalized linear-function plot','For f(x)=Hx, dividing vertical coordinates by H gives f/H=x.');let a=q.axes({xmin:-1,xmax:1,ymin:-1,ymax:1,xlabel:'x',ylabel:'f(x) / H'});a.plot(x=>x,'green');a.dot(0,0,'green');q.note('Slope in normalized units is 1; exact unscaled derivative is H.',425);return q}
  case 'taylor':{let q=plate('Taylor approximation plot','Function and fourth-order polynomial on a bounded ordinary interval.');let a=q.axes({xmin:-1,xmax:1,ymin:0,ymax:2.5,xlabel:'x',ylabel:'Function value',yticks:5});a.plot(x=>Math.exp(Math.sin(x)),'green');a.plot(x=>1+x+x*x/2-x**4/8,'ochre',180,2);q.line(433,32,461,32,'green',3);q.label(469,32,'exp(sin x)',{align:'left',size:15,color:'green'});q.line(594,32,622,32,'ochre',3);q.label(630,32,'Taylor₄',{align:'left',size:15,color:'ochre'});q.note('Exact Taylor coefficients [1, 1, 1/2, 0, −1/8]. Curves independently evaluated.',425);return q}
  case 'integral':{let q=plate('Definite integral · area under curve','Integral of x to the fourth over [0,1].');let a=q.axes({ylabel:'x⁴',xlabel:'x'});for(let i=0;i<140;i++){let x=i/140,qx=(i+1)/140;q.tri([a.X(x),a.Y(0)],[a.X(qx),a.Y(0)],[a.X(qx),a.Y(qx**4)],'green',.24);q.tri([a.X(x),a.Y(0)],[a.X(x),a.Y(x**4)],[a.X(qx),a.Y(qx**4)],'green',.24);}a.plot(x=>x**4,'green');q.note('Exact area = 1/5; lower and upper certificate bounds coincide.',426);return q}
- case 'real':return formula('Retained exact cancellation before certified transcendental evaluation.',[['R/(2R)','hereditary shared factor','ochre'],['1/2','exact ratio','slate'],['5^log(3/2)','certified enclosure','green']],'Recorded display: 1.920471861721 (12 decimal places).');
+ case 'real':return digitWindow('762163752413822373','rounding');
+ case 'hereditaryprecision':return expPrecision();
+ case 'precisionlog':return analyticBound('log');
+ case 'precisionpower':return analyticBound('power');
+ case 'powerprecision':return formula('Exact power with hereditary base, exponent and requested decimal precision.',[['B = 2^H','retained base','ochre'],['Raise to H','hereditary exponent','slate'],['2^(H²)','exact endpoints','green']],'H = 2^(2^65536) decimal places requested; exact enclosure width zero.');
  case 'ode':{let q=plate('Equilibrium solution plot','Exact stationary solution y(t)=1. Horizontal coordinate t/H.');let a=q.axes({ymax:1.5,ylabel:'y(t)',xlabel:'Normalized time t / H',yticks:3});a.plot(()=>1,'green');a.dot(0,1,'green');a.dot(1,1,'green');q.note('dy/dt = y − y² = 0 at y=1 for the entire hereditary horizon.',427);return q}
  case 'wave':{let q=plate('Exact wave solution · normalized displacement','u(x,t)=x+t, so u−t=x at every time.');let a=q.axes({xmin:-1,xmax:1,ymin:-1,ymax:1,xlabel:'x',ylabel:'u(x,t) − t'});a.plot(x=>x,'green');q.note('All times, including t=H, share this exact line after subtracting t.',425);return q}
  case 'special':return formula('Special-function exact identities and bounded enclosures.',[['B(½,½)','beta function','ochre'],['π','exact identity','green'],['Γ(½)=√π','gamma identity','slate']],'Native rational enclosure width ≤ 2⁻²⁴.');
@@ -119,6 +192,20 @@ function build(s,st,c){
  case 'ntcm':{let q=plate('Algebraic tower · dependency branching','Relative tower root search, with eight matching roots in the recorded bundle.');q.box(253,25,254,73,'D = 95','reciprocal Weber bundle','ochre');q.arrow(380,98,213,155);q.arrow(380,98,547,155);q.box(90,155,246,78,'Relative branch A','schematic','slate');q.box(424,155,246,78,'Relative branch B','schematic','slate');for(let i=0;i<8;i++){let x=82+i*85,from=i<4?213:547;q.arrow(from,233,x,322,'slate',1.6);q.disk(x,337,14,'green');q.label(x,337,'j'+(i+1),{color:'#fffdf4',size:13,weight:650})}q.note('Eight matching roots; branch arrangement illustrative, not inferred degree data.',426);return q}
  case 'ntboundary':return comparison(c,'Matched bounded searches; neither miss certifies composite.');
  case 'caedge':{let q=plate('Exact moving-edge bit window','Actual 64-bit observation shown as eight rows in increasing bit-index order.');let word=bits(0xb3d2d2b5cb5aa946n,64);q.bitGrid(word,8,245,49,32);for(let j=0;j<8;j++)q.label(228,65+j*32,j*8,{align:'right',size:14,color:'slate'});q.tag(373,330,'b3d2d2b5cb5aa946','green',22);q.note('Time T+1000, distance 49; wrapping into rows is for readability only.',399);return q}
+ case 'carotation':return rotation30();
+ case 'carotation170':{
+  let q=plate('Exact bit pattern + cycle lengths','Recorded Rule 170 state on a 62-cell ring at H is 2^60; full period 62, quotient period 1, shift 61.');
+  q.tag(380,32,'Rule 170 · H = 2^(2^65536)','slate',20);
+  q.label(380,68,'62-cell state in increasing bit-index order',{size:16,weight:650});
+  const cell=19,x=(760-31*cell)/2,y=86;q.bitGrid(bits(1152921504606846976n,62),31,x,y,cell);
+  q.label(x-10,y+cell/2,'0–30',{align:'right',size:12,color:'slate'});q.label(x-10,y+cell*1.5,'31–61',{align:'right',size:12,color:'slate'});
+  q.tag(380,148,'Set bit at index 60 · state = 2^60','green',18);
+  const l=245,w=450,axis=355;
+  for(let n=0;n<=70;n+=10){let X=l+w*n/70;q.line(X,196,X,axis,'grid',1);q.label(X,374,n,{size:13,color:'slate'});}
+  q.line(l,axis,l+w,axis,'ink',1.6);
+  for(let [label,n,Y,col] of [['Full-state period',62,221,'ochre'],['Rotation quotient',1,299,'green']]){q.label(l-15,Y+15,label,{align:'right',size:16,weight:650,width:218});q.rect(l,Y,w*n/70,30,col);q.label(l+w*n/70+9,Y+15,n,{align:'left',size:17,weight:700,color:col});}
+  q.note('Shift 61 per quotient period; exact period counts, not CPU time.',427);return q}
+
  case 'carings':{let q=plate('Cyclic cellular-automaton states','Exact recorded finite ring states at generation 2^1000+1.');for(let [cx,n,v] of [[203,9,385],[557,13,5350]]){let cy=194,r=115;q.ring(cx,cy,r,'slate',2);bits(v,n).forEach((b,i)=>{let a=-Math.PI/2+i*TAU/n,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);q.disk(x,y,15,b?'green':'fill');q.ring(x,y,15,b?'green':'ochre',1.5);q.label(x,y,b,{color:b?'#fffdf4':'ink',size:15,weight:700});});q.tag(cx,cy-10,n+' cells','slate',20);q.tag(cx,cy+20,String(v),'green',26);}q.note('Bit 0 at the top, increasing clockwise; states are actual recorded answers.',404);return q}
  case 'catile':{let q=plate('Periodic spatial quotient · exact tiles','Three recorded motif values; repeated strips visualize the same five-cell quotient.');[7,25,14].forEach((v,i)=>{let y=67+i*115;q.label(90,y+18,['Seed','One step','Future window'][i],{align:'center',width:125,size:15,weight:650});q.bitstrip([...bits(v,5),...bits(v,5),...bits(v,5)],165,y,525,35);q.label(690,y+18,v,{align:'left',weight:700,color:'green'});});q.note('Five-bit motifs are exact; the intervening hereditary copies are omitted.',427);return q}
  case 'caaffine':return formula('Affine recurrence uses GF(2) shift composition.',[['Seed 23','7-cell ring','ochre'],['Frobenius','compose shift/XOR','slate'],['16 rules','independent checks','green']],'Time = 2^(2^100)+1; no complete row-by-row evolution.');

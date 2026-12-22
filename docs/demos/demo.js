@@ -1,8 +1,8 @@
 'use strict';
-const E=window.NUMERION_EVIDENCE, F=E.cases, W=E.work, $=id=>document.getElementById(id);
+const E=window.NUMERION_EVIDENCE, I=window.NUMERION_INFRA_EVIDENCE, F=E.cases, W=E.work, $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('en-US'), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tower=e=>'2<sup>2<sup>'+e+'</sup></sup>', metric=(v,l)=>'<div class="metric"><strong>'+v+'</strong><small>'+l+'</small></div>', buttons=(items,active,key)=>'<div class="control-grid">'+items.map(([v,t])=>'<button data-control="'+key+'" data-value="'+v+'" class="'+(v===active?'active':'')+'" aria-pressed="'+(v===active)+'">'+t+'</button>').join('')+'</div>';
-const state={tab:'scale',scale:1000,obs:0,bench:'fold',challenge:'sparse',paused:matchMedia('(prefers-reduced-motion: reduce)').matches};
+const state={tab:'scale',scale:1000,obs:0,bench:'fold',challenge:'sparse',fileCase:'huge',codecCase:'tensor',lookupCase:'resident',placement:'local',paused:matchMedia('(prefers-reduced-motion: reduce)').matches};
 const scales=[80,512,1000,4096], obs=['Remainder mod 97','Bit length','Population (H−1)','Cancel H'];
 const challenges={
  sparse:{name:'Sparse parameter space',title:'An index beyond ordinary space',question:'Can I inspect parameters at an index of 2^(2^1000) without creating the entire vector?',id:'Q967',headline:'[7, 2, 3]',description:'The exact projection reads two exceptions and a default value from a vector of extent H + 5, where H = 2^(2^1000).',detail:'Selects the far exception, its following default, then index zero. Native sparse projection, not a dense vector.',stat:['2','explicit exception positions'],scene:'sparse'},
@@ -11,12 +11,12 @@ const challenges={
  ca:{name:'Cellular automata',title:'Count impossible-to-enumerate histories',question:'How many valid Rule 30 ancestors fit a hereditary-width, wildcard interior with fixed boundary contexts after two generations?',headline:'2<sup>L−4</sup>',description:'Native exact retained predecessor count with width L = 2^(2^65536), two generations and fixed four-bit contexts.',detail:'This is a constrained finite-cone counting result, not arbitrary Rule 30 forecasting, nor a solution of a conjecture.',stat:['988','governed credits'],scene:'ca',source:E.sources.ca},
  algebra:{name:'Hereditary cancellation',title:'Remove vast shared intermediates',question:'What is (2H + 3) − (2H − 5) for H = 2^(2^4096)?',id:'Q243',headline:'8',description:'Both enormous shared terms cancel exactly. The engine returns 8 without displaying the integers.',detail:'The native and portable fixture agree on the exact result and status. No expanded timing baseline is possible.',stat:['13,741','evaluation credits'],scene:'algebra'}
 };
-function receipt({title,description,source,expr,actual,question,extra}){
- $('receipt').innerHTML='<div><div class="eyebrow">Recorded native evidence</div><h2>'+title+'</h2><p>'+description+'</p><p style="margin-top:8px">Engine checkpoint <code>'+E.commit.slice(0,12)+'</code> · <a href="evidence.html">Methods and source paths ↗</a></p></div><div>'+(expr?'<div class="section-label">Exact qualified request</div><pre class="code">'+esc(expr)+'</pre>':'<div class="section-label">Reproduction source</div><pre class="code">'+esc(source)+'</pre>')+(actual?'<details><summary>Full recorded answer</summary><pre class="code">'+esc(actual)+'</pre></details>':'')+(extra?'<p style="margin-top:8px">'+extra+'</p>':'')+'<div class="row" style="margin-top:10px"><button class="primary" id="copy">Copy request for your AI</button><span id="copied" class="subtle" role="status"></span></div></div>';
+function receipt({title,description,source,expr,actual,question,extra,checkpoint=E.commit}){
+ $('receipt').innerHTML='<div><div class="eyebrow">Recorded native evidence</div><h2>'+title+'</h2><p>'+description+'</p><p style="margin-top:8px">Engine checkpoint <code>'+checkpoint.slice(0,12)+'</code> · <a href="evidence.html">Methods and source paths ↗</a></p></div><div>'+(expr?'<div class="section-label">Exact qualified request</div><pre class="code">'+esc(expr)+'</pre>':'<div class="section-label">Reproduction source</div><pre class="code">'+esc(source)+'</pre>')+(actual?'<details><summary>Full recorded answer</summary><pre class="code">'+esc(actual)+'</pre></details>':'')+(extra?'<p style="margin-top:8px">'+extra+'</p>':'')+'<div class="row" style="margin-top:10px"><button class="primary" id="copy">Copy request for your AI</button><span id="copied" class="subtle" role="status"></span></div></div>';
  const req='Using the native Numerion engine at https://github.com/lightrock/numerion, read AGENTS.md and use the appropriate governed math operations. '+question+(expr?' Execute this exact calculator expression: '+expr+'.':' Reproduce the evidence fixture '+source+'.')+' Return a compact answer with scope, verification and resource details. Do not expand hereditary-scale intermediates.';
  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(req);$('copied').textContent='Copied.'}catch{const t=document.createElement('textarea');t.value=req;t.setAttribute('readonly','');$('receipt').appendChild(t);t.select();$('copied').textContent='Select and copy the request below.'}};
 }
-function visual(label,title,note,scene){$('viz-label').textContent=label;$('viz-title').textContent=title;$('viz-note').textContent=note;setScene(scene);}
+function visual(label,title,note,scene){$('viz-legend').hidden=true;$('viz-label').textContent=label;$('viz-title').textContent=title;$('viz-note').textContent=note;setScene(scene);}
 function scale(){
  const i=scales.indexOf(state.scale), e=state.scale,c=F['Q'+(228+4*i+state.obs)], H=tower(e);
  const values=['61','2<sup>'+e+'</sup> + 1','2<sup>'+e+'</sup>','8'];
@@ -46,8 +46,86 @@ function lab(){
  visual('Research challenge',c.title,'Geometric schematic of the selected recorded result.',{kind:'lab',challenge:c.scene});
  receipt({title:(r?r.id+' · ':'')+c.name,description:c.detail,source:r?r.evidence:c.source,expr:r?.expression,actual:r?.actual,question:c.question});
 }
-function update(){document.querySelectorAll('[data-tab]').forEach(a=>{if(a.dataset.tab===state.tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});({scale,ai,lab}[state.tab])();}
-function hash(){let t=location.hash.slice(1);state.tab=['scale','ai','lab'].includes(t)?t:'scale';update();}
+const placementOptions=[['local','Local / SSD'],['lan','LAN / NAS'],['cluster','Cluster'],['hub','Central hub']];
+const placementCopy={
+ local:'Verified native local storage, cold process reload and local spool protocols. Records can be copied and independently admitted.',
+ lan:'Proposed placement: authorized peers read immutable file extents from shared NAS, rather than relaying entire operands through the AI.',
+ cluster:'Proposed placement: independently governed workers receive small task descriptors and resolve authorized immutable references near the data.',
+ hub:'Proposed placement: a coordinator distributes scoped tasks and grants; workers return candidate references and verification evidence to be admitted.'
+};
+function placementBox(){
+ return '<div class="section-label">Explore deployment placement</div>'+buttons(placementOptions,state.placement,'placement')+'<div class="notice"><strong>'+(state.placement==='local'?'Native local evidence':'Architecture illustration — not a deployed network')+'</strong><br>'+placementCopy[state.placement]+'</div>';
+}
+function infraVisual(kind,title,note,details){
+ if(state.placement==='local')visual('Native recorded result',title,note,{kind,...details});
+ else visual('Proposed deployment · '+placementOptions.find(x=>x[0]===state.placement)[1],title,'Topology schematic only. Figures describe the selected local native fixture.',{kind:'topology',placement:state.placement,resource:kind});
+ const labels=state.placement!=='local'?['Coordinator / task origin','Worker / validation','Immutable artifact']:kind==='files'?['Physical data','Retained structure','Exact observation']:kind==='compress'?['Source bytes','Reversible structure','Verified frame']:['Disk / cold acquisition','Resident resource','Reusable exact answer'];
+ $('viz-legend').innerHTML=labels.map((t,i)=>'<span><i class="dot d'+i+'"></i>'+t+'</span>').join('');$('viz-legend').hidden=false;
+}
+function evidenceBars(rows){
+ const max=Math.max(...rows.map(x=>x[1]));
+ return rows.map(([name,n,isWinner])=>'<div class="barrow '+(isWinner?'green':'')+'"><span>'+esc(name)+'</span><strong>'+fmt(n)+'</strong><div class="bar"><i style="width:'+100*n/max+'%"></i></div></div>').join('');
+}
+function files(){
+ const k=state.fileCase,d=I.file[k];let body,title,note,desc,question;
+ if(k==='huge'){
+  title='Real files × virtual petabytes';note='Two physical inputs, bounded native workspace, a virtual radicand and a small exact answer.';
+  desc='Two real input files (898 MB and 240 MB) were imported as exact integers through governed file snapshots. The root/mixed arithmetic/modular-power chain used a structured 52.576 PB virtual radicand; the final exact remainder is 21.';
+  question='Run the native astronomical_values example on its original reproducible inputs and verify the exact remainder. Report actual snapshot I/O, governed RAM and host timing separately.';
+  body='<div class="result"><div class="section-label">Exact final remainder</div><div class="big">'+d.result+'</div><p>1.138 GB of actual input files + 52.576 PB virtual radicand, never expanded as a dense operand.</p></div><div class="metrics">'+metric(fmt(d.peakAccountedBytes)+' B','peak engine-accounted RAM')+metric(d.seconds.toFixed(3)+' s','historical median elapsed time')+metric('1.138 GB','immutable disk snapshots')+metric('52.576 PB','virtual radicand extent')+'</div><p class="subtle">Actual input still occupies disk; accounted RAM excludes OS cache and is not process RSS. The fixture is a supported structured mathematical reduction, not arbitrary petabyte I/O.</p>';
+ }else if(k==='tiles'){
+  title='Governed bulk I/O';note='Illustrative physical tiles. Counts show real native calls per direction.';
+  desc='The same 134,217,731-byte immutable snapshot was imported using 4 KiB or 64 KiB scratch tiles. Each route copied every byte, including the odd final tile. Native tests include source mutation, injected failure, cancellation and rollback.';
+  question='Reproduce the native ARCH-CLOSURE-37 snapshot fixture at the small and bulk RAM grants. Compare physical calls, credits and peak accounted RAM.';
+  body='<div class="result"><div class="section-label">Physical transfer-call reduction</div><div class="big">'+(d.smallCalls/d.bulkCalls).toFixed(2)+'×</div><p>Same 128 MiB + 3 byte input, ordinary snapshot; less transfer-call overhead at higher scratch RAM.</p></div>'+evidenceBars([['4 KiB · calls each direction',d.smallCalls,false],['64 KiB · calls each direction',d.bulkCalls,true]])+'<div class="metrics">'+metric(fmt(d.smallPeak)+' B','small-tile peak RAM')+metric(fmt(d.bulkPeak)+' B','bulk-tile peak RAM')+'</div><p class="subtle">Matched ordinary work: '+fmt(d.credits)+' credits in both cases. Fewer calls are not a measured elapsed-time ratio.</p>';
+ }else{
+  title='Save an impossible-sized number';note='A compact record is reopened by a fresh native process.';
+  desc='Native real-workload evidence saved a session containing an exact retained value 2^(2^1000) in 2,685 on-disk bytes. The original and reopened processes agreed on the tower residue; the original mixed-product residue also matched an independent oracle.';
+  question='Reproduce the hereditary_saved_calculation case in the native real-workload suite, save, exit, then cold reopen and verify the tower residue; also independently verify the initial mixed-product residue.';
+  body='<div class="result"><div class="section-label">Total saved session bytes</div><div class="big">'+fmt(d.savedBytes)+' B</div><p>Retained H = 2<sup>2<sup>'+d.exponent+'</sup></sup>. Logical width: 2<sup>'+d.exponent+'</sup> + 1 bits.</p></div><div class="metrics">'+metric(fmt(d.residue),'verified residue')+metric(fmt(d.mixedResidue),'verified mixed-product residue')+'</div><p class="subtle">A supported compact representation, not a dense file with trillions of zero blocks. Reload and complete supported observations without expanding H.</p>';
+ }
+ $('panel').innerHTML='<div class="eyebrow">Native file I/O</div><h2>Work beyond available RAM.</h2><p>Files become governed mathematical values. Select just what the operation needs, retain immutable snapshots, save results and reopen them later.</p>'+buttons([['huge','Petabyte virtual operand'],['tiles','Bulk I/O'],['durable','Hereditary save/reopen']],k,'fileCase')+body+placementBox();
+ infraVisual('files',title,note,{case:k});receipt({title,description:desc,source:d.source,question,checkpoint:I.checkpoint,extra:'Sharing design: immutable extents, exact representation identity, scoped access and independent admission. '+esc(placementCopy[state.placement])});
+}
+function compress(){
+ const k=state.codecCase,d=I.codec[k];let title,reason,rows,headline,label;
+ if(k==='reloc'){
+  title='Executable relocation records';reason='Actual ls .rela.plt section. Automatic stride-24 delta2 layout selection improves the complete frame from 281 to 111 bytes, with independent inversion and checksums.';rows=[['Original section',d.inputBytes,false],['Direct complete frame',d.direct,false],['Selected complete frame',d.winner,true]];headline=(d.direct/d.winner).toFixed(2)+'×';label='smaller than direct encoding';
+ }else if(k==='tensor'){
+  title='Radix and tensor cooperate';reason='Independent 32 KiB interleaved tensor fixture. The complete two-way radix/tensor NMX1 frame beats both the direct NLC1 incumbent and earlier 463-byte tree frame. Native and portable exact replay agree.';rows=[['Original bytes',d.inputBytes,false],['Direct NLC1',d.direct,false],['Prior tensor tree',d.prior,false],['Selected NMX1',d.winner,true]];headline=(d.inputBytes/d.winner).toFixed(1)+'×';label='original bytes / complete selected frame';
+ }else if(k==='binary'){
+  title='Real whole-file lossless comparison';reason='Actual ls executable: all three Numerion modes reconstruct every byte, but layout/segment search does not improve the selected direct frame. XZ default is smaller on this fixture.';rows=[['Original file',d.inputBytes,false],['zlib level 9',d.zlib,false],['XZ default',d.xz,true],['Numerion selected',d.winner,false]];headline=fmt(d.winner)+' B';label='complete Numerion frame';
+ }else{
+  title='Know when compression loses';reason='Actual already-compressed Adobe Dingbats gzip input. Raw fallback is selected rather than claiming compression. The frame adds 36 bytes of overhead.';rows=[['Original gzip file',d.inputBytes,false],['Selected raw frame',d.winner,true]];headline='Raw fallback';label='complete framing includes overhead';
+ }
+ $('panel').innerHTML='<div class="eyebrow">Native lossless data compression</div><h2>Discover structure. Keep every bit.</h2><p>Numerion compares admissible representations, including radix layouts, reversible predictors, tensor structure and raw fallback. Selected results must replay exactly.</p>'+buttons([['tensor','Radix × tensor'],['reloc','ELF records'],['binary','Whole executable'],['fallback','Incompressible input']],k,'codecCase')+'<div class="result"><div class="section-label">'+label+'</div><div class="big">'+headline+'</div><p>'+reason+'</p></div>'+evidenceBars(rows)+'<div class="notice"><strong>Hereditary scale:</strong> structured mathematical values can be retained without expansion. Physical byte-codec search is bounded by actual admitted data, layout grammar, work and memory. These are finite verified files/fixtures, not arbitrary hereditary-length file compression.</div>'+placementBox();
+ infraVisual('compress',title,'Schematic geometry; complete recorded byte counts are in the comparison.',{case:k,ratio:d.winner/d.inputBytes});receipt({title,description:reason,source:d.source,question:'Reproduce the listed native codec fixture. Compare complete wire costs, search credits and byte-exact inverse replay; do not assume a filter helps every file.',checkpoint:I.checkpoint,extra:'Compacted immutable frames are designed to move independently of task descriptions. '+esc(placementCopy[state.placement])});
+}
+function share(){
+ const k=state.lookupCase,d=I.lookup[k];let title,desc,body,question;
+ if(k==='resident'){
+  title='Turbo lookup: acquire once, reuse';desc='ARCH-COMMON-03 bound a 655,360-byte modular16 table to an ordinary immutable native Value Object. One physical import read, then 28 modular calculations with zero physical reads, including after closing the source file. The engine verifies sufficient periods before use.';
+  question='Reproduce the native resident modular16 adapter test with a verified table and compare unseeded versus resident-seed work for base 2, modulus 65533, exponent 2^80.';
+  body='<div class="result"><div class="section-label">Physical reads after import</div><div class="big">'+d.subsequentReads+'</div><p>28 modular calculations on an admitted resident table. One physical read to import '+fmt(d.bytes)+' bytes.</p></div>'+evidenceBars([['No seed · evaluation credits',d.unseeded,false],['Resident seed · evaluation credits',d.resident,true]])+'<p class="subtle">Import cost excluded; one fixture, not wall-clock speedup. Native row generators and optional seed admission avoid mandatory all-table allocation.</p>';
+ }else if(k==='durable'){
+  title='Generate, checkpoint, reopen';desc='The native opt-in durable demand adapter for finite lookup rows checks exact key/schema. Cold missing rows are generated and persisted; an independent process verifies typed evidence before reuse. RAM hits skip disk.';
+  question='Reproduce the EN-PASSANT-LOOKUP-03 odd-SPF key 4091*4093 with cold generation, cold reopen, warm demand and checksum-valid corruption controls.';
+  body='<div class="result"><div class="section-label">Same-process lookup work</div><div class="big">'+d.warm+' credits</div><p>Exact recorded odd-SPF lookup (4091 × 4093), through an authorized common Value Object store.</p></div>'+evidenceBars([['Generate + persist',d.generate,false],['Fresh process · demand + verify',d.cold,false],['Same-process demand',d.warm,true]])+'<p class="subtle">Cold admission can cost more than regenerating cheap rows. Credits are native work units, not timings.</p>';
+ }else if(k==='hereditary'){
+  title='A reusable hereditary histogram';desc='An exact clipped [6,10,15] sequence at T=2^(2^65536) yields counts T,T+1,T. A 2,698-byte record is written and independently reloaded; the loaded pair product has residue 10 mod 257.';
+  question='Reproduce DESIGN-129 native durable sequence histogram producer/consumer; verify counts, valuations and product residue independently.';
+  body='<div class="result"><div class="section-label">Complete portable saved record</div><div class="big">'+fmt(d.bytes)+' B</div><p>Three exact counts over a sequence at T = 2<sup>2<sup>65536</sup></sup>, retained without materializing the logical sequence.</p></div><div class="metrics">'+metric(fmt(d.load),'cold load credits')+metric(fmt(d.product),'loaded product credits')+metric(fmt(d.direct),'direct sequence product credits')+metric(d.residue,'exact residue mod 257')+'</div><p class="subtle">Cold load and product are separate work measurements. Not a claim of automatic cross-machine cache hits.</p>';
+ }else{
+  title='Local-first coordinator';desc='DURABLE-TASK-06 tested a native local POSIX coordinator, typed durable tasks, speculative private spools, simulated shared-backing loss/reappearance, cold processes, fenced state adoption and cumulative resource grants.';
+  question='Reproduce the native DURABLE-TASK-06 durable spool and task gates. Verify loss/reappearance, cold restart, refusal, grants, and fenced reconciliation; distinguish local results from LAN deployment.';
+  body='<div class="result"><div class="section-label">Recorded local native gates</div><div class="big">'+fmt(d.spoolChecks+d.taskChecks)+' checks</div><p>Durable spool and durable task checks in the local-first coordinator candidate.</p></div><div class="metrics">'+metric(fmt(d.spoolChecks),'spool checks')+metric(fmt(d.taskChecks),'task checks')+'</div><div class="notice">Local recovery and coordination tested. Actual remote mounts, multi-host authority, networking, and production distributed scheduling are not certified.</div>';
+ }
+ $('panel').innerHTML='<div class="eyebrow">Shared mathematical infrastructure</div><h2>Learn once. Reuse intelligently.</h2><p>Generate tables on demand, retain verified results, checkpoint expensive mathematical knowledge and reopen it under governed ownership.</p>'+buttons([['resident','Resident turbo table'],['durable','Durable lookup'],['hereditary','Hereditary record'],['spool','Local coordinator']],k,'lookupCase')+body+placementBox()+'<p class="subtle">A common dependency model connects file objects, encoded bytes, proof records, tables and task descriptors; LAN and cluster placement is an architectural direction, not a live demo.</p>';
+ infraVisual('share',title,'Schematic data flow: approved recorded results, not live remote workers.',{case:k});receipt({title,description:desc,source:d.source,question,checkpoint:I.checkpoint,extra:'Network topology contract: '+esc(I.architecture)+'. '+esc(placementCopy[state.placement])});
+}
+
+function update(){document.querySelectorAll('[data-tab]').forEach(a=>{if(a.dataset.tab===state.tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});({scale,ai,lab,files,compress,share}[state.tab])();}
+function hash(){let t=location.hash.slice(1);state.tab=['scale','ai','lab','files','compress','share'].includes(t)?t:'scale';update();}
 window.addEventListener('hashchange',hash);
 $('panel').addEventListener('click',ev=>{let b=ev.target.closest('[data-control]');if(!b)return;let k=b.dataset.control;state[k]=['obs','scale'].includes(k)?Number(b.dataset.value):b.dataset.value;update();let next=$('panel').querySelector('[data-control="'+k+'"][data-value="'+b.dataset.value+'"]');next?.focus({preventScroll:true});});
 // WebGL renders bounded schematic geometry. All math and benchmark values above
@@ -64,6 +142,17 @@ function cube(x,y,z,s,c,opacity=.5){let v=[];for(let i=0;i<8;i++)v.push([x+(i&1?
 function netNode(p,c,s){point(p,c,s*1.4,.9);point(p,c,s*.5,1)}
 function stars(){let seed=24681357;const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);for(let i=0;i<460;i++)point([(rand()-.5)*10,(rand()-.5)*7,(rand()-.5)*9],i%9===0?cyan:blue,.7+rand()*1.9,.16+rand()*.35)}
 function scaffold(){for(let j=-4;j<=4;j++){line([j*.42,-1.48,-1.9],[j*.42,-1.48,1.9],muted,.22);line([-1.9,-1.48,j*.42],[1.9,-1.48,j*.42],muted,.22)}ring(2,-1.48,blue,100,.4);}
+
+function diskStack(x,y,z,c,n=4){
+ for(let k=0;k<n;k++){
+  const yy=y+(k-(n-1)/2)*.145;
+  for(let j=0;j<48;j++){let a=tau*j/48,b=tau*(j+1)/48;const p=[x+.36*Math.cos(a),yy,z+.36*Math.sin(a)],q=[x+.36*Math.cos(b),yy,z+.36*Math.sin(b)];line(p,q,c,.65);if(j%8===0)point(p,c,3.8,.95);}
+  if(k===0||k===n-1)line([x-.36,yy,z],[x+.36,yy,z],c,.45);
+ }
+ netNode([x,y,z],c,9);
+}
+function stream(a,b,c,n=7){line(a,b,c,.69);for(let i=1;i<=n;i++)point(mix(a,b,i/(n+1)),c,5.5,.9)}
+
 function build(){
  points=[];lines=[];stars();
  if(scene.kind==='scale'){
@@ -79,6 +168,60 @@ function build(){
   const rightN=scene.fold?7:1;
   for(let i=0;i<rightN;i++){let a=i*tau/rightN,p=[.78,Math.cos(a)*.64,Math.sin(a)*.64];netNode(p,mint,8.6);line(p,R,mint,.7);line(p,[0,0,0],cyan,.45)}
   netNode([0,0,0],cyan,19);cube(0,0,0,.25,cyan,.77);line(L,[0,0,0],gold,.5);line([0,0,0],R,mint,.8);
+ }else if(scene.kind==='files'){
+  // Each illuminated tile stands for a schematic extent, not one byte or one call.
+  scaffold();const k=scene.case;
+  if(k==='huge'){
+    diskStack(-1.5,.2,0,gold,5);diskStack(-1.5,-.75,0,gold,3);
+    stream([-1.05,.3,0],[-.15,.2,0],gold,8);stream([-1.05,-.55,0],[-.15,.2,0],gold,6);
+    for(let j=0;j<5;j++){let r=.28+j*.24,y=-.75+j*.36;ring(r,y,cyan,72,.65);let a=.5*j;netNode([r*Math.cos(a),y,r*Math.sin(a)],cyan,5);if(j>0)line([0,y-.36,0],[0,y,0],cyan,.75)}
+    stream([.4,.2,0],[1.55,.3,0],mint,9);cube(1.55,.3,0,.23,mint,.8);netNode([1.55,.3,0],mint,20);
+  }else if(k==='tiles'){
+    diskStack(-1.5,.2,0,gold,5);diskStack(1.5,.2,0,mint,5);
+    for(let i=0;i<16;i++){const x=-.95+i*1.9/15;cube(x,.55,0,.055,gold,.85)}
+    for(let i=0;i<3;i++){const x=-.64+i*.64;cube(x,-.45,0,.22,cyan,.85);for(let j=0;j<4;j++)line([x-.22,-.66+j*.12,-.22],[x+.22,-.66+j*.12,-.22],cyan,.33)}
+    line([-1.14,.55,0],[1.14,.55,0],gold,.45);line([-1.14,-.45,0],[1.14,-.45,0],mint,.65);
+  }else{
+    diskStack(-1.45,0,0,gold,3);stream([-1,0,0],[-.2,0,0],cyan,6);
+    for(let i=0;i<4;i++){cube(.23,0,0,.21+i*.18,cyan,.7);ring(.26+i*.19,-.5+i*.31,cyan,48,.4)}
+    stream([.7,0,0],[1.55,0,0],mint,7);netNode([1.55,0,0],mint,20);
+  }
+ }else if(scene.kind==='compress'){
+  scaffold();
+  const fallback=scene.case==='fallback',whole=scene.case==='binary';
+  for(let y=0;y<8;y++)for(let x=0;x<7;x++)for(let z=0;z<3;z++){
+    const p=[-1.55+x*.12, -.7+y*.2,-.3+z*.3];
+    const selected=fallback?((x*17+y*23+z*53)%13<7):((x+y+z)%4!==0);
+    if(selected)point(p,gold,3.9,.9);if(x<6&&((y+z)%3===0))line(p,[p[0]+.12,p[1],p[2]],gold,.25);
+  }
+  cube(-1.16,0,0,.76,gold,.58);
+  stream([-.4,0,0],[.05,0,0],cyan,5);
+  for(let k=0;k<3;k++){ring(.29+k*.17,-.47+k*.47,cyan,60,.8);cube(.09,-.47+k*.47,0,.16,cyan,.63);netNode([.09,-.47+k*.47,0],cyan,10);}
+  stream([.6,0,0],[1.28,0,0],mint,7);
+  const size=fallback?.67:whole?.48:.26;
+  cube(1.34,0,0,size,mint,.96);cube(1.34,0,0,size*.75,mint,.42);
+  for(let j=0;j<5;j++)for(let i=0;i<5;i++)point([1.34-size+2*size*i/4,-size+2*size*j/4,size],mint,4.6,.8);
+ }else if(scene.kind==='share'){
+  scaffold();const k=scene.case;
+  if(k==='spool'){
+    diskStack(0,-.75,0,mint,3);cube(0,.7,0,.32,cyan,.8);netNode([0,.7,0],cyan,15);
+    for(let i=0;i<3;i++){let x=(i-1)*1.25;cube(x,.04,-.3,.24,gold,.76);stream([0,.68,0],[x,.04,-.3],cyan,5);line([x,.04,-.3],[0,-.62,0],mint,.7)}
+  }else{
+    diskStack(-1.5,0,0,gold,4);stream([-1.04,0,0],[-.4,0,0],gold,5);
+    if(k==='hereditary'){for(let i=0;i<3;i++){cube(-.05,.55-i*.54,0,.23,cyan,.85);ring(.33,.55-i*.54,cyan,48,.6)}}
+    else{for(let i=0;i<7;i++)for(let j=0;j<7;j++){let p=[-.45+i*.15,-.65+j*.215,0];point(p,(j===2||i===4)?mint:cyan,5.5,.8);if(j<6)line(p,[p[0],p[1]+.215,0],cyan,.35);if(i<6)line(p,[p[0]+.15,p[1],0],cyan,.35)}cube(0,0,0,.74,cyan,.5)}
+    for(let i=0;i<4;i++){let p=[1.25,.78-i*.5,.12*(i%2)];stream([.48,0,0],p,mint,6);cube(...p,.14,mint,.82);netNode(p,mint,10)}
+  }
+ }else if(scene.kind==='topology'){
+  // Illustration of candidate placement roles, never live machine counts.
+  scaffold();const mode=scene.placement;
+  const origin=mode==='hub'?[0,.86,0]:[-1.45,.62,0];
+  cube(...origin,.26,gold,.87);netNode(origin,gold,18);
+  const storage=mode==='hub'?[0,-.8,0]:mode==='lan'?[0,-.87,0]:[1.42,-.73,0];
+  diskStack(...storage,mint,4);
+  const workers=mode==='cluster'?[[.15,.72,-.74],[1.35,.67,-.45],[.05,-.04,.77],[1.24,.05,.8]]:mode==='hub'?[[-1.42,0,0],[1.42,0,0],[0,.04,-1.2]]:[[-.32,.28,-.8],[1.22,.44,0],[.15,.25,.9]];
+  for(const p of workers){cube(...p,.22,cyan,.87);netNode(p,cyan,15);stream(origin,p,gold,6);stream(p,storage,mint,6);}
+  ring(1.8,-1.27,cyan,90,.43);
  }else{
   scaffold();const k=scene.challenge;
   if(k==='sparse'){for(let i=0;i<90;i++){let x=-1.8+i*3.6/89;line([x,-.12,-.13],[x,-.12,.13],muted,.33);point([x,-.12,0],cyan,2,.35)}line([-1.8,-.12,0],[1.8,-.12,0],cyan,.8);

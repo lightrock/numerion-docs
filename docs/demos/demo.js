@@ -12,7 +12,7 @@ const challenges={
  algebra:{name:'Hereditary cancellation',title:'Remove vast shared intermediates',question:'What is (2H + 3) − (2H − 5) for H = 2^(2^4096)?',id:'Q243',headline:'8',description:'Both enormous shared terms cancel exactly. The engine returns 8 without displaying the integers.',detail:'The native and portable fixture agree on the exact result and status. No expanded timing baseline is possible.',stat:['13,741','evaluation credits'],scene:'algebra'}
 };
 function receipt({title,description,source,expr,actual,question,extra,checkpoint=E.commit}){
- $('receipt').innerHTML='<div><div class="eyebrow">Recorded native evidence</div><h2>'+title+'</h2><p>'+description+'</p><p style="margin-top:8px">Engine checkpoint <code>'+checkpoint.slice(0,12)+'</code> · <a href="evidence.html?v=bibliography1">Methods and source paths ↗</a> · <a href="evidence.html?v=bibliography1#bibliography">Mathematical bibliography ↗</a></p></div><div>'+(expr?'<div class="section-label">Exact qualified request</div><pre class="code">'+esc(expr)+'</pre>':'<div class="section-label">Reproduction source</div><pre class="code">'+esc(source)+'</pre>')+(actual?'<details><summary>Full recorded answer</summary><pre class="code">'+esc(actual)+'</pre></details>':'')+(extra?'<p style="margin-top:8px">'+extra+'</p>':'')+'<div class="row" style="margin-top:10px"><button class="primary" id="copy">Copy request for your AI</button><span id="copied" class="subtle" role="status"></span></div></div>';
+ $('receipt').innerHTML='<div><div class="eyebrow">Recorded native evidence</div><h2>'+title+'</h2><p>'+description+'</p><p style="margin-top:8px">Engine checkpoint <code>'+checkpoint.slice(0,12)+'</code> · <a href="evidence.html?v=parchment1">Methods and source paths ↗</a> · <a href="evidence.html?v=parchment1#bibliography">Mathematical bibliography ↗</a></p></div><div>'+(expr?'<div class="section-label">Exact qualified request</div><pre class="code">'+esc(expr)+'</pre>':'<div class="section-label">Reproduction source</div><pre class="code">'+esc(source)+'</pre>')+(actual?'<details><summary>Full recorded answer</summary><pre class="code">'+esc(actual)+'</pre></details>':'')+(extra?'<p style="margin-top:8px">'+extra+'</p>':'')+'<div class="row" style="margin-top:10px"><button class="primary" id="copy">Copy request for your AI</button><span id="copied" class="subtle" role="status"></span></div></div>';
  const req='Using the native Numerion engine at https://github.com/lightrock/numerion, read AGENTS.md and use the appropriate governed math operations. '+question+(expr?' Execute this exact calculator expression: '+expr+'.':' Reproduce the evidence fixture '+source+'.')+' Return a compact answer with scope, verification and resource details. Do not expand hereditary-scale intermediates.';
  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(req);$('copied').textContent='Copied.'}catch{const t=document.createElement('textarea');t.value=req;t.setAttribute('readonly','');$('receipt').appendChild(t);t.select();$('copied').textContent='Select and copy the request below.'}};
 }
@@ -146,7 +146,7 @@ const bibliographyNotes={
 };
 function bibliographyNote(domain){
  const note=bibliographyNotes[domain];
- return note?'<div class="math-lemma"><div class="section-label">Mathematical bibliography &amp; provenance</div><p>'+esc(note)+' <a href="evidence.html?v=bibliography1#bibliography">Recorded examples and scope ↗</a></p></div>':'';
+ return note?'<div class="math-lemma"><div class="section-label">Mathematical bibliography &amp; provenance</div><p>'+esc(note)+' <a href="evidence.html?v=parchment1#bibliography">Recorded examples and scope ↗</a></p></div>':'';
 }
 function mathDomain(domain){
  const frontier=!!X.domains[domain],research=!!R.domains[domain],d=X.domains[domain]||R.domains[domain]||M.domains[domain],field=domain+'Case',c=d.cases.find(x=>x.key===state[field])||d.cases[0];
@@ -169,15 +169,15 @@ $('panel').addEventListener('click',ev=>{let b=ev.target.closest('[data-control]
 // are recorded native results, never derived from the animated geometry.
 const canvas=$('universe'), gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true});
 let points=[],lines=[],scene={kind:'scale',level:2,obs:0},angle=.24,tilt=.23,last=0,dirty=true,drag=null,anim=0,lost=false;
-const cyan=[.34,.88,1],mint=[.48,1,.74],gold=[1,.62,.28],blue=[.27,.44,.76],violet=[.61,.45,1],muted=[.22,.38,.59];
+// Pigment palette: slate ink, botanical green, burnt sienna, indigo, plum, sepia.
+const cyan=[.17,.32,.39],mint=[.17,.38,.25],gold=[.63,.29,.15],blue=[.24,.28,.43],violet=[.43,.24,.43],muted=[.47,.40,.31];
 const tau=2*Math.PI;
 function point(p,c,s=7,a=1){points.push(...p,...c,a,s)}
-function line(a,b,c,opacity=.56){lines.push(...a,...c,opacity,1,...b,...c,opacity,1)}
+function line(a,b,c,opacity=.56){let inkAlpha=Math.min(1,opacity*1.20);lines.push(...a,...c,inkAlpha,1,...b,...c,inkAlpha,1)}
 function mix(a,b,t){return a.map((v,i)=>v*(1-t)+b[i]*t)}
 function ring(r,y,c,n=100,opacity=.3,phase=0){for(let i=0;i<n;i++){let a=tau*i/n+phase,b=tau*(i+1)/n+phase;line([r*Math.cos(a),y,r*Math.sin(a)],[r*Math.cos(b),y,r*Math.sin(b)],c,opacity)}}
 function cube(x,y,z,s,c,opacity=.5){let v=[];for(let i=0;i<8;i++)v.push([x+(i&1?1:-1)*s,y+(i&2?1:-1)*s,z+(i&4?1:-1)*s]);for(let i=0;i<8;i++)for(let j=0;j<3;j++)if(!(i&(1<<j)))line(v[i],v[i|(1<<j)],c,opacity);return v;}
-function netNode(p,c,s){point(p,c,s*1.4,.9);point(p,c,s*.5,1)}
-function stars(){let seed=24681357;const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);for(let i=0;i<460;i++)point([(rand()-.5)*10,(rand()-.5)*7,(rand()-.5)*9],i%9===0?cyan:blue,.7+rand()*1.9,.16+rand()*.35)}
+function netNode(p,c,s){point(p,c,s*1.05,.82);point(p,c,s*.53,1)}
 function scaffold(){for(let j=-4;j<=4;j++){line([j*.42,-1.48,-1.9],[j*.42,-1.48,1.9],muted,.22);line([-1.9,-1.48,j*.42],[1.9,-1.48,j*.42],muted,.22)}ring(2,-1.48,blue,100,.4);}
 
 function diskStack(x,y,z,c,n=4){
@@ -376,7 +376,7 @@ function frontierGeometry(k){
 }
 
 function build(){
- points=[];lines=[];stars();
+ points=[];lines=[];
  if(scene.kind==='scale'){
   let N=scene.level+3;
   for(let k=0;k<N;k++){let r=.38+k*.27,y=(k-(N-1)/2)*.44,c=mix(cyan,violet,k/(N-1));ring(r,y,c,96,.7);ring(r+.025,y+.015,c,96,.17);for(let j=0;j<24;j++){let a=tau*j/24+k*.3,p=[r*Math.cos(a),y,r*Math.sin(a)];point(p,c,j%6===0?6:2.7,j%6===0?.9:.6);if(k<N-1&&j%3===0){let r2=r+.27,b=a+.3;line(p,[r2*Math.cos(b),y+.44,r2*Math.sin(b)],c,.26)}}}
@@ -465,9 +465,9 @@ function build(){
 }
 let program,bufP,bufL,loc={};
 const vs='attribute vec3 aPos;attribute vec4 aColor;attribute float aSize;uniform float uAngle,uTilt,uAspect,uDpr;varying mediump vec4 vColor;void main(){float c=cos(uAngle),s=sin(uAngle);vec3 p=vec3(c*aPos.x+s*aPos.z,aPos.y,-s*aPos.x+c*aPos.z);float ct=cos(uTilt),st=sin(uTilt);p=vec3(p.x,ct*p.y-st*p.z,st*p.y+ct*p.z);float z=7.0-p.z;float f=2.8;gl_Position=vec4(p.x*f/uAspect,p.y*f,0.0,z);gl_PointSize=clamp(aSize*uDpr*7.0/z,1.0,48.0);vColor=aColor;}';
-const fs='precision mediump float;varying mediump vec4 vColor;uniform float uPoints;void main(){float a=vColor.a;if(uPoints>0.5){float d=length(gl_PointCoord-vec2(.5));if(d>.5)discard;a*=exp(-d*d*6.0)*(1.0-smoothstep(.35,.5,d));}gl_FragColor=vec4(vColor.rgb,a);}';
+const fs='precision mediump float;varying mediump vec4 vColor;uniform float uPoints;void main(){float a=vColor.a;if(uPoints>0.5){float d=length(gl_PointCoord-vec2(.5));if(d>.5)discard;a*=1.0-smoothstep(.40,.5,d);}gl_FragColor=vec4(vColor.rgb,a);}';
 function shader(type,src){const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh}
-function init(){program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);bufP=gl.createBuffer();bufL=gl.createBuffer();for(let k of ['aPos','aColor','aSize'])loc[k]=gl.getAttribLocation(program,k);for(let k of ['uAngle','uTilt','uAspect','uDpr','uPoints'])loc[k]=gl.getUniformLocation(program,k);gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);gl.disable(gl.DEPTH_TEST);}
+function init(){program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);bufP=gl.createBuffer();bufL=gl.createBuffer();for(let k of ['aPos','aColor','aSize'])loc[k]=gl.getAttribLocation(program,k);for(let k of ['uAngle','uTilt','uAspect','uDpr','uPoints'])loc[k]=gl.getUniformLocation(program,k);gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);gl.disable(gl.DEPTH_TEST);}
 function upload(){if(!bufP)return;for(const [buffer,data] of [[bufP,points],[bufL,lines]]){gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW)}}
 function draw(buffer,mode,count,p){gl.bindBuffer(gl.ARRAY_BUFFER,buffer);for(const [key,size,offset] of [['aPos',3,0],['aColor',4,12],['aSize',1,28]]){gl.enableVertexAttribArray(loc[key]);gl.vertexAttribPointer(loc[key],size,gl.FLOAT,false,32,offset)}gl.uniform1f(loc.uPoints,p);gl.drawArrays(mode,0,count);}
 function frame(t){anim=0;if(!gl||lost)return;let dpr=Math.min(devicePixelRatio||1,2),w=Math.max(1,Math.round(canvas.clientWidth*dpr)),h=Math.max(1,Math.round(canvas.clientHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;dirty=true;}if(!state.paused&&!drag&&last)angle+=Math.min(t-last,40)*.00013;last=t;if(dirty||!state.paused){gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(loc.uAngle,angle);gl.uniform1f(loc.uTilt,tilt);gl.uniform1f(loc.uAspect,Math.max(.85,w/h));gl.uniform1f(loc.uDpr,dpr);draw(bufL,gl.LINES,lines.length/8,0);draw(bufP,gl.POINTS,points.length/8,1);dirty=false;}if(!state.paused||drag)schedule()}

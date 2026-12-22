@@ -23,3 +23,43 @@
 /* Mathematical journal: stable plate, warm stock, and ink hierarchy. */
 @media(min-width:851px){.workspace{align-items:start}.visual{position:sticky;top:12px;height:clamp(480px,66vh,650px);min-height:0}.visual canvas{min-height:0}.hero h1{font-weight:500}.hero{padding-top:31px}}
 .visual-top h2{color:var(--ink)}.visual-footer{color:#62594b}.mark{font-family:Georgia,serif;font-size:26px;font-weight:600;letter-spacing:0}.section-label{color:#70604c}.eyebrow{color:#7a3d30}.tabnum{color:#826343}.docs h2,.docs h3{font-family:Georgia,"Palatino Linotype",Palatino,serif;letter-spacing:-.01em;color:var(--ink)}.docs h3{font-size:1.35rem}.math-lemma a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}.math-lemma{background:#f4f3e8}.notice{border-color:#a78b65}.receipt .primary,.closing .primary{color:#fffdf7}.receipt .primary:hover,.closing .primary:hover{color:#fffdf7}.tabnum{font-variant-numeric:tabular-nums}.math-formula{font-weight:500}.tabs a[aria-current="page"] small{color:#5a4b3d}.tabs a:hover{border-color:#a78b65;color:var(--ink)}
+
+/* Scientific-figure audit: orthographic figures with crisp type and actual axes,
+   independent of the height of the result/explanation panel. */
+:root{--ink:#25231f;--muted:#514b42;--cyan:#294e60;--mint:#285a43;--gold:#8b472b;--panel:#fdfaf3;--line:#cfc3ad}
+body{font-size:16px;line-height:1.62}
+.hero p{font-size:16px;line-height:1.6}.hero h1{line-height:1.05}
+.tabs a{font-size:14px;line-height:1.3;min-height:52px}
+.tabs a small{font-size:12px;line-height:1.3;color:#514b42}
+.tabs a[aria-current="page"]{border-color:#795c3c;box-shadow:inset 3px 0 0 #795c3c}
+@media(min-width:1200px){.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}.tabs a{font-size:13px;padding:10px 9px;gap:8px}.tabs a small{font-size:11.5px}}
+.workspace{align-items:start;grid-template-columns:minmax(0,1.55fr) minmax(340px,1fr)}
+.visual{display:block;min-height:0;height:auto;background:#fdf9ee;overflow:hidden}
+.visual-top{position:relative;inset:auto;padding:22px 23px 10px;pointer-events:auto}
+.visual-top h2{font-size:23px;line-height:1.25;margin:5px 0 2px;letter-spacing:-.018em}
+.figure-type{margin:0 23px 10px;padding:9px 0 0;border-top:1px solid var(--line);font-size:13px;color:#514b42;font-weight:650}
+.plate-scroll{width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.plate-stage{width:100%;aspect-ratio:760/460;position:relative;container-type:inline-size}
+.visual canvas{display:block;position:absolute;inset:0;height:100%;width:100%;min-height:0;cursor:default;touch-action:pan-x pan-y}
+#plate-labels{position:absolute;inset:0;pointer-events:none}
+.plate-label{position:absolute;line-height:1.18;white-space:normal;text-align:center;transform:translate(-50%,-50%);max-width:94%;font-variant-numeric:tabular-nums}
+.plate-label[data-align="left"]{transform:translate(0,-50%);text-align:left}
+.plate-label[data-align="right"]{transform:translate(-100%,-50%);text-align:right}
+.visual-footer{position:relative;inset:auto;padding:14px 23px 18px;border-top:1px solid var(--line);font-size:13px;line-height:1.5;color:#514b42;display:block;pointer-events:auto}
+.plate-narrow{display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.panel{padding:24px;gap:14px}.panel p,.panel .notice{line-height:1.6}.panel p{font-size:15px}
+.panel h2{font-size:26px;line-height:1.2}
+.section-label,.eyebrow{font-size:12px;letter-spacing:.065em}
+.math-choices button,.control-grid button,.challenge{font-size:14px;line-height:1.3;min-height:40px;color:#322d25;padding:10px 11px}
+.math-choices button.active,.control-grid button.active,.challenge.active{font-weight:650;color:#254a37;border-color:#6b8067;background:#e3ecdf}
+.math-choices button:focus-visible,.control-grid button:focus-visible{outline:2px solid #8b472b;outline-offset:2px}
+.math-lemma p,.notice,.subtle{font-size:14px!important;line-height:1.6}
+.math-formula{font-size:14px;line-height:1.5}.math-result .long-answer{font-size:clamp(23px,2.5vw,35px)}
+.result p,.math-result p{font-size:14.5px;line-height:1.6}
+.metric strong{font-size:21px}.metric small{font-size:13px}
+.barrow,.research-compare .barrow{font-size:13px;line-height:1.4}.barrow strong,.research-compare .barrow strong{font-size:13px}.bar,.research-compare .bar{height:8px}
+.receipt p{font-size:14px;line-height:1.6}.receipt .code,.code{font-size:13px;line-height:1.6}.receipt summary{font-size:14px}
+.docs h2{font-size:1.8rem;line-height:1.25}.docs p,.docs li{font-size:16px;line-height:1.65;color:#37332d}
+@media(min-width:851px){.visual{position:sticky;top:12px}.workspace{align-items:start}}
+@media(max-width:850px){.workspace{grid-template-columns:minmax(0,1fr)}.visual{position:relative;top:auto}.tabs a{font-size:13px}.tabs a small{font-size:11px}}
+@media(max-width:560px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tabs a{font-size:13px;display:flex;gap:7px;min-height:48px;padding:8px}.tabnum{font-size:15px;margin:0}.tabs a small{display:none}.panel,.receipt{padding:17px}.visual-top{padding:17px 16px 9px}.visual-top h2{font-size:20px}.figure-type{margin:0 16px 6px}.visual-footer{padding:12px 16px;font-size:13px}.plate-stage{min-width:530px}.plate-narrow{display:block;padding:4px 16px 8px;color:#514b42;font-size:12px}.math-choices button,.control-grid button{font-size:14px;min-height:43px}.math-lemma p{font-size:14px!important}.big,.math-result .big{font-size:32px}.hero h1{font-size:clamp(37px,9vw,49px)}}

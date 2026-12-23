@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Native binary file arithmetic, experimental post-quantum primitives, and independently verified governed mathematical work in Numerion.">
+<title>Numerion · Native files and governed work</title>
+<style>
+  :root { color-scheme:light; --ink:#292722; --muted:#5e574d; --accent:#315363; --rule:#d5cbb8; --paper:#f4efe3; --panel:#fdfaf3; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.65 system-ui,sans-serif; }
+  main { max-width:58rem; margin:auto; padding:clamp(1.2rem,5vw,3.5rem); }
+  h1,h2,h3 { font-family:Georgia,"Palatino Linotype",Palatino,serif; line-height:1.2; letter-spacing:-.025em; font-weight:600; }
+  h1 { font-size:clamp(2.6rem,7vw,4rem); margin:0; font-weight:500; color:#292722; }
+  h2 { font-size:1.65rem; margin:2.4rem 0 .8rem; }
+  h3 { font-size:1.12rem; margin:1.2rem 0 .35rem; }
+  p { max-width:74ch; margin:.5rem 0 1rem; }
+  a { color:var(--accent); text-underline-offset:.2em; }
+  nav { display:flex; flex-wrap:wrap; gap:.6rem 1.4rem; padding:.8rem 0; border-bottom:1px solid var(--rule); }
+  .lead { color:var(--muted); font-size:1.25rem; max-width:48ch; }
+  blockquote { background:var(--panel); border-left:3px solid #9b502f; margin:1rem 0; padding:1rem 1.2rem; }
+  blockquote p { margin:0; }
+  pre { background:var(--panel); border:1px solid var(--rule); border-radius:.35rem; padding:1rem; overflow-x:auto; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; }
+  code { font-size:.92em; overflow-wrap:anywhere; }
+  dl { margin:.5rem 0; }
+  dt { font-weight:650; margin:.8rem 0 .15rem; }
+  dd { margin:0 0 .7rem; }
+  table { width:100%; border-collapse:collapse; text-align:left; }
+  th,td { vertical-align:top; padding:.75rem .5rem; border-bottom:1px solid var(--rule); }
+  th { font-weight:650; }
+  footer { color:var(--muted); margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule); font-size:.9rem; }
+  nav a { font-weight:550; }
+  a:focus-visible { outline:2px solid #9b502f; outline-offset:3px; }
+  .scope { font-size:.94rem; line-height:1.55; color:#5a5145; background:#eee8db; border-left:2px solid #bba98d; padding:.65rem .85rem; margin:.8rem 0 1.1rem; }
+  .scope strong { color:#54483b; }
+  .example { background:var(--panel); border:1px solid var(--rule); border-left:4px solid #657e66; border-radius:.22rem; padding:1rem; margin:1rem 0; }
+  .example h3 { margin-top:0; }
+  .example p:last-child { margin-bottom:0; }
+  .bytes { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-variant-numeric:tabular-nums; }
+  .matrix { table-layout:fixed; overflow-wrap:anywhere; }
+  .matrix th:first-child { width:37%; }
+  .matrix td p { margin:0 0 .45rem; }
+  .matrix td p:last-child { margin-bottom:0; }
+  .matrix small { display:block; color:var(--muted); font-size:.89rem; line-height:1.5; }
+  .flow { list-style:none; margin:1rem 0; padding:0; max-width:50rem; }
+  .flow li { position:relative; display:grid; grid-template-columns:minmax(9rem,1fr) minmax(0,2fr); gap:.55rem 1rem; padding:.85rem 1rem; border:1px solid var(--rule); border-left:4px solid #8a6f4e; background:var(--panel); border-radius:.2rem; }
+  .flow li+li { margin-top:1.65rem; }
+  .flow li+li::before { content:"↓"; position:absolute; font-weight:700; color:#805138; top:-1.62rem; left:1rem; line-height:1.5rem; }
+  .flow strong { font-family:Georgia,"Palatino Linotype",Palatino,serif; color:#314f40; font-size:1.12rem; line-height:1.3; }
+  .flow .verify { border-left-color:#49674e; }
+  .flow .authenticate { border-left-color:#9b502f; }
+  .roles th:first-child { width:29%; }
+  @media(max-width:560px) { .flow li { grid-template-columns:1fr; gap:.25rem; } .matrix th,.matrix td,.roles th,.roles td { padding:.65rem .35rem; } .matrix th:first-child { width:40%; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Native files and governed mathematical work</h1>
+    <p class="lead">Exact file integers, experimental post-quantum primitives, and independently verified results.</p>
+    <p>Numerion treats structured mathematical values as governed objects. Ordinary binary files can be exact integer operands alongside hereditary-scale quantities. When mathematical work is delegated, the result, authorization to perform the work, and evidence that the result is correct remain separate.</p>
+    <nav aria-label="Page sections">
+      <a href="index.html">Introduction</a>
+      <a href="reference.html#using">Technical reference</a>
+      <a href="#file-integers">File integers</a>
+      <a href="#post-quantum">Post-quantum research</a>
+      <a href="#governed-work">Governed work</a>
+      <a href="#boundaries">System boundaries</a>
+      <a href="#dependencies">Dependencies</a>
+    </nav>
+  </header>
+
+  <section id="file-integers">
+    <h2>Files are exact integer operands</h2>
+    <p>Use the native calculator's explicit file statements to snapshot binary data, combine it with exact arithmetic or a retained hereditary expression, and export only the bytes needed. This is binary I/O, not a decimal conversion.</p>
+    <h3>Choose a RAM or file-backed snapshot</h3>
+    <p>From the authorized native repository checkout, build the calculator:</p>
+    <pre><code>bash tools/build-native-calculator.sh</code></pre>
+    <p>For smaller imports, launch without a store (RAM). Or create a local store and launch with <code>--store</code> (file-backed snapshots). Choose one command sequence:</p>
+    <pre><code># RAM-backed imports
+build/native-calculator/numerion-calculator
+
+# File-backed imports
+mkdir -p calculator-store
+build/native-calculator/numerion-calculator --store calculator-store</code></pre>
+    <div class="example">
+      <h3>A byte-exact round trip</h3>
+      <p>Use a fresh local test directory for the binary fixture and outputs. Before launching the calculator from that directory (using its executable's absolute path), create the three-byte fixture in a shell with no-clobber enabled:</p>
+      <pre><code>(set -C; printf '\001\002\000' &gt; input.bin)</code></pre>
+      <p>The file contains the three physical bytes <span class="bytes">01 02 00</span> (hexadecimal, in file order), not the printed string “01 02 00”. Enter the following statements in the calculator:</p>
+      <pre><code>:file.load x input.bin
+x
+x + 1
+:file.slice y 1 2 input.bin
+y
+:file.window x 0 3 roundtrip.bin
+:file.window x 1 2 slice-copy.bin</code></pre>
+      <table>
+        <thead><tr><th scope="col">Observation</th><th scope="col">Exact result</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>x</code></th><td>513 = 1 + 2 × 256</td></tr>
+          <tr><th scope="row"><code>x + 1</code></th><td>514 (does not replace <code>x</code>)</td></tr>
+          <tr><th scope="row"><code>y</code></th><td>2, from rebased bytes <span class="bytes">02 00</span></td></tr>
+          <tr><th scope="row"><code>roundtrip.bin</code></th><td>Three bytes <span class="bytes">01 02 00</span></td></tr>
+          <tr><th scope="row"><code>slice-copy.bin</code></th><td>Two bytes <span class="bytes">02 00</span></td></tr>
+        </tbody>
+      </table>
+      <p>The recorded native file-I/O checks exercised this fixture in both storage modes, including an empty file, a zero-length export, refusal to overwrite and an out-of-range source slice. Repeat the export to an existing destination and it refuses rather than replacing the file.</p>
+    </div>
+    <dl>
+      <dt><code>:file.load NAME PATH</code></dt>
+      <dd>Snapshot the complete local regular file as an unsigned little-endian integer. Byte zero contributes to the least significant eight bits. An empty file represents zero.</dd>
+      <dt><code>:file.slice NAME BYTE-OFFSET BYTE-COUNT PATH</code></dt>
+      <dd>Import an explicit physical byte range as a rebased integer. Offsets are zero-based; a failed or out-of-range import leaves a previous binding intact.</dd>
+      <dt><code>:file.window NAME BYTE-OFFSET BYTE-COUNT PATH</code></dt>
+      <dd>Explicitly export a finite little-endian byte window of an admitted value. The specified count is the output width, including high-order zero bytes. Keep the original byte count separately if exact file reconstruction matters. Unsupported representations refuse. Existing destinations are never overwritten; if publication succeeded but final synchronization failed, inspect the destination before retrying.</dd>
+    </dl>
+    <p><strong>Why width matters:</strong> the files <span class="bytes">01 02</span> and <span class="bytes">01 02 00</span> both represent 513. Integer equality does not establish physical file equality. A digest or a separately recorded byte count serves a different purpose from an exact mathematical value.</p>
+    <p class="scope"><strong>Scope:</strong> explicit, authorized local I/O; not arbitrary remote filesystem access or implicit I/O inside mathematical expressions. Session save/reload is distinct from raw file export. Both modes use the ordinary governed mathematical value system; file-backed snapshots still require physical bytes on disk.</p>
+    <p>For a much larger recorded example, <a href="extreme.html#gigabyte-tower">combine more than 1 GiB of actual binary files with a hereditary-height power tower</a> and observe the exact residue 659 without expanding the tower.</p>
+  </section>
+
+  <section id="post-quantum">
+    <h2>Post-quantum cryptographic research</h2>
+    <p>Native experimental implementations cover standardized key encapsulation and digital signature algorithms. The parameter sets below describe implemented mathematical capabilities, not a certification, protocol interoperability guarantee, or claim that any deployment is secure against a quantum adversary.</p>
+    <table class="matrix">
+      <thead><tr><th scope="col">NIST standard and purpose</th><th scope="col">Native parameter coverage and recorded checks</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="https://csrc.nist.gov/pubs/fips/203/final">FIPS 203 · ML-KEM</a><br><small>Key encapsulation</small></th><td><p><strong>ML-KEM-512, ML-KEM-768, ML-KEM-1024</strong></p><p>Independent test-only OpenSSL key comparisons and encapsulation/decapsulation in both provider directions for all three suites.</p></td></tr>
+        <tr><th scope="row"><a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204 · ML-DSA</a><br><small>Digital signatures</small></th><td><p><strong>ML-DSA-44, ML-DSA-65, ML-DSA-87</strong> (pure mode)</p><p>Independent test-only cross-signature verification for every listed suite.</p></td></tr>
+        <tr><th scope="row"><a href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205 · SLH-DSA</a><br><small>Stateless hash-based signatures</small></th><td><p><strong>SLH-DSA-SHAKE-128s, SHAKE-128f, SHAKE-192s, SHAKE-192f, SHAKE-256s, SHAKE-256f</strong> (pure mode)</p><p>Independent test-only OpenSSL signing and verification in both directions for all six, including invalid signature, wrong context and length checks.</p></td></tr>
+        <tr><th scope="row">Other modes and profiles</th><td><p><strong>Not claimed:</strong> SHA2-family SLH-DSA, prehash signature modes, or other forthcoming algorithm families.</p></td></tr>
+      </tbody>
+    </table>
+    <p>ML-KEM establishes a shared secret under its intended security assumptions; it does not authenticate a peer by itself. The signature families authenticate a signed message relative to a trusted public key; they do not establish the truth of the message or authorize a mathematical operation.</p>
+    <h3>Three different levels of evidence</h3>
+    <dl>
+      <dt>Standardized algorithm</dt><dd>The NIST FIPS publications define the mathematical algorithms and parameter sets.</dd>
+      <dt>Native experimental implementation with independent interoperability tests</dt><dd>Recorded native development tests include 6,421 native cryptographic checks, a 7,578-check independent-oracle run covering the three ML-KEM and three pure ML-DSA suites, and a 98-check separate independent-oracle run for the six SHAKE SLH-DSA suites, using OpenSSL 3.5.10 as a test peer. These are different test runs; the counts are not summed.</dd>
+      <dt>Formal validation and deployment review</dt><dd><strong>Not claimed.</strong> Passing interoperability tests does not constitute NIST <a href="https://csrc.nist.gov/projects/cryptographic-algorithm-validation-program">algorithm validation</a> or <a href="https://csrc.nist.gov/projects/cryptographic-module-validation-program">cryptographic module validation</a>. Complete standards errata review and independent security, timing, side-channel and fault analysis remain unfinished.</dd>
+    </dl>
+    <p class="scope"><strong>Scope:</strong> this is experimental native cryptographic mathematics, not a production-security recommendation. Parameter coverage does not mean that every supported primitive is available in every transport or application configuration. Key custody, identity binding, operational authorization and mathematical verification require separate policies and checks.</p>
+  </section>
+
+  <section id="governed-work">
+    <h2>Governed mathematical work</h2>
+    <p>When an AI or coordinator delegates a supported exact mathematical subproblem, a worker can receive immutable operands and bounded authorization. The computation returns a result and authenticated completion evidence. A recipient independently checks the mathematics before accepting it as verified knowledge.</p>
+    <h3>From an immutable operand to reusable mathematics</h3>
+    <ol class="flow" aria-label="Governed mathematical work flow">
+      <li><strong>Immutable operands</strong><span>Retain exact mathematical values, their representations and references without requiring dense expansion.</span></li>
+      <li><strong>Scoped task grant</strong><span>Authorize a particular mathematical observation, resource budget and scope. Access to a value alone is not authorization.</span></li>
+      <li><strong>Native worker</strong><span>Compute under the grant using supported exact or certified mathematical providers.</span></li>
+      <li class="authenticate"><strong>Authenticated completion</strong><span>Check the authenticity and integrity of the returned completion assertion against the authorized context.</span></li>
+      <li class="verify"><strong>Independent mathematical verification</strong><span>Recompute or check the supported witness, reject mismatches, and distinguish a verified result from an unverified assertion.</span></li>
+      <li><strong>Durable recovery and reuse</strong><span>Retain applicable records and exact values; recover and recheck the completed work under its original scope rather than trusting an arbitrary cached assertion.</span></li>
+    </ol>
+    <div class="example">
+      <h3>Recorded native research examples</h3>
+      <ul>
+        <li>Separate-process worker and consumer tests independently checked a retained hereditary modular result of <strong>1 modulo 3</strong>.</li>
+        <li>Connected-stream worker experiments exercised real IPv4 TCP request/completion exchange, including recovery of a committed attempt after a lost response within its authorized validity.</li>
+        <li>A bounded typed exact addition delegation checked the retained operands and independently verified the joined result. It is evidence for that supported decomposition, not arbitrary distributed proof.</li>
+      </ul>
+      <p>The native distributed-work checkpoint recorded 320 checks across cold-process and TCP fixtures. The source records are maintained with native development evidence; this public page summarizes the recorded capabilities without exposing private protocol details.</p>
+    </div>
+    <p class="scope"><strong>Scope:</strong> connected-stream and recovery fixtures are experimental demonstrations, not a deployed distributed service, global settlement system, general remote proof system or benchmark of production LAN or cluster performance. Recovered authenticated assertions still require applicable mathematical verification. Recovery remains subject to the tested validity, storage and authorization conditions.</p>
+  </section>
+
+  <section id="boundaries">
+    <h2>Retained values, proof and authority are separate</h2>
+    <table class="roles">
+      <thead><tr><th scope="col">Concept</th><th scope="col">Question it answers</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Value Object</th><td>What mathematical value, expression or exact observation is represented? Retention is not a proof of an unrelated assertion about the value.</td></tr>
+        <tr><th scope="row">Verification</th><td>Is the specific claim true under its stated mathematical premises, using an applicable checked observation, certificate or admitted theorem?</td></tr>
+        <tr><th scope="row">Authentication</th><td>Does the record match the expected authenticated issuer and content under a trusted identity context? A signature is not mathematical proof.</td></tr>
+        <tr><th scope="row">Authorization</th><td>Is this caller or worker permitted to request, perform, access or publish the specified work under an applicable grant?</td></tr>
+      </tbody>
+    </table>
+    <h3>Optional integration with external systems</h3>
+    <p>An external evidence system may own provenance, confidence, evidence admission and sharing policy. Numerion may supply exact results, verification records or commitments for that system to assess. A separate command or tasking system may own assignment, operational authority, acknowledgements and accountability. Its approval can be an input to a governed mathematical request; a mathematical completion does not itself grant human or operational authority.</p>
+    <p>Keep those integrations at explicit, optional adapter boundaries, with separately checked schemas and permissions. Neither external system is required for native calculation or current verification, and this is not a claim of a deployed integration or cross-system service.</p>
+    <p>See also the reference's <a href="reference.html#architecture">mathematical architecture</a>, and the recorded <a href="demos/index.html?v=frontier1#proof">proof and knowledge reuse</a> and <a href="demos/index.html?v=frontier1#share">shared-resource</a> demonstrations.</p>
+  </section>
+
+  <section id="dependencies">
+    <h2>Native runtime boundaries</h2>
+    <p>The mathematical and experimental cryptographic providers are self-contained C, using ordinary C compiler and operating-system runtime facilities. In the recorded Linux native calculator and cryptography executable dependency audit, only platform runtimes were linked. Platform-specific file and connected-stream functionality remains subject to the supported operating environment.</p>
+    <ul>
+      <li><strong>Production arithmetic:</strong> no external FLINT, GMP, MPFR or other numerical-library dependency.</li>
+      <li><strong>Experimental cryptographic providers:</strong> no external OpenSSL runtime dependency in the audited native executables.</li>
+      <li><strong>Test and benchmark tools:</strong> independent mathematical and cryptographic oracles are used to compare results, not linked into the ordinary production calculation path.</li>
+      <li><strong>Optional compression codec:</strong> the bundled LZMA2 SDK is a separate codec component, not a mathematical or cryptographic provider.</li>
+    </ul>
+    <p>The recorded follow-up native checkpoint also passed 18 end-to-end file-I/O checks and 264 standalone header and client checks. The browser-based gallery remains a presentation of native results, not a substitute cryptographic or mathematical execution environment.</p>
+    <p><a href="reference.html#using">Back to the technical reference</a> · <a href="extreme.html">Hereditary-scale examples</a> · <a href="demos/index.html?v=frontier1">All 15 interactive demos</a></p>
+  </section>
+  <footer>Numerion · Native mathematical intelligence · Recorded development evidence (December 2026) · <a href="reference.html#limits">Limits and verification</a></footer>
+</main>
+</body>
+</html>

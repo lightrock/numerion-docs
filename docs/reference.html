@@ -200,6 +200,18 @@ polynomial.rational.verify_bernstein_sign_certificate(P,record.pair(0,1),1,recor
     <pre><code>bash tools/build-native-calculator.sh
 mkdir -p calculator-store
 build/native-calculator/numerion-calculator --store calculator-store</code></pre>
+    <h3>Raw binary files as exact integers</h3>
+    <p>The native calculator can snapshot an ordinary local binary file as an unsigned little-endian integer, perform exact arithmetic on it and materialize an explicit byte window. For example, with an existing <code>input.bin</code> of at least 16 bytes:</p>
+    <pre><code>:file.load data input.bin
+data + 1
+:mod data 97
+:file.slice header 0 16 input.bin
+:file.window data 0 16 header-copy.bin</code></pre>
+    <p>Use a configured store for file-backed snapshots, or RAM for smaller imports. The output window has an explicit offset and byte count and never overwrites an existing destination. Preserve the original byte count for exact file round trips; the mathematical integer alone does not distinguish high-order zero octets. These are explicit local I/O statements, not implicit filesystem access from nested math expressions.</p>
+    <h3>Native dependencies and experimental post-quantum research</h3>
+    <p>The native mathematical and cryptographic providers are self-contained C using normal compiler and operating-system facilities. The audited Linux calculator and native crypto test program link only platform runtimes. OpenSSL, FLINT and other independent reference tools are test or benchmark peers, not production dependencies. The optional bundled LZMA2 SDK is a separate compression codec.</p>
+    <p>Experimental native implementations cover the three ML-KEM parameter sets, three pure ML-DSA parameter sets, and all six pure SHAKE-family SLH-DSA parameter sets from <a href="https://csrc.nist.gov/pubs/fips/203/final">FIPS 203</a>, <a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204</a> and <a href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205</a>. Independent test-only interoperability was checked. The SHA2 SLH-DSA family, complete errata review, formal side-channel/fault review and standards validation are separate work.</p>
+    <p>Authenticated native work requests and receipts, durable recovery, and typed delegated arithmetic have been exercised with retained Value Objects and independent mathematical verification. These research paths do not constitute a deployed cluster service, cryptographic certification, or proof of arbitrary remote computations.</p>
     <h3>For AI and maintainers</h3>
     <p>Read <code>AGENTS.md</code> first. The operation catalog can be searched by a mathematical domain or use case:</p>
     <pre><code>python tools/list_calc_operations.py "cellular automata"

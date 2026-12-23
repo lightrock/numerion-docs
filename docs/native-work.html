@@ -245,7 +245,7 @@ y
       <li><strong>Production arithmetic:</strong> no external FLINT, GMP, MPFR or other numerical-library dependency.</li>
       <li><strong>Experimental cryptographic providers:</strong> no external OpenSSL runtime dependency in the audited native executables.</li>
       <li><strong>Test and benchmark tools:</strong> independent mathematical and cryptographic oracles are used to compare results, not linked into the ordinary production calculation path.</li>
-      <li><strong>Optional compression codec:</strong> the bundled LZMA2 SDK is a separate codec component, not a mathematical or cryptographic provider.</li>
+      <li><strong>Native compression codec (enabled by default):</strong> the bundled C Lempel–Ziv–Markov chain algorithm 2 (LZMA2) component includes governed encoding and decoding, independent of arithmetic and cryptography; no external compressor process is required. <a href="reference.html#native-compression">Native compression interfaces and comparisons</a>.</li>
     </ul>
     <p>The earlier native file-I/O checkpoint passed 18 end-to-end checks. The parallel recipe checkpoint passed 270 standalone header/client checks; dependency audits of the native calculator and cluster binaries found platform runtimes only. The browser-based gallery remains a presentation of native results, not a substitute cryptographic or mathematical execution environment.</p>
     <p><a href="reference.html#using">Back to the technical reference</a> · <a href="extreme.html">Hereditary-scale examples</a> · <a href="demos/index.html?v=frontier1">All 15 interactive demos</a></p>

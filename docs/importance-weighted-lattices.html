@@ -124,6 +124,26 @@ footer { border-top:1px solid var(--rule); color:var(--muted); margin-top:2.8rem
 geometry.lattice.leech_grid_rank(grid_point,3)</code></pre>
 <p>The residual is not part of the 36-bit or 60-bit lossy index. Keeping it gives exact reconstruction of the input; omitting it deliberately makes the representation approximate. Any lossless codec must account for every residual bit and all framing.</p>
 
+<h2>Actual lossless files: head-to-head comparison</h2>
+<p><strong>The original lossless Numerion codec wins on every matched fixture.</strong> The importance-weighted approach above optimizes a task's tolerance for error, not the size of an exact archive. To compare them fairly, we encoded the same files with each method and retained every correction needed to recover every byte.</p>
+<p>All values below are complete framed byte counts, including bit-packed indices, rounding corrections, residual codec headers, length and padding. Uniform and weighted use the same 36- or 60-bit lattice index budget per 24 input bytes. The weighted experiment uses the synthetic 16:1 importance profile, not a learned file model or a collaborator's implementation.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Input</th><th scope="col">Original (B)</th><th scope="col">Original lossless codec (B)</th><th scope="col">Uniform 36 (B)</th><th scope="col">Weighted 36 (B)</th><th scope="col">Uniform 60 (B)</th><th scope="col">Weighted 60 (B)</th></tr></thead>
+<tbody>
+<tr><td>Zeros</td><td>2,400</td><td>404</td><td>858</td><td>858</td><td>1,158</td><td>1,158</td></tr>
+<tr><td>Cyclic byte ramp</td><td>2,400</td><td>469</td><td>1,571</td><td>1,846</td><td>2,065</td><td>2,186</td></tr>
+<tr><td>Leech lattice data</td><td>2,400</td><td>2,104</td><td>2,858</td><td>2,858</td><td>2,831</td><td>2,894</td></tr>
+<tr><td>Leech data with residuals</td><td>2,400</td><td>2,204</td><td>2,858</td><td>2,858</td><td>2,830</td><td>2,890</td></tr>
+<tr><td>C source code</td><td>14,460</td><td>13,670</td><td>17,095</td><td>17,182</td><td>16,670</td><td>17,109</td></tr>
+<tr><td>Technical prose</td><td>20,539</td><td>18,703</td><td>24,401</td><td>24,401</td><td>23,641</td><td>24,105</td></tr>
+<tr><td>Random data</td><td>2,400</td><td>2,404</td><td>2,858</td><td>2,858</td><td>2,836</td><td>2,882</td></tr>
+<tr><td>Gzipped C source</td><td>4,655</td><td>4,659</td><td>5,536</td><td>5,536</td><td>5,487</td><td>5,596</td></tr>
+<tr><td>Gzipped technical prose</td><td>8,097</td><td>8,101</td><td>9,626</td><td>9,626</td><td>9,556</td><td>9,734</td></tr>
+</tbody></table></div>
+<p>For the C source, the best weighted result is <strong>17,109 B</strong> versus the earlier codec's <strong>13,670 B</strong> (25.2% larger). For technical prose, 24,105 B versus 18,703 B (28.9% larger). The earlier codec already uses raw fallback for random and previously gzipped input. The quantization columns deliberately show the full candidate even when raw fallback would be smaller.</p>
+<p>Method: round each grid prediction to an 8-bit value, form a centered modulo-256 residual, zigzag-map it, and compress the entire residual stream with the original native byte codec. Store the packed ranks and residual frame together. Replay the serialized residual frame, verify its exact byte value and length, independently decode the lattice indices arithmetically, and check every reconstructed byte. Source and prose are byte-identical to the prior lossless experiment; gzip is only a test fixture.</p>
+<p>There is no contradiction: task-weighted quantization reduces important errors at a fixed <em>lossy</em> index budget. Exact compression instead requires encoding the missing information, and these residuals cost more than the original codec's direct representation. The result motivates decoder-synchronized prediction and entropy-aware lattice selection, judged by complete lossless frame size rather than squared error.</p>
+
 <h2>What this does — and does not — establish</h2>
 <p>The native experiment proves the selected point minimizes the admitted diagonal-weighted objective within its finite Leech grid; the test separately enumerates Golay words and checks the minimum on four held-out blocks for each objective and bit budget. All returned indices are independently decoded and the exact source residual is checked. It does not establish preserved intelligence, perplexity, KV-cache retrieval accuracy, whole-model inference speed, arbitrary non-diagonal Hessian optimality, or superiority to modern neural quantizers.</p>
 <p>A natural next experiment is to estimate weights from a frozen model's task sensitivity, preserve a separate validation set, evaluate actual model outputs at matching complete memory budgets, then compare against strong scalar, vector and trellis quantization baselines. General correlated error requires a non-diagonal metric and a different or extended solver.</p>

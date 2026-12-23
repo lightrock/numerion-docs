@@ -17,7 +17,8 @@ window.NUMERION_INFRA_EVIDENCE = {
   resident:{bytes:655360,importReads:1,queries:28,subsequentReads:0,unseeded:359299,resident:1690,source:"evidence/ARCH-COMMON-03.md"},
   durable:{generate:41433,cold:6630,warm:6,source:"evidence/EN-PASSANT-LOOKUP-03.md"},
   hereditary:{bytes:2698,load:10582,product:10154,direct:21965,residue:10,source:"evidence/arch-design-129-durable-sequence-histograms/README.md"},
-  spool:{spoolChecks:1466,taskChecks:454,source:"evidence/DURABLE-TASK-06.md"}
+  spool:{spoolChecks:1466,taskChecks:454,source:"evidence/DURABLE-TASK-06.md"},
+  parallel:{graphNodes:7,lanes:4,accepted:3,retried:1,localWaves:2,checks:1029,mixedChecks:306,checkpoint:"PQAC-09",source:"PQAC-09 recorded native fixture · public summary: ../native-work.html#parallel-recovery"}
  },
  architecture:"docs/HIERARCHICAL_EXECUTION.md"
 };

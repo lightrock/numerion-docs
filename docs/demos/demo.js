@@ -2,7 +2,7 @@
 const E=window.NUMERION_EVIDENCE, I=window.NUMERION_INFRA_EVIDENCE, M=window.NUMERION_MATH_EVIDENCE, R=window.NUMERION_RESEARCH_EVIDENCE, X=window.NUMERION_FRONTIER_EVIDENCE, F=E.cases, W=E.work, $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('en-US'), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tower=e=>'2<sup>2<sup>'+e+'</sup></sup>', metric=(v,l)=>'<div class="metric"><strong>'+v+'</strong><small>'+l+'</small></div>', buttons=(items,active,key)=>'<div class="control-grid">'+items.map(([v,t])=>'<button data-control="'+key+'" data-value="'+v+'" class="'+(v===active?'active':'')+'" aria-pressed="'+(v===active)+'">'+t+'</button>').join('')+'</div>';
-const state={tab:'scale',scale:1000,obs:0,bench:'fold',challenge:'sparse',fileCase:'tower',codecCase:'tensor',lookupCase:'resident',placement:'local',numbersCase:'digitS',algebraCase:'gf2',analysisCase:'precisionS',ntCase:'towerHeights',caCase:'carotation',proofCase:'proofTowerReuse',tensorsCase:'tensorS',statsCase:'rareS',symbolicCase:'ocp',paused:matchMedia('(prefers-reduced-motion: reduce)').matches};
+const state={tab:'scale',scale:1000,obs:0,bench:'fold',challenge:'sparse',fileCase:'tower',codecCase:'tensor',lookupCase:'parallel',placement:'local',numbersCase:'digitS',algebraCase:'gf2',analysisCase:'precisionS',ntCase:'towerHeights',caCase:'carotation',proofCase:'proofTowerReuse',tensorsCase:'tensorS',statsCase:'rareS',symbolicCase:'ocp',paused:matchMedia('(prefers-reduced-motion: reduce)').matches};
 const scales=[80,512,1000,4096], obs=['Remainder mod 97','Bit length','Population (H−1)','Cancel H'];
 const challenges={
  sparse:{name:'Sparse parameter space',title:'Inspect a parameter at a hereditary index',question:'Can I inspect parameters at an index of 2^(2^1000) without creating the entire vector?',id:'Q967',headline:'[7, 2, 3]',description:'The exact projection reads two exceptions and a default value from a vector of extent H + 5, where H = 2^(2^1000).',detail:'Selects the far exception, its following default, then index zero. Native sparse projection, not a dense vector.',stat:['2','explicit exception positions'],scene:'sparse'},
@@ -48,17 +48,17 @@ function lab(){
 }
 const placementOptions=[['local','Local / SSD'],['lan','LAN / NAS'],['cluster','Cluster'],['hub','Central hub']];
 const placementCopy={
- local:'Verified native local storage, cold process reload and local spool protocols. Records can be copied and independently admitted.',
+ local:'Verified native local storage, cold process reload, local spool protocols and separate-process loopback TCP worker experiments. Records can be copied and independently admitted.',
  lan:'Proposed placement: authorized peers read immutable file extents from shared NAS, rather than relaying entire operands through the AI.',
- cluster:'Proposed placement: independently governed workers receive small task descriptors and resolve authorized immutable references near the data.',
- hub:'Proposed placement: a coordinator distributes scoped tasks and grants; workers return candidate references and verification evidence to be admitted.'
+ cluster:'Deployment illustration: independently governed workers receive approved typed tasks and immutable records near the data. Native bounded parallel TCP dispatch and recovery have been exercised on loopback; multi-host placement is not benchmarked.',
+ hub:'Deployment illustration: a coordinator distributes scoped grants; workers return authenticated completion and records for independent mathematical verification. Native separate-process recovery is tested, not a deployed hub.'
 };
 function placementBox(){
  return '<div class="section-label">Explore deployment placement</div>'+buttons(placementOptions,state.placement,'placement')+'<div class="notice"><strong>'+(state.placement==='local'?'Native local evidence':'Architecture illustration — not a deployed network')+'</strong><br>'+placementCopy[state.placement]+'</div>';
 }
 function infraVisual(kind,title,note,details){
  if(state.placement==='local')visual('Native recorded result',title,note,{kind,...details});
- else visual('Proposed deployment · '+placementOptions.find(x=>x[0]===state.placement)[1],title,'Topology schematic only. Figures describe the selected local native fixture.',{kind:'topology',placement:state.placement,resource:kind});
+ else visual('Proposed deployment · '+placementOptions.find(x=>x[0]===state.placement)[1],title,'Topology schematic only. Figures describe the selected recorded native fixture.',{kind:'topology',placement:state.placement,resource:kind});
 
 }
 function evidenceBars(rows){
@@ -107,7 +107,12 @@ function compress(){
 }
 function share(){
  const k=state.lookupCase,d=I.lookup[k];let title,desc,body,question;
- if(k==='resident'){
+ if(k==='parallel'){
+  title='A hereditary work graph survives a refused peer';
+  desc='Native PQAC-09 automatically staged a 2×2 retained hereditary product grid in a seven-node binary recipe. Four concurrent authorized TCP lanes were dispatched, one endpoint refused, three successful siblings were committed, and the missing peer recovered. Two cold local dependency waves then completed the exact root, independently checked against the parent product.';
+  question='In an authorized native environment, reproduce the PQAC-09 mixed automatic-grid/graph fixture. Verify operand conservation, three committed siblings after a refused endpoint, archive recovery of accepted outputs, missing-peer retry, two cold local waves and exact root equality. Distinguish authentication from independent mathematical verification; report actual resource and timing observations if measured.';
+  body='<div class="result"><div class="section-label">Recorded recovery outcome</div><div class="big">'+d.accepted+' retained + '+d.retried+' retry</div><p>Seven-node retained hereditary product recipe; the root equals the independently settled parent product exactly.</p></div><div class="metrics">'+metric(d.lanes,'concurrent TCP dispatch lanes')+metric(d.graphNodes,'typed recipe nodes')+metric(d.localWaves,'cold local dependency waves')+metric(fmt(d.mixedChecks),'automatic grid/mixed graph checks')+'</div><div class="notice"><strong>Authenticated dispatch is not proof.</strong> Validate operands and returned arithmetic before authoritative settlement; archived evidence does not renew permission. Real loopback TCP, separate processes and stores, shared fixture key. No multi-host speedup or production security claim.</div><p><a href="../native-work.html#parallel-recovery">Native scheduling, recovery and scalability boundaries</a> · <a href="../native-work.html#post-quantum">Post-quantum research</a></p>';
+ }else if(k==='resident'){
   title='Resident lookup: import once, reuse';desc='ARCH-COMMON-03 bound a 655,360-byte modular16 table to an ordinary immutable native Value Object. One physical import read, then 28 modular calculations with zero physical reads, including after closing the source file. The engine verifies sufficient periods before use.';
   question='Reproduce the native resident modular16 adapter test with a verified table and compare unseeded versus resident-seed work for base 2, modulus 65533, exponent 2^80.';
   body='<div class="result"><div class="section-label">Physical reads after import</div><div class="big">'+d.subsequentReads+'</div><p>28 modular calculations on an admitted resident table. One physical read to import '+fmt(d.bytes)+' bytes.</p></div>'+evidenceBars([['No seed · evaluation credits',d.unseeded,false],['Resident seed · evaluation credits',d.resident,true]])+'<p class="subtle">Import cost excluded; one fixture, not wall-clock speedup. Native row generators and optional seed admission avoid mandatory all-table allocation.</p>';
@@ -124,8 +129,8 @@ function share(){
   question='Reproduce the native DURABLE-TASK-06 durable spool and task gates. Verify loss/reappearance, cold restart, refusal, grants, and fenced reconciliation; distinguish local results from LAN deployment.';
   body='<div class="result"><div class="section-label">Recorded local native gates</div><div class="big">'+fmt(d.spoolChecks+d.taskChecks)+' checks</div><p>Durable spool and durable task checks in the local-first coordinator candidate.</p></div><div class="metrics">'+metric(fmt(d.spoolChecks),'spool checks')+metric(fmt(d.taskChecks),'task checks')+'</div><div class="notice">Local recovery and coordination tested. Actual remote mounts, multi-host authority, networking, and production distributed scheduling are not certified.</div>';
  }
- $('panel').innerHTML='<div class="eyebrow">Reusable mathematical infrastructure</div><h2>Reuse data and mathematics when it costs less.</h2><p>Generate or import lookup data on demand; retain and reopen it when the reuse benefit justifies the cost. Exact verification, scoped ownership and resource grants remain necessary.</p>'+buttons([['resident','Resident lookup table'],['durable','Durable lookup'],['hereditary','Hereditary record'],['spool','Local coordinator']],k,'lookupCase')+body+placementBox()+'<p class="subtle">A common dependency model connects file objects, encoded bytes, proof records, tables and task descriptors; LAN and cluster placement is an architectural direction, not a live demo.</p>';
- infraVisual('share',title,'Schematic data flow: approved recorded results, not live remote workers.',{case:k});receipt({title,description:desc,source:d.source,question,checkpoint:I.checkpoint,extra:'Network topology contract: '+esc(I.architecture)+'. '+esc(placementCopy[state.placement])});
+ $('panel').innerHTML='<div class="eyebrow">Reusable mathematical infrastructure</div><h2>Reuse data, dispatch work and recover exact results.</h2><p>Retain verified data when reuse benefits justify its cost; dispatch supported typed mathematical tasks under conserved grants. Independent verification and scoped ownership remain necessary.</p>'+buttons([['parallel','Parallel recovery'],['resident','Resident lookup table'],['durable','Durable lookup'],['hereditary','Hereditary record'],['spool','Local coordinator']],k,'lookupCase')+body+placementBox()+'<p class="subtle">A common dependency model connects file objects, encoded bytes, proof records, tables and task descriptors. Peer-wave dispatch and recovery have native loopback evidence; deployed LAN, NAS, hub and cluster performance remain unmeasured. This browser makes no worker connections.</p>';
+ infraVisual('share',title,'Schematic data flow: approved recorded results, not live remote workers.',{case:k});receipt({title,description:desc,source:d.source,question,checkpoint:d.checkpoint||I.checkpoint,extra:(k==='parallel'?'<a href="../native-work.html#parallel-recovery">Public native evidence and scope ↗</a> · ':('Network topology contract: '+esc(I.architecture)+'. '))+esc(placementCopy[state.placement])});
 }
 
 function researchComparison(d){

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An independent Numerion experiment comparing importance-weighted and unweighted implicit Leech lattice representations at equal bit budgets.">
+<title>Importance-weighted lattice quantization · Numerion</title>
+<style>
+:root { color-scheme: light; --paper:#f4efe3; --panel:#fdfaf3; --ink:#292722; --muted:#5e574d; --accent:#315363; --green:#466f59; --rule:#d5cbb8; --scalar:#a58d70; }
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.65 system-ui,sans-serif }
+main { max-width:60rem; margin:auto; padding:clamp(1.25rem,5vw,3.5rem) }
+nav { margin-bottom:2rem } a { color:var(--accent); text-underline-offset:.18em }
+h1,h2,h3 { font-family:Georgia,"Palatino Linotype",Palatino,serif; line-height:1.18; letter-spacing:-.025em; font-weight:600 }
+h1 { font-size:clamp(2.25rem,6vw,3.8rem); margin:.25rem 0 1rem; max-width:17ch }
+h2 { font-size:clamp(1.45rem,3vw,2rem); margin:2.4rem 0 1rem }
+h3 { font-size:1.25rem; margin:.1rem 0 .65rem }
+p { margin:.65rem 0 1rem }
+.lead { font-size:1.2rem; max-width:55ch; color:var(--muted) }
+.eyebrow { font-size:.85rem; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); font-weight:600 }
+.metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1.65rem 0 }
+.metric { background:var(--panel); border:1px solid var(--rule); padding:1.25rem; border-radius:6px }
+.metric strong { display:block; color:var(--green); font:600 clamp(2rem,5vw,3rem)/1 Georgia,serif }
+.metric span { display:block; margin-top:.55rem }
+.metric small { color:var(--muted) }
+.panel { background:var(--panel); border:1px solid var(--rule); padding:1.25rem; border-radius:6px; margin:1rem 0 }
+.charts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem }
+.bar-row { display:grid; grid-template-columns:minmax(6.2rem,auto) 1fr 4rem; align-items:center; gap:.55rem; margin:.65rem 0; font-size:.875rem }
+.track { height:13px; background:#ece6d9; border-radius:2px }
+.fill { height:100%; border-radius:2px; background:var(--accent) }
+.fill.weighted { background:var(--green) }
+.fill.scalar { background:var(--scalar) }
+.value { text-align:right; font-variant-numeric:tabular-nums; font-weight:600 }
+.caption { font-size:.87rem; color:var(--muted) }
+.table-wrap { overflow-x:auto; border:1px solid var(--rule); border-radius:4px; background:var(--panel); margin:1.2rem 0 }
+table { border-collapse:collapse; width:100%; font-size:.92rem; font-variant-numeric:tabular-nums }
+th,td { padding:.7rem .8rem; border-bottom:1px solid var(--rule); text-align:right; white-space:nowrap }
+th:first-child,td:first-child { text-align:left }
+thead th { background:#eee7d8; color:var(--muted) }
+tr:last-child td { border-bottom:0 }
+tr.best { background:#edf2ea }
+code,pre { font-family:ui-monospace,"SFMono-Regular",Consolas,monospace }
+code { font-size:.9em; background:#eee7d8; padding:.12em .25em; border-radius:2px; overflow-wrap:anywhere }
+pre { background:#eae3d3; padding:1rem; overflow-x:auto; border:1px solid var(--rule); border-radius:4px; line-height:1.5 }
+pre code { padding:0; background:none; white-space:pre }
+.formula { font-family:Georgia,serif; font-size:1.15rem; padding:1rem; background:var(--panel); border-left:3px solid var(--accent); overflow-wrap:anywhere }
+ul { padding-left:1.25rem } li { margin:.4rem 0 }
+footer { border-top:1px solid var(--rule); color:var(--muted); margin-top:2.8rem; padding-top:1rem }
+@media(max-width:700px){.charts {grid-template-columns:1fr}.metrics {gap:.6rem}.metric{padding:.9rem}.bar-row{grid-template-columns:minmax(6.2rem,auto) 1fr 4rem}}
+@media(max-width:360px){.metrics {grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">← Numerion documentation</a></nav>
+<header>
+<div class="eyebrow">Independent research experiment · December 23, 2026</div>
+<h1>Importance-weighted lattice quantization</h1>
+<p class="lead">Same number of bits. Different errors. Can an arithmetic-defined representation preserve the information the downstream task needs most?</p>
+</header>
+
+<p>Numerion can now find the exact minimum of a separable, importance-weighted distortion objective over a finite 24-dimensional Leech lattice grid. It generates the lattice point from an arithmetic index, not an explicit vector codebook. This experiment tests that capability on a deliberately simple synthetic workload.</p>
+
+<div class="metrics">
+  <div class="metric"><strong>31.4%</strong><span>less task error at 36 bits</span><small>1.5 bits per coordinate; weighted vs unweighted lattice</small></div>
+  <div class="metric"><strong>36.2%</strong><span>less task error at 60 bits</span><small>2.5 bits per coordinate; weighted vs unweighted lattice</small></div>
+</div>
+
+<h2>Equal-bit-cost comparison</h2>
+<p>All three methods use the same fixed index budget at each rate. The metric shown is mean squared error of the synthetic query responses; lower is better. Bar lengths share a scale within each chart.</p>
+<div class="charts">
+<figure class="panel" style="margin:0">
+<h3>36-bit index · 1.5 bits/coordinate</h3>
+<div role="img" aria-label="Task mean squared errors: uniform Leech 696.05, weighted Leech 477.16, static mixed precision scalar 859.52.">
+<div class="bar-row"><span>Uniform Leech</span><div class="track"><div class="fill" style="width:80.98%"></div></div><span class="value">696.05</span></div>
+<div class="bar-row"><span>Weighted Leech</span><div class="track"><div class="fill weighted" style="width:55.51%"></div></div><span class="value">477.16</span></div>
+<div class="bar-row"><span>Mixed scalar</span><div class="track"><div class="fill scalar" style="width:100%"></div></div><span class="value">859.52</span></div>
+</div>
+</figure>
+<figure class="panel" style="margin:0">
+<h3>60-bit index · 2.5 bits/coordinate</h3>
+<div role="img" aria-label="Task mean squared errors: uniform Leech 156.02, weighted Leech 99.58, static mixed precision scalar 130.86.">
+<div class="bar-row"><span>Uniform Leech</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="value">156.02</span></div>
+<div class="bar-row"><span>Weighted Leech</span><div class="track"><div class="fill weighted" style="width:63.83%"></div></div><span class="value">99.58</span></div>
+<div class="bar-row"><span>Mixed scalar</span><div class="track"><div class="fill scalar" style="width:83.87%"></div></div><span class="value">130.86</span></div>
+</div>
+</figure>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Index / method</th><th scope="col">Important MSE</th><th scope="col">Less-important MSE</th><th scope="col">All-coordinate MSE</th><th scope="col">Task MSE</th></tr></thead>
+<tbody>
+<tr><td>36 bits · uniform</td><td>689.40</td><td>802.53</td><td>745.96</td><td>696.05</td></tr>
+<tr class="best"><td>36 bits · weighted</td><td>376.93</td><td>2,080.73</td><td>1,228.83</td><td>477.16</td></tr>
+<tr><td>36 bits · static scalar</td><td>575.66</td><td>5,401.39</td><td>2,988.52</td><td>859.52</td></tr>
+<tr><td>60 bits · uniform</td><td>155.88</td><td>158.31</td><td>157.10</td><td>156.02</td></tr>
+<tr class="best"><td>60 bits · weighted</td><td>81.68</td><td>385.95</td><td>233.82</td><td>99.58</td></tr>
+<tr><td>60 bits · static scalar</td><td>100.26</td><td>620.36</td><td>360.31</td><td>130.86</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>The tradeoff is intentional.</strong> Overall numerical error goes up when the lattice prioritizes frequently queried coordinates, while the task-weighted error goes down. The static mixed-precision scalar control is a reasonable simple allocation, not an optimized scalar or neural quantizer baseline.</p>
+
+<h2>What was measured?</h2>
+<ul>
+<li><strong>Calibration:</strong> a synthetic workload of 204 coordinate queries, with 16 queries for each of the first 12 coordinates and one for each of the remaining 12. The observed query frequencies supply the integer importance weights. This is a transparent calibration model, not a trained neural network.</li>
+<li><strong>Held-out data:</strong> 32 independent 24-byte blocks per rate from a deterministic xorshift32 stream (seed <code>0x163927d5</code>, shifts 13, 17, 5). Both rates use the same blocks, distinct from calibration.</li>
+<li><strong>Objective:</strong> for source vector x and reconstructed vector y, minimize <em>Σ wᵢ(xᵢ − yᵢ)²</em>. The reported task MSE divides the sum of weighted squared errors by 204 × 32. The unweighted lattice selects using all weights equal to one; it is evaluated using the same task weights.</li>
+<li><strong>Scalar comparator:</strong> at 36 bits, two bits per important coordinate and one per other coordinate; at 60 bits, three and two. Uniform levels span 0–255. Both methods use shared scale and predetermined geometry/allocation.</li>
+</ul>
+
+<h2>No codebook to store</h2>
+<p>The finite grid is the intersection of the scaled Leech lattice with the integer box from zero to 2<sup>b</sup>−1 in each of 24 coordinates. The extended Golay code is generated by polynomial multiplication over GF(2), and a parity constraint determines the last quotient coordinate.</p>
+<div class="formula">Index bits = 1 + 12 + 23(b − 2) + (b − 3) = 24b − 36.</div>
+<p>At b = 3, <strong>2<sup>36</sup> possible points</strong> are addressed by a 36-bit index. At b = 4, 2<sup>60</sup> possible points are addressed by a 60-bit index. For 8-bit source coordinates, the uncompressed source block is 192 bits. Index-only payload fractions are 18.75% and 31.25% of source size. These are lossy index budgets, not measured complete archive sizes; per-block byte alignment, container metadata, any model description and any residual must be counted separately.</p>
+
+<p>Numerion minimizes the exact additive objective across two common-parity cosets. Each coordinate offers four residue choices, and a 13-bit syndrome (8,192 possible states) enforces the Golay and quotient-parity requirements. The solver evaluates a layered trellis, not all 2<sup>36</sup> or 2<sup>60</sup> lattice points. It uses checked exact integer costs rather than approximate floating-point comparisons. The chosen index can be decoded without the importance weights.</p>
+
+<h2>What can a consumer do?</h2>
+<p>Supply a 24-entry integer source vector <code>v0</code> and a 24-entry vector of nonnegative integer importance weights <code>v1</code>, in the admitted cost range. The following native calculator operation returns the index, grid point, reconstructed rational values, exact residuals, and the weighted squared error.</p>
+<pre><code>geometry.lattice.leech_grid_optimize(v0,255,3,v1,8192)</code></pre>
+<p>To decode or independently rank a finite grid point:</p>
+<pre><code>geometry.lattice.leech_grid_unrank(index,3)
+geometry.lattice.leech_grid_rank(grid_point,3)</code></pre>
+<p>The residual is not part of the 36-bit or 60-bit lossy index. Keeping it gives exact reconstruction of the input; omitting it deliberately makes the representation approximate. Any lossless codec must account for every residual bit and all framing.</p>
+
+<h2>What this does — and does not — establish</h2>
+<p>The native experiment proves the selected point minimizes the admitted diagonal-weighted objective within its finite Leech grid; the test separately enumerates Golay words and checks the minimum on four held-out blocks for each objective and bit budget. All returned indices are independently decoded and the exact source residual is checked. It does not establish preserved intelligence, perplexity, KV-cache retrieval accuracy, whole-model inference speed, arbitrary non-diagonal Hessian optimality, or superiority to modern neural quantizers.</p>
+<p>A natural next experiment is to estimate weights from a frozen model's task sensitivity, preserve a separate validation set, evaluate actual model outputs at matching complete memory budgets, then compare against strong scalar, vector and trellis quantization baselines. General correlated error requires a non-diagonal metric and a different or extended solver.</p>
+
+<h2>Mathematical background</h2>
+<p>The mathematical construction is established prior art. Numerion's contribution here is the reusable exact weighted optimization, implicit finite-grid indexing, source residual replay, and the controlled application experiment. See the <a href="https://math.mit.edu/research/highschool/primes/materials/2023/YD/viazovska-yulias-dream-slides-english.pdf">Leech lattice construction from Golay codes</a>, <a href="https://arxiv.org/abs/2402.04396">QuIP#</a> (lattice-based quantization), and <a href="https://arxiv.org/abs/2406.11235">QTIP</a> (trellis-based quantization). This page reports only independent Numerion work; no collaborator's unpublished system or results are described.</p>
+
+<footer>Numerion · <a href="index.html">Documentation</a> · Independent experimental research note</footer>
+</main>
+</body>
+</html>

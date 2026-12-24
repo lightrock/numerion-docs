@@ -63,11 +63,88 @@ footer { border-top:1px solid var(--rule); color:var(--muted); margin-top:2.8rem
 <header>
 <div class="eyebrow">An independent exploration by Numerion · Revised December 24, 2026</div>
 <h1>Josh Varn’s Idea</h1>
-<p class="lead">A useful two-bit coding model on inexpensive hardware — with the help of a teacher model, and less memory consumed by the working context.</p>
+<p class="lead">A useful two-bit coding model on inexpensive hardware — and a much smaller working context. Numerion’s native reference experiment tests shifted teacher-corrected weights and sub-bit cache recipes.</p>
 </header>
 
 <div class="quote">“Tell me you wouldn't like a 2bit Muse or Qwen4 that had weights shifted to self learn its own coding mistakes from a teacher model??? AND fits on a 8GB $45 video card?”<p class="caption">— Josh Varn, December 23, 2026, as shared by Allen</p></div>
 <p>That changes the emphasis of our earlier exploration. Josh is not primarily proposing a general-purpose lossless file compressor. The goal is to make capable language models useful on ordinary, inexpensive hardware by spending scarce bits where they matter most, then recovering coding ability through teacher-guided correction. This is a research goal, not a claim that either Josh or Numerion has already demonstrated such a model.</p>
+
+<section id="lowbit-native-results">
+<h2>What Numerion came up with: a native low-bit student and a sub-bit cache</h2>
+<p>We went beyond the earlier lattice experiment and implemented a native C reference experiment that chooses low-bit weights by what they do to a teacher's outputs. We also built a compact cache representation, actual attention tests, and a separately checked joint value-correction objective. The teacher and training data are not needed to decode the resulting student. These are independent Numerion experiments, not measurements of Josh's system.</p>
+<div class="metrics">
+<div class="metric"><strong>2.266</strong><span>effective model bits per weight</span><small>1,740 bytes for 6,144 weights, including complete frame and row parameters; 85.8% smaller than raw 16-bit weights.</small></div>
+<div class="metric"><strong>0.605</strong><span>effective cache bits per element</span><small>1,240 bytes for 16,384 key/value elements, including both frames and scale/offset palettes; 96.2% smaller than raw 16-bit cache data.</small></div>
+</div>
+<p><strong>These are actual encoded byte counts on small, controlled workloads, not an 8 GB GPU or a frontier model benchmark.</strong> The code task is next-byte prediction on C-like text and real source files, not autonomous code generation or unit-test pass@1. The cache task is single-head synthetic attention with explicitly measured retrieval and output errors. The reported 0.72-bit KV result from the discussion is not directly comparable without identical models, data, precision and accounting.</p>
+<h3>1. Shift the weights to preserve the teacher</h3>
+<p>Instead of rounding weights independently, use an exact integer objective that includes the relationships between activations. For activation matrix X, reference row t and candidate decoded row w, the teacher's squared logit error is</p>
+<div class="formula">‖X(w − t)‖² = (w − t)ᵀ G(w − t), &nbsp; G = XᵀX.</div>
+<p>Prepare G once for the calibration batch. The same Gram matrix is reused for all output rows and every code proposal. Each two-bit code selects one of four signed levels −3, −1, +1 or +3. The shifted student decodes a row as <strong>w = s·q + o</strong>, where a quantized scale s and offset o each occupy one byte. This replaces a two-byte scale rather than adding metadata. In this experiment, both affine parameters are expressed in steps of four fixed-point units (the 16-bit teacher uses units of 1/256).</p>
+<p>The optimizer forms correlated groups of four coordinates, tries all 4<sup>4</sup> = 256 code assignments for each group, checks the exact change in the Gram objective, and retains only an improvement. It then optimizes the shared integer scale and offset, reopens group boundaries, and repeats with a bounded budget. The initial candidate remains available; no global optimum across all 64 coordinates is claimed. A dense integer Gram invariant and independent replay from decoded frame bytes check the actual training error. Packed inference evaluates <em>s·Σqᵢxᵢ + o·Σxᵢ</em> directly from the two-bit code indices, and every held-out student logit is checked against independently decoded arithmetic.</p>
+<figure class="panel">
+<h3>Generated code: next-byte top-1 accuracy (higher is better)</h3>
+<div role="img" aria-label="16-bit teacher 77.80 percent, ordinary two-bit 64.54 percent, correlated two-bit 70.23 percent, shifted correlated two-bit 72.83 percent.">
+<div class="bar-row"><span>16-bit teacher</span><div class="track"><div class="fill" style="width:77.7984%"></div></div><span class="value">77.80%</span></div>
+<div class="bar-row"><span>2-bit scalar</span><div class="track"><div class="fill scalar" style="width:64.543%"></div></div><span class="value">64.54%</span></div>
+<div class="bar-row"><span>2-bit corrected</span><div class="track"><div class="fill" style="width:70.2327%"></div></div><span class="value">70.23%</span></div>
+<div class="bar-row"><span>Shift + correct</span><div class="track"><div class="fill weighted" style="width:72.8254%"></div></div><span class="value">72.83%</span></div>
+</div>
+<figcaption class="caption">All three two-bit students occupy exactly 1,740 bytes, including framing and parameters. The teacher is 12,288 raw bytes. The best tested shifted student restores 8.28 percentage points relative to the ordinary two-bit baseline; it remains below the teacher.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Model (generated C)</th><th>Frame bytes</th><th>Top-1</th><th>Cross-entropy ↓</th><th>Teacher logit MSE ↓</th></tr></thead>
+<tbody>
+<tr><td>16-bit teacher (raw)</td><td>12,288</td><td>77.80%</td><td>0.8040</td><td>0</td></tr>
+<tr><td>1-bit scalar</td><td>972</td><td>40.95%</td><td>2.1100</td><td>3.8795</td></tr>
+<tr><td>1-bit corrected</td><td>972</td><td>48.38%</td><td>1.8760</td><td>1.0796</td></tr>
+<tr><td>2-bit scalar</td><td>1,740</td><td>64.54%</td><td>1.2660</td><td>1.3450</td></tr>
+<tr><td>2-bit corrected</td><td>1,740</td><td>70.23%</td><td>1.0430</td><td>0.3133</td></tr>
+<tr><td>2-bit shifted scalar</td><td>1,740</td><td>69.89%</td><td>1.1807</td><td>0.5744</td></tr>
+<tr class="best"><td>2-bit shifted + corrected</td><td>1,740</td><td>72.83%</td><td>0.9930</td><td>0.2634</td></tr>
+</tbody></table></div>
+<p>The shifted corrected candidate reduces held-out teacher logit MSE by <strong>80.4%</strong> compared with ordinary two-bit scalar quantization without a single extra byte. Even against the stronger shifted scalar candidate, the correction reduces MSE by 54.1%. Cross-entropy is natural-log loss in nats; top-1 measures exact next-symbol prediction, not programming skill. The scalar comparison searches a finite set of scales; the affine scalar comparison searches scale/offset candidate grids. Neither is a state-of-the-art large-model method.</p>
+<h3>2. Does it work on actual source code?</h3>
+<p>We ran a second, separate corpus: 35,230 bytes of native C source for training, 8,292 bytes from a different file for calibration, and 37,044 bytes from a third file for testing. No source contents are included here. The task is more difficult than the generated templates.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Model (real C files)</th><th>Frame bytes</th><th>Top-1</th><th>Cross-entropy ↓</th><th>Teacher logit MSE ↓</th></tr></thead>
+<tbody>
+<tr><td>16-bit teacher (raw)</td><td>12,288</td><td>27.65%</td><td>3.0901</td><td>0</td></tr>
+<tr><td>2-bit scalar</td><td>1,740</td><td>22.64%</td><td>3.3207</td><td>0.5150</td></tr>
+<tr><td>2-bit corrected</td><td>1,740</td><td>21.38%</td><td>3.2215</td><td>0.1896</td></tr>
+<tr><td>2-bit shifted scalar</td><td>1,740</td><td>22.96%</td><td>3.2577</td><td>0.2458</td></tr>
+<tr class="best"><td>2-bit shifted + corrected</td><td>1,740</td><td>23.58%</td><td>3.1887</td><td>0.1517</td></tr>
+</tbody></table></div>
+<p>On actual source, the shifted corrected student reduced teacher logit MSE by 70.6% relative to ordinary two-bit quantization, but the top-1 improvement was only 0.94 percentage points. Ordinary correlated correction actually lowered top-1 accuracy even though it improved logit MSE and cross-entropy. That is why selecting on the downstream task matters. This remains a tiny trained 96-output, 64-feature classifier (6,144 weights); the four epochs of teacher softmax training and held-out tests are implemented in C. The generated split has 44,353 training, 11,299 calibration and 11,301 held-out bytes with disjoint function IDs and seeds.</p>
+<h3>3. Go below one bit by sharing the mathematical recipe</h3>
+<p>If two neighboring cache coordinates really can share a sign, store one sign for both instead of two. Learn a small shared table of 16 scale/offset pairs; each cached vector now needs four bytes of sign codes and just a nibble for its palette index. Instead of storing a unique scale twice for every vector, reuse these parameters across the cache. Decode is simply an indexed scale and shift followed by a signed value, repeated twice. The bank is selected greedily from the row-specific candidates using exact squared-error comparisons, not assumed free.</p>
+<div class="formula">Each 128 × 64 matrix: 12-byte header + 32-byte palette + 512-byte signs + 64-byte indices = 620 bytes.</div>
+<p>The combined key and value frames are 1,240 bytes for 16,384 elements, or <strong>0.605469 effective bits per element</strong>. The frame does not contain the original values or residuals; it is deliberately lossy. Both independent headers, the entire learned palette and all packed indices are counted. Against 32,768 raw 16-bit bytes, the reduction is 96.2%. This is a cache-payload result, not measured peak VRAM.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Paired cache, new queries</th><th>Combined bytes</th><th>Effective bits</th><th>Target recall ↑</th><th>Output MSE ↓</th></tr></thead>
+<tbody>
+<tr><td>16-bit teacher</td><td>32,768</td><td>16</td><td>96.09%</td><td>0</td></tr>
+<tr><td>2-bit scalar (selected)</td><td>4,632</td><td>2.262</td><td>95.31%</td><td>37.08</td></tr>
+<tr><td>1-bit scalar</td><td>2,584</td><td>1.262</td><td>87.50%</td><td>167.27</td></tr>
+<tr><td>1-bit validation-selected</td><td>2,584</td><td>1.262</td><td>95.31%</td><td>136.99</td></tr>
+<tr><td>Paired sign + individual shift</td><td>1,560</td><td>0.762</td><td>89.84%</td><td>156.12</td></tr>
+<tr class="best"><td>Paired sign + shared palette</td><td>1,240</td><td>0.605</td><td>88.28%</td><td>154.40</td></tr>
+</tbody></table></div>
+<p>On the separate unstructured fixture, two-bit scalar retrieval was 100%, but the 0.605-bit palette achieved only 80.47% target recall and output MSE 444.01 (versus 33.23 for two-bit scalar). The paired fixture has intentionally correlated adjacent coordinates. The unstructured fixture removes that relationship. They show why a low-bit recipe needs eligibility detection and an honest fallback; they do not prove natural transformer caches are sufficiently paired.</p>
+<h3>4. Correct the actual attention output, not merely the cache vectors</h3>
+<p>For fixed compressed keys, the reference program also quantizes the softmax weights to integer probabilities summing to 1,024 and directly minimizes the difference between teacher attention outputs and outputs from compressed values, using a ridge term to limit overfitting. Each value row is reopened under an exact, bounded integer objective, followed by a complete replay of the residual using decoded bytes.</p>
+<p>We tested validation-based selection between scalar keys, correlated keys, scalar values, correlated values and jointly corrected values. The separate calibration, validation and test queries use different deterministic seeds; the second query experiment uses the same cache targets with new noise. Key candidates are ranked on validation agreement with the teacher, then score MSE. Value candidates are selected on validation attention-output MSE. Selection cannot guarantee better unseen behavior: for example, the selected 1.262-bit paired candidate improved both recall and output MSE, while the 0.762-bit plain paired-sign selected candidate degraded on new queries. The joint value optimizer reduced its training loss, but the validation selector mostly preferred simple scalar values; the full log records which candidates were retained. In the first experiment, calibration only queried the first half of the keys and test queried the second half; key-only correction often overfit and raised attention output error. Both experiments and both fixtures are retained in the result log.</p>
+<h3>Run it yourself</h3>
+<p><a href="examples/lowbit-teacher.c" download>Download lowbit-teacher.c</a> — dependency-free native C11 reference experiment (ordinary C runtime and libm). It trains the small teacher, builds actual packed frames, verifies reconstruction, and reports both source prediction and attention results.</p>
+<pre><code>cc -O3 -std=c11 -Wall -Wextra -Werror lowbit-teacher.c -lm -o lowbit-teacher
+./lowbit-teacher
+# Optional: use three distinct local source files.
+./lowbit-teacher train.c calibration.c test.c</code></pre>
+<p>On the default fixture the reference program evaluated 15,441,920 bounded four-coordinate code proposals; independent exact replay verified every completed row's objective, all frame decodes, and all held-out sparse packed student logits. Native and AddressSanitizer/UndefinedBehaviorSanitizer runs on both corpora produced identical output; leak detection was disabled because the host is incompatible with LeakSanitizer. The standalone experiment is intentionally finite: 64-coordinate rows, bounded scale ranges, 128 cached tokens in each attention fixture. It is not integrated into the engine's governed production runtime, not an LLM training stack, and not a GPU kernel. There is no runtime teacher or stored full-precision residual in these packed frames.</p>
+<p><a href="examples/lowbit-results.txt">Complete generated-code and cache results</a> · <a href="examples/lowbit-source-results.txt">Separate real-source model results</a> · <a href="examples/lowbit-gram.calc.txt" download>Native Numerion Gram verification script</a> · <a href="examples/lowbit-gram-output.txt">Actual calculator output</a>.</p>
+<p>Numerion's existing exact matrix operations independently verify the Gram identity: the worked 3 × 2 example yields 26 by both direct and Gram routes. With coefficients scaled by H = 2<sup>65536</sup>, both retained results equal 26H². A deeper tower H = 2<sup>2<sup>65536</sup></sup> was refused by the current matrix boundary; unrestricted hereditary matrix coefficients or large trained neural-model quantization are not established by this test.</p>
+<p><strong>Next:</strong> incorporate the low-bit objective and exact residual verifier as governed reusable native providers; measure real pretrained weight and KV tensors, mixed precision, calibrated tie eligibility, broader block search, independently evaluated coding tests and GPU kernels that consume the packed representation without materializing a full decoded model. A claimed 8 GB deployment has to pass the actual hardware memory and performance gates.</p>
+</section>
 
 <h2>Two different things to compress</h2>
 <div class="charts">
@@ -109,7 +186,7 @@ footer { border-top:1px solid var(--rule); color:var(--muted); margin-top:2.8rem
 <p>Two-bit storage alone does not make a model fast or preserve its coding skill. Quantization-friendly representations, inference kernels and validation determine whether the idea is practical.</p>
 
 <h2>Recover coding ability from a teacher</h2>
-<p>The interesting proposal is not simply rounding weights down. It is choosing the low-bit weights so that the student still behaves usefully, and using a stronger teacher and execution feedback to correct its errors. One possible collaboration would use the following workflow; it is not a description of Josh's unpublished training algorithm.</p>
+<p>The interesting proposal is not simply rounding weights down. It is choosing the low-bit weights so that the student still behaves usefully, and using a stronger teacher and execution feedback to correct its errors. A full-scale implementation would use the following workflow; it is not a description of Josh's unpublished training algorithm.</p>
 <ol class="steps">
 <li><strong>Establish a reference.</strong> Freeze the original model and a capable teacher. Measure the student's uncompressed coding performance on a separate held-out test set.</li>
 <li><strong>Calibrate importance.</strong> Use representative code prompts and recorded activations to estimate which weight errors most affect outputs. Optimize groups, scales and representable values under a complete storage budget.</li>
@@ -130,8 +207,8 @@ footer { border-top:1px solid var(--rule); color:var(--muted); margin-top:2.8rem
 <p>For a KV experiment, test the sensitivity of keys and values separately across layers, heads and token positions. Check long-context retrieval, perplexity and generation behavior as well as peak memory, prompt processing speed and decode speed. Comparing weight compression, KV compression and graph memory requires separate baselines and matched tasks.</p>
 
 <h2>What Numerion can contribute now</h2>
-<p>We have already built and tested a reusable mathematical primitive directly relevant to the calibration problem: exact importance-weighted selection of a point from an implicitly indexed 24-dimensional Leech lattice. Rather than storing a huge table of codewords, Numerion generates a representative vector from its compact index using exact arithmetic, and uses a trellis to find an optimal index under an additive weighted error criterion.</p>
-<p>This establishes a mathematical mechanism for spending the same number of bits more intelligently. It does not establish a trained two-bit language model, a KV-cache codec, a GPU inference kernel or teacher-guided training. Those are the experiments to do together.</p>
+<p>Before the new experiment above, we built and tested a reusable mathematical primitive directly relevant to the calibration problem: exact importance-weighted selection of a point from an implicitly indexed 24-dimensional Leech lattice. Rather than storing a huge table of codewords, Numerion generates a representative vector from its compact index using exact arithmetic, and uses a trellis to find an optimal index under an additive weighted error criterion.</p>
+<p>This earlier lattice experiment establishes a mathematical mechanism for spending the same number of bits more intelligently. The new reference experiment above extends the objective to correlated activation errors and implements packed weights and synthetic cache recipes; it still does not establish a trained frontier language model or GPU inference kernel.</p>
 
 <h3>How we measure approximation error</h3>
 <p>Mean squared error (MSE) is the average of the squared differences between the original values and their approximations. For example, if the original values are 10 and 20 and the approximations are 12 and 19, the mean squared error is (4 + 1) ÷ 2 = 2.5. Zero means exact reconstruction; a smaller value means a closer approximation under this measure. Squaring makes large errors count more heavily. Mean squared error is a number in squared units, not a percentage of accuracy or a measurement of a model's intelligence.</p>
@@ -200,8 +277,8 @@ footer { border-top:1px solid var(--rule); color:var(--muted); margin-top:2.8rem
 geometry.lattice.leech_grid_rank(grid_point,3)</code></pre>
 <p>The residual is not part of the 36-bit or 60-bit lossy index. Keeping it gives exact reconstruction of the input; omitting it deliberately makes the representation approximate. Any lossless codec must account for every residual bit and all framing.</p>
 
-<h2>What we should test together</h2>
-<p>Make the first comparison on a modest open model that both collaborators can run. Use the original full-precision reference, established low-bit baselines and an importance-weighted or teacher-corrected candidate. Increase model size only after the smaller result is reproducible.</p>
+<h2>What an actual model deployment must prove</h2>
+<p>The next comparison should use a modest open model with known tensors and reproducible inference. Use the original full-precision reference, established low-bit baselines and an importance-weighted or teacher-corrected candidate. Increase model size only after the smaller result is reproducible.</p>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col" style="text-align:left">Question</th><th scope="col" style="text-align:left;white-space:normal">Evidence to collect</th></tr></thead>
 <tbody>
@@ -212,7 +289,7 @@ geometry.lattice.leech_grid_rank(grid_point,3)</code></pre>
 <tr><td>Is it practical?</td><td style="text-align:left;white-space:normal">Actual GPU, supported decoding kernels, prefill/decode speed, peak VRAM, context limit, batch size and repeated runs.</td></tr>
 </tbody></table></div>
 <p>Numerion can supply exact arithmetic, implicit geometric representations, reusable optimization primitives, governed search budgets and independently checkable mathematical results. A model-aware integration would need activation-derived sensitivity, correlated error optimization where appropriate, training and evaluation interfaces, and efficient supported inference kernels. We should not claim these are already implemented merely because the mathematical primitive works.</p>
-<p>Josh, the first things worth comparing are the actual effective weight and KV bit rates, how the teacher's correction enters the student, the model and task used, and how much of the memory reduction survives the complete inference workload. We can compare results without requiring you to disclose unpublished internals.</p>
+<p>The actual effective weight and KV bit rates, how the teacher correction is retained in the student, and how much of the memory reduction survives the complete inference workload remain the principal acceptance criteria.</p>
 
 <h2>Background and earlier work</h2>
 <p>The underlying mathematics is established prior art. See the <a href="https://math.mit.edu/research/highschool/primes/materials/2023/YD/viazovska-yulias-dream-slides-english.pdf">Leech lattice construction from Golay codes</a>, <a href="https://arxiv.org/abs/2402.04396">QuIP# research on lattice-based model quantization</a> and <a href="https://arxiv.org/abs/2406.11235">QTIP research on trellis-based model quantization</a>. The equal-index comparison above is Numerion's independent synthetic result, not a neural-model benchmark.</p>

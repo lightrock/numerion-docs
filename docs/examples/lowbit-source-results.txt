@@ -1,0 +1,10 @@
+model columns: method,frame_bytes,effective_bits_per_weight,heldout_cross_entropy,heldout_top1,teacher_agreement,heldout_logit_MSE,calibration_exact_SSE
+corpus,files,35230,8292,37044
+model,teacher16,12288,16.000000,3.090105692,0.276509016,1.000000000,0.000000000,0
+model,1bit_scalar,972,1.265625,3.613270332,0.155355793,0.323804125,1.448227105,75504391841
+model,1bit_teacher,972,1.265625,3.451292510,0.117643883,0.298401900,0.553719047,27478559585
+model,2bit_scalar,1740,2.265625,3.320736529,0.226406436,0.535417342,0.515026179,26872093911
+model,2bit_teacher,1740,2.265625,3.221523568,0.213826801,0.591620775,0.189585100,9329121203
+model,2bit_affine_scalar,1740,2.265625,3.257699693,0.229645827,0.617454918,0.245787947,12995273085
+model,2bit_affine_teacher,1740,2.265625,3.188713250,0.235800669,0.638969874,0.151653950,7591122109
+cache columns: fixture,method,frame_bytes,effective_bits_per_element,target_recall,teacher_target_recall,teacher_top1_agreement,attention_logit_MSE,attention_output_MSE

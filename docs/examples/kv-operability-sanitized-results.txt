@@ -1,0 +1,13 @@
+geometry,tokens,4096,head_dim,64,block_tokens,32,query_count,64
+materialized_KV_bytes_per_query,full,1048576,tile,8192,direct,0,prepared_query_bytes,512
+packed,paired,raw_bytes,1048576,frame_bytes,181264,bits_per_element,2.765869141,teacher_attention_MSE,12.872753125,tile_delta,0,direct_delta,2.22932783345e-13,reorder_delta,3.59268170769e-13,wrong_positions_delta,78.797517256
+time_us_per_query,paired,dense_raw,973.060516,full_decode,6616.885062,tile,3521.499234,direct,1096.074547,resident_decoded,978.810078
+append,blocks_incremental,128,blocks_repack_on_each_seal,8256,packed_block_bytes_written_incremental,181248,packed_block_bytes_written_repack,11690496,raw_tail_max_bytes,7936
+append_time_ms,incremental,5.363243,repack,270.935222
+packed,unstructured,raw_bytes,1048576,frame_bytes,181264,bits_per_element,2.765869141,teacher_attention_MSE,15.030526238,tile_delta,0,direct_delta,3.04645197957e-13,reorder_delta,4.7251091928e-13,wrong_positions_delta,79.635538855
+time_us_per_query,unstructured,dense_raw,984.780594,full_decode,6584.308344,tile,3445.360844,direct,1060.660516,resident_decoded,977.540969
+operator,raw_bytes,1048576,frame_bytes,444,bits_per_element,0.006774902,queries,64,dense_position_exps,115711,recipe_exp_expm1_calls,954,max_abs_output_delta,2.03726813197e-10
+operator_time_us_per_query,dense,976.647338,recipe,1.458663
+training_working_set,raw_base_bytes,16384,packed_base_bytes,2848,dense_forward_vjp_us,36.245225,packed_forward_vjp_us,66.349356
+training,parameters,68,parameter_bytes_double,544,gradient_bytes,544,vjp_max_delta,5.34294830601e-16,finite_diff_max_delta,3.07967713831e-12,selected_epoch,40,validation_baseline_MSE,0.0487922400636,validation_selected_MSE,0.0388782312126,test_baseline_MSE,0.0522144785069,test_selected_MSE,0.0393197079642
+checks,pass,benchmark_sink,-64650326.6

@@ -301,6 +301,8 @@ geometry.lattice.leech_grid_rank(grid_point,3)</code></pre>
 <p>The follow-on now includes an <a href="kv-mathematical-recipes.html#kv-compression-scoreboard">actual compression scoreboard</a>: 32,768-to-10,130 and 13,390 B exact for the earlier paired and narrow-range unstructured cache fixtures; 32,768-to-359 B (0.175293 effective bits) exact for deliberately operator-structured keys/values with sparse exceptions, and 97 B with the native cold wrapper. Direct recipe attention matches an independent dense oracle on that operator fixture. The full-range noise control keeps literal storage. These are a bounded reference experiment, not real-model inference or a production KV API.</p>
 </section>
 
+<section id="kv-operability-third-paper"><h2>Paper III: Working Memory That Can Calculate</h2>
+<p><a href="kv-operability.html"><strong>Read the measured live-operability and tuning paper</strong></a>. We now compare whole-cache decode, block decode, direct packed attention, logical-position-preserving reordering, incremental append and a differentiable adapter on the packed memory. The constructed operator experiment additionally uses closed geometric and affine reductions for masked, position-dependent attention. All CPU timings and quality tradeoffs are retained; no GPU performance or large-model deployment is claimed.</p></section>
 <footer>Numerion · <a href="index.html">Documentation</a> · Independent experimental research note</footer>
 </main>
 </body>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Measured native CPU experiments on live packed KV attention, logical position order, incremental append, direct operator execution and forward/backward mathematical operability.">
+<title>Working Memory That Can Calculate — Numerion</title>
+<style>
+:root{color-scheme:light;--paper:#f4efe3;--panel:#fdfaf3;--ink:#292722;--muted:#5e574d;--accent:#315363;--green:#466f59;--rule:#d5cbb8;--warm:#a98d6c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
+main{max-width:62rem;margin:auto;padding:clamp(1.2rem,5vw,3.4rem)}
+a{color:var(--accent);text-underline-offset:.18em}nav{margin-bottom:2rem}
+h1,h2,h3{font-family:Georgia,"Palatino Linotype",Palatino,serif;line-height:1.2;letter-spacing:-.025em;font-weight:600}
+h1{font-size:clamp(2.25rem,6vw,3.9rem);margin:.4rem 0 1rem;max-width:21ch}
+h2{font-size:clamp(1.5rem,3vw,2.15rem);margin:2.5rem 0 .8rem}
+h3{font-size:1.3rem;margin:1.6rem 0 .6rem}
+p{margin:.6rem 0 1rem}.lead{font-size:1.23rem;max-width:60ch;color:var(--muted)}
+.eyebrow{font-size:.85rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1.15rem;margin:1rem 0}
+.panel h3{margin:.15rem 0 .55rem}.caption{color:var(--muted);font-size:.89rem}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.metric{display:block;color:var(--green);font:600 2.5rem/1 Georgia,serif;margin:.25rem 0}
+.formula{background:var(--panel);border-left:3px solid var(--accent);font:1.13rem/1.65 Georgia,serif;padding:.8rem 1rem;margin:1rem 0;overflow-wrap:anywhere}
+.table-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:4px;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:right;vertical-align:top;padding:.7rem .8rem;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;white-space:nowrap}
+th{background:#eee7d8;color:var(--muted)}th:first-child,td:first-child{text-align:left;white-space:normal}tr:last-child td{border-bottom:0}
+tr.best{background:#edf2ea}
+code,pre{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace}code{font-size:.9em;background:#eee7d8;border-radius:2px;padding:.1em .25em;overflow-wrap:anywhere}
+pre{background:#eae3d3;border:1px solid var(--rule);border-radius:4px;padding:1rem;overflow-x:auto;line-height:1.5}
+pre code{background:none;padding:0;white-space:pre}
+ul,ol{padding-left:1.4rem}li{margin:.45rem 0}
+.bar{display:grid;grid-template-columns:minmax(7rem,1.25fr) minmax(4rem,2fr) 5.5rem;align-items:center;gap:.75rem;margin:.8rem 0;font-size:.9rem}
+.track{background:#e7dfce;height:15px;border-radius:3px}.fill{height:100%;background:var(--accent);border-radius:3px}.fill.green{background:var(--green)}.fill.warm{background:var(--warm)}
+.val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.flow{max-width:44rem;text-align:center;margin:1rem auto}.flow .panel{margin:.5rem 0;padding:.8rem}
+.arrow{font-size:1.35rem;color:var(--accent);line-height:1.25}
+footer{margin-top:2.7rem;padding-top:1.1rem;border-top:1px solid var(--rule);color:var(--muted)}
+@media(max-width:650px){.cols{grid-template-columns:1fr}.bar{grid-template-columns:minmax(6rem,1.3fr) minmax(3rem,1.3fr) 4.5rem;gap:.4rem}.table-wrap table{min-width:31rem}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="importance-weighted-lattices.html">← Josh Varn research notes</a> · <a href="kv-mathematical-recipes.html">Previous paper</a> · <a href="index.html">Documentation</a></nav>
+<header>
+<div class="eyebrow">Numerion research paper III · December 24, 2026</div>
+<h1>Working Memory That Can Calculate</h1>
+<p class="lead">Compression is only half the task. Keep the active mathematics operable, retain the logical sequence, append without rebuilding the past, and differentiate the compressed representation where training requires it.</p>
+</header>
+<div class="panel"><strong>Scope.</strong> New measured single-thread native CPU reference experiments, no GPU available in the test environment, no pretrained model tensors or full model training. The earlier <a href="importance-weighted-lattices.html#lowbit-native-results">low-bit teacher and KV experiments</a> and <a href="kv-mathematical-recipes.html#kv-compression-scoreboard">lossless recipe scoreboard</a> provide separate baselines. We do not claim the best existing public quantizer, a real GPU speedup, a production Numerion provider or a new model architecture.</div>
+<div class="cols">
+<section class="panel"><h3>Live packed cache</h3><strong class="metric">82.71%</strong><p>Less stored data, including actual frames and all quantization metadata. Direct packed attention needs no materialized K/V vector buffer and was 3.12× faster than whole-cache decode per query on the paired control.</p><p class="caption">Resident dense arithmetic was still faster on this CPU.</p></section>
+<section class="panel"><h3>Direct mathematical operator</h3><strong class="metric">444 B</strong><p>Exact representation of a deliberately structured 1 MiB snapshot. The query applies closed geometric and affine reductions while position information stays intact.</p><p class="caption">Constructed operator fixture, not representative of arbitrary neural activations.</p></section>
+<section class="panel"><h3>Append, do not rebuild</h3><strong class="metric">64.5×</strong><p>Fewer block writes than repacking all sealed blocks on each seal. Final packed frames were byte-identical.</p><p class="caption">Measured on 4,096 appended tokens.</p></section>
+<section class="panel"><h3>Learn on the packed representation</h3><strong class="metric">24.70%</strong><p>Lower held-out attention-output MSE for a 68-parameter continuous adapter trained against a teacher; packed forward/VJP agrees with an independently decoded base.</p><p class="caption">New queries on the same small frozen cache, not training a language model.</p></section>
+</div>
+
+<h2>1. Define which memory is being optimized</h2>
+<p>The learned model weights, its inference key–value (KV) cache and the activation/gradient/optimizer memory of training are different objects. Ordinary autoregressive inference appends each new token's per-layer K/V projections and reuses the older ones with the current query. Cached tensors are not a writable set of model weights, and in-context recall does not itself update those weights. Conventional full-sequence backpropagation does not simply reuse an inference cache across weight changes: gradients, saved activations, checkpoint/recompute policy and optimizer state are separate costs. Rollouts during reinforcement learning or teacher-generated inference can still benefit from a compact inference cache.</p>
+<p>During ordinary inference a sealed cache block can stay unchanged. A query reads it; it does not need to be compressed again afterward. The engineering question is how to load or operate on the block while using little GPU bandwidth, workspace and time. A small cold archive that must be inflated into a full cache on every token is not the same as a live mathematical representation.</p>
+<p>Low-bit KV research already makes different choices for keys and values (see <a href="https://proceedings.mlr.press/v235/liu24bz.html">KIVI</a>) and addresses fused dequantization and attention-kernel cost (see <a href="https://arxiv.org/abs/2405.04532">QServe</a>). <a href="https://arxiv.org/abs/2405.04434">DeepSeek-V2's multi-head latent attention</a> is a model-architectural example of using a compact latent representation, not an automatically valid drop-in transform for an arbitrary trained cache. The point here is to discover and compare mathematical operability, not to assert that those existing methods lack it.</p>
+
+<h2>2. Matched live-cache experiment: four ways to run attention</h2>
+<p>Generate two deterministic synthetic caches (paired narrow-range and unstructured narrow-range) with 4,096 tokens, one 64-dimensional head of keys and values, two bytes per raw signed fixed-point element. Each original snapshot occupies 1,048,576 bytes, precisely 1 MiB. Append/pack in 32-token blocks. The experiment quantizes keys per channel in a block, values per row; all use two-bit codes with an integer affine scale and offset. This is a simple controlled quantizer, not a reproduction of KIVI or a real model. The 64 deterministic queries include full and bounded windows, causal ranges and zero or positive linear positional bias; no actual rotary embedding or multi-layer neural model is present.</p>
+<div class="formula">k̂<sub>t,c</sub> = o<sub>b,c</sub> + s<sub>b,c</sub> u<sub>t,c</sub><br>v̂<sub>t,c</sub> = a<sub>t</sub> + h<sub>t</sub> w<sub>t,c</sub> &nbsp; (u,w ∈ {0,1,2,3}).</div>
+<p>Each block has 1,024 bytes of bit-packed key/value indices, 256 bytes of key channel scale/offset parameters, 128 bytes of per-row value parameters and an eight-byte logical base/count header. 128 blocks plus a 16-byte global header total <strong>181,264 bytes</strong>, 2.765869 effective bits per original element, including every byte of this frame. That is 5.78:1 versus raw signed16. The shape, model identities and runtime allocation beyond this bounded fixture are not measured as GPU residency.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Attention route</th><th>Stored cache</th><th>Materialized K/V scratch</th><th>Paired CPU μs/query ↓</th><th>Unstructured CPU μs/query ↓</th></tr></thead>
+<tbody>
+<tr><td>Original resident dense int16</td><td>1,048,576 B</td><td>0 B</td><td>101.14</td><td>101.84</td></tr>
+<tr><td>Decoded quantized resident dense</td><td>1,048,576 B</td><td>0 B</td><td>106.21</td><td>104.17</td></tr>
+<tr><td>Full cache decode per query</td><td>181,264 B</td><td>1,048,576 B</td><td>870.34</td><td>880.59</td></tr>
+<tr><td>Decode one 32-token block at a time</td><td>181,264 B</td><td>8,192 B</td><td>443.47</td><td>443.20</td></tr>
+<tr class="best"><td>Direct packed contraction</td><td>181,264 B</td><td>0 B</td><td>278.98</td><td>276.26</td></tr>
+</tbody></table></div>
+<p class="caption">Measured on an Intel Xeon Platinum 8573C host as reported by the executor, GCC 14.2, C11 -O3, one thread, median per-query wall clock of three 64-query batches, warm reference execution. Scratch counts are explicit <em>materialized K/V arrays</em> only; common score/softmax/output accumulators, frame parsing, 512 bytes of prepared direct query coefficients and other stack/runtime workspace are additional. Timings exclude initial packing and allocations, but include decoding performed by each attention route. The full-decode control deliberately materializes all positions even if a mask uses less; tile/direct skip entirely masked blocks. The resident decoded control has a copy of the same quantized numbers and measures the relevant dense arithmetic baseline. No GPU kernel, actual allocation telemetry, end-to-end tokens/s or latency distribution is claimed.</p>
+<figure class="panel">
+<h3>Paired fixture — measured attention latency</h3>
+<div role="img" aria-label="Resident decoded dense 106.21 microseconds; full decode per query 870.34; tile decode 443.47; direct packed contraction 278.98.">
+<div class="bar"><span>Resident decoded</span><div class="track"><div class="fill" style="width:12.20%"></div></div><span class="val">106.21 μs</span></div>
+<div class="bar"><span>Full decode</span><div class="track"><div class="fill warm" style="width:100%"></div></div><span class="val">870.34 μs</span></div>
+<div class="bar"><span>Tile decode</span><div class="track"><div class="fill" style="width:50.95%"></div></div><span class="val">443.47 μs</span></div>
+<div class="bar"><span>Direct packed</span><div class="track"><div class="fill green" style="width:32.05%"></div></div><span class="val">278.98 μs</span></div>
+</div>
+<figcaption class="caption">Lower is better. The direct path is 3.12× faster than the intentionally wasteful whole-cache-decode path, but 2.63× slower than already decoded resident dense arithmetic. This is a critical negative result for the scalar CPU reference: packing is a memory advantage, not an automatic speed advantage.</figcaption>
+</figure>
+<h3>Which mathematics runs directly?</h3>
+<p>For a key block b, first form a scaled query q′<sub>c</sub> = q<sub>c</sub>s<sub>b,c</sub> and a shared correction C<sub>b</sub> = Σ<sub>c</sub>q<sub>c</sub>o<sub>b,c</sub>. Then score each packed row directly as C<sub>b</sub> + Σ<sub>c</sub>q′<sub>c</sub>u<sub>t,c</sub>. The bit indices are extracted locally without writing decoded key vectors. For the values, distribute attention weights over the scale and accumulate the common offset separately:</p>
+<div class="formula">Σ<sub>t</sub>p<sub>t</sub>v̂<sub>t,c</sub> = Σ<sub>t</sub>(p<sub>t</sub>h<sub>t</sub>)w<sub>t,c</sub> + Σ<sub>t</sub>p<sub>t</sub>a<sub>t</sub>.</div>
+<p>This is a direct algebraic use of the encoded values, not a claim that no bit extraction occurs. A stable online softmax combines blocks and resizes previously accumulated contributions when its running maximum changes. The independent dense oracle and tile decoder give zero reported maximum output difference; direct packed vs decoded differs by at most 3.05 × 10<sup>−13</sup> across both fixtures due to floating-point operation order. Separately, the approximate quantizer changes the original reference outputs (MSE 12.872753 and 15.030526 in squared fixed-point value units respectively). Those quality costs cannot be hidden by noting that the packed arithmetic itself faithfully evaluates the quantized cache.</p>
+
+<h2>3. Logical order matters; physical order can change</h2>
+<p>For the position-aware procedure, every block carries its original logical token base and count. Each key remains associated with its corresponding value and logical position. The current query's lower and upper causal limits and positional score bias are based on these positions rather than the block's physical address. We reverse all physical blocks and re-run the 64 queries, then deliberately corrupt the mapping by labeling reversed blocks as if they were in original physical order.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Position test</th><th>Paired maximum absolute difference</th><th>Unstructured maximum absolute difference</th></tr></thead>
+<tbody>
+<tr><td>Physical reversal, original logical positions retained</td><td>3.59 × 10⁻¹³</td><td>4.73 × 10⁻¹³</td></tr>
+<tr><td>Physical reversal, incorrectly reassigned positions</td><td>78.7975</td><td>79.6355</td></tr>
+</tbody></table></div>
+<p>Physical reversal is therefore mathematically valid for these masked, position-dependent queries, up to floating-point rounding, but incorrect remapping is not. In a real model, the recipe must bind position-aware transformations such as RoPE and all mask and bias semantics. Reordering stored rows with their positions is not permission to reorder the conversation or forget temporal information. This experiment tests logical-position bias and causal/window masks, not actual rotary embeddings or arbitrary graph retrieval.</p>
+
+<h2>4. Don't recompress the past every time memory grows</h2>
+<p>A dynamic cache maintains a raw tail while tokens arrive; at a 32-token boundary a complete block can be sealed into a fixed packed carrier. The old blocks do not change. Compare two encoders of the same final sequence: the incremental path copies only new rows to the tail and packs newly completed blocks; a deliberately naive reference repacks <em>all</em> complete blocks at every seal. Their final packed byte arrays, including headers and logical base indices, agree exactly.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>4,096 appended tokens</th><th>Incremental</th><th>Repack everything at each seal</th></tr></thead>
+<tbody>
+<tr><td>Blocks encoded</td><td>128</td><td>8,256</td></tr>
+<tr><td>Packed block bytes written (excluding global header)</td><td>181,248</td><td>11,690,496</td></tr>
+<tr><td>Measured single CPU run</td><td>2.03 ms</td><td>93.00 ms</td></tr>
+</tbody></table></div>
+<p>64.5× fewer block writes and about 45.7× less measured encoding time for the incremental sequence in this run. Both encoders reserve capacity for the final frame in advance; the raw tail has at most 7,936 valid bytes (31 rows) before sealing, with buffers for 32 rows. This benchmark tests append/packing and final equality, not an integrated query over a partially filled tail or allocation behavior of a growing GPU cache. A real implementation should temporarily include that tail in the attention reduction, then seal independently under a work grant. The dense bytes used by the correctness oracle do not need to remain in active memory for the direct packed path.</p>
+
+<h2>5. Get past quantization: closed mathematical attention</h2>
+<p>Our second paper discovered an exact separable key model and affine value model on a 128-position synthetic fixture. Here we explicitly supply and serialize a similar known structured operator at 4,096 positions and test a harder <em>ordered</em> attention operation. The reference fixture is deliberately constructed from a matrix of known invariants: eight repeated key phases with shared channel offsets, affine values per channel, plus two exceptional key coordinates and two exceptional value coordinates at specified logical positions. All parameters and exceptions are stored. The reference client independently generates all raw tensors, then checks every value against the frame's mathematical representation.</p>
+<div class="formula">k<sub>t,c</sub> = k<sub>0,c</sub> + a<sub>t mod 8</sub> + e<sub>K</sub>(t,c)<br>v<sub>t,c</sub> = v<sub>0,c</sub> + t·v<sub>1,c</sub> + e<sub>V</sub>(t,c).</div>
+<p>In addition to the query's causal window, the score includes an explicit additive positional term β(t − position), with β zero or 1/512 in this fixture. Even repeated keys no longer necessarily have identical scores. Nevertheless, within a phase the base logits form an arithmetic progression, so the exponential weights form a geometric progression. For each phase, take its newest eligible position L and m eligible positions; let r = exp(−βP) with phase period P. Define:</p>
+<div class="formula">A = Σ<sub>j=0</sub><sup>m−1</sup>r<sup>j</sup> = (1 − r<sup>m</sup>)/(1 − r)<br>J = Σ<sub>j=0</sub><sup>m−1</sup>j r<sup>j</sup> = (rA − m r<sup>m</sup>)/(1 − r).</div>
+<p>When β = 0, use the exact count m and polynomial first moment m(m−1)/2. Otherwise use stable exponential-minus-one arithmetic for the tested positive bias. The phase contributes its weight times A to the denominator and weight times (LA − PJ) to the weighted position sum. Then the affine value numerator reduces to seed times total weight plus slope times total weighted position. Sparse key corrections subtract the old contribution and add the corrected one; sparse value corrections use the appropriate corrected weights. Max-shift scaling keeps the normalization stable. No per-token dense K/V matrix or per-position score vector is materialized by this evaluator. The tested formulas are bounded to declared fixture ranges; other biases, cancellation regimes, arbitrary masks and general RoPE need deliberate analysis or fallback.</p>
+<div class="cols">
+<div class="panel"><h3>Exact storage</h3><strong class="metric">2,361.66:1</strong><p>1,048,576 raw B → 444 B, including 16-byte header, 400 bytes of signed16 seed/phase/channel-slope coefficients and 28 bytes for four explicit exceptions. Effective 0.006774902 bits per original element.</p></div>
+<div class="panel"><h3>Actual arithmetic eliminated</h3><strong class="metric">121.29×</strong><p>115,711 dense eligible-position exponent evaluations versus 954 recipe exponential/exponential-minus-one calls, over the same 64 masked queries.</p></div>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Operator snapshot test</th><th>Dense reference</th><th>Direct operator</th></tr></thead>
+<tbody>
+<tr><td>Recorded CPU latency/query</td><td>107.94 μs</td><td>0.237 μs</td></tr>
+<tr><td>Maximum absolute output difference</td><td>Reference</td><td>2.04 × 10⁻¹⁰</td></tr>
+<tr><td>All serialized K/V elements match</td><td>Raw reference</td><td>Exact, independently checked</td></tr>
+</tbody></table></div>
+<p>The approximate 455× CPU timing ratio on this constructed operator is a <em>fixture-specific reduction in mathematical work</em>, not a performance result on natural model tensors. The operator metadata is parsed once outside the query timing; the dense reference also has its arrays prepared. The closed-form route is substituting a small formula for a highly repetitive known input; it does not discover such a formula for an arbitrary cache. This timing uses median of three batches, each repeating the 64 queries 64 times. The measured dense exponent count is a lower bound on its exp calls because rescaling accumulators can add more. The much smaller ratio on the ordinary packed control is equally central to the architecture. No GPU measurement or model execution claim follows from this test.</p>
+<p>There is a particularly interesting hereditary-scale connection: the earlier native calculator example sums an explicitly supplied affine value formula across H = 2<sup>2<sup>65536</sup></sup> eligible positions without materializing H terms. The present operator test uses finite actual arrays and independently checked output; it is not a physical H-token inference run. A production Numerion implementation should exploit the same compiled recurrence and boundary recipes wherever their assumptions hold.</p>
+
+<h2>6. Operable compressed mathematics for learning or tuning</h2>
+<p>Fine-tuning has a distinct memory and gradient problem. A normal inference cache of a frozen model is not generally a valid differentiable cache across model weight updates. In ordinary full-sequence learning the backward pass must use valid activations under the current parameters, or recompute them. Teacher-guided quantized weights and low-rank adapters are related but separate. For example <a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/1feb87871436031bdc0f2beaa62a049b-Abstract.html">QLoRA</a> trains adapters through a frozen quantized base model. Our test is much smaller and targets attention memory itself.</p>
+<h3>Direct forward and backward on a frozen packed cache</h3>
+<p>Take 64 positions from the paired fixture (two packed blocks) and leave the codes fixed. Apply 64 real-valued key-channel gains α<sub>c</sub>, and two block-local value gains b<sub>g</sub> and shifts z<sub>g</sub>. These 68 continuous parameters are explicit double-precision trainable state, not free packed bits. For the values use fixed-point units divided by 32; logits use the same score scale and position masks. Let a teacher supply the attention result from the original raw K/V. Minimize half the mean squared error between student and teacher outputs, differentiating the packed student while treating its code choices as fixed.</p>
+<div class="formula">K′<sub>t,c</sub> = α<sub>c</sub> k̂<sub>t,c</sub>, &nbsp; V′<sub>t,c</sub> = b<sub>g(t)</sub> v̂<sub>t,c</sub>/32 + z<sub>g(t)</sub>.</div>
+<p>For output gradient g, probability p<sub>t</sub> and softmax output y, the logit adjoint is p<sub>t</sub> gᵀ(V′<sub>t</sub> − y). Compute gᵀV′ using packed indices, the actual row scale and the common offset. Key gain gradients are weighted sums of the packed-index-derived key values multiplied by the query; value gain gradients use weighted packed value dot products; shifts use the weighted sum of g. This is the vector-Jacobian product (VJP) of the actual differentiable adapter, not derivatives of an integer bit-choice search. Updating the discrete codes, training the rest of a transformer, and managing invalidated cache state after a base model update are separate work.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Small tuning experiment</th><th>Measured</th></tr></thead>
+<tbody>
+<tr><td>Raw 64-position frozen base</td><td>16,384 B</td></tr>
+<tr><td>Packed 64-position frozen base frame</td><td>2,848 B</td></tr>
+<tr><td>Continuous parameters / gradient arrays</td><td>68 (544 B each)</td></tr>
+<tr><td>Maximum dense-vs-packed VJP error</td><td>5.34 × 10⁻¹⁶</td></tr>
+<tr><td>Maximum central finite-difference gradient discrepancy</td><td>3.08 × 10⁻¹²</td></tr>
+<tr><td>Resident decoded forward + VJP CPU/query</td><td>5.37 μs</td></tr>
+<tr><td>Direct packed forward + VJP CPU/query</td><td>13.88 μs</td></tr>
+</tbody></table></div>
+<p>The dense reference differentiates separately decoded base entries. Packed and dense forward/VJP agree across the validation queries, and a finite-difference check covers every parameter at a calibration query. The timing excludes teacher target generation and initialization; three 2,048-query batches yield the median. The packed path is about 2.58× slower than dense on this scalar CPU while using 82.62% less base-cache storage. The table counts only the actual packed/raw base and two parameter arrays, not total training memory: query targets, validation best copy, activations, teacher inference and other scratch are additional.</p>
+<figure class="panel">
+<h3>Teacher-guided correction, same frozen codes</h3>
+<div role="img" aria-label="Held-out attention-output MSE before correction 0.0522145, after correction 0.0393197.">
+<div class="bar"><span>Before correction</span><div class="track"><div class="fill warm" style="width:100%"></div></div><span class="val">0.05221</span></div>
+<div class="bar"><span>After correction</span><div class="track"><div class="fill green" style="width:75.3042%"></div></div><span class="val">0.03932</span></div>
+</div>
+<figcaption class="caption">24.70% lower held-out attention-output MSE. The test uses new masked queries on the same frozen toy cache, not unseen model checkpoints, coding pass@1, or full LLM training.</figcaption>
+</figure>
+<p>128 fit queries, 64 validation queries, 64 test queries, independent deterministic seeds. Train with full-batch SGD for at most 40 epochs; choose the best validation candidate including the initial identity adapter. Validation selected epoch 40 (MSE 0.048792 → 0.038878); the held-out test MSE went 0.052214 → 0.039320 in the normalized output units. Exact frozen-code gradient agreement is established; generalization beyond these query distributions is not. A practical future integration must also quantize or account for the correction metadata at deployment and check what happens when model weights change, rather than carrying the old cache forward without justification.</p>
+
+<h2>7. How to choose the most operable representation</h2>
+<p>There is no single strongest codec for every region or every GPU. The resident dense path wins our CPU latency control when memory is plentiful; low-bit direct contraction wins against unnecessarily inflating packed memory but has bit-extraction overhead; a true operator recipe wins spectacularly only on a structure it actually describes. Cold archive compression helps inactive state but cannot be credited with the direct mathematical execution of its decoded recipe.</p>
+<div class="flow">
+<div class="panel"><strong>Active newest tokens</strong><p class="caption">Cheap append and precise raw tail; no rebuilding the past.</p></div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="panel"><strong>Seal and inspect a block</strong><p class="caption">Logical positions, scale, rank, recurrence, predicted access cost and error budget.</p></div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="cols"><div class="panel"><strong>Operable packed or tensor recipe</strong><p class="caption">Local extraction, shared query transforms, sparse correction, direct forward/VJP.</p></div><div class="panel"><strong>Admitted operator recipe</strong><p class="caption">Counts, moments, closed reductions, position-aware corrections.</p></div></div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="panel"><strong>Direct or indexed block execution</strong><p class="caption">Consume what is needed for the current query; refine or return to dense fallback when a premise fails.</p></div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="panel"><strong>Cold inactive state</strong><p class="caption">Existing native byte/recipe, radix and BWT/LZMA2 competition as appropriate. Open only when material becomes active.</p></div>
+</div>
+<p>Colossus should preprocess and choose among quantized, mixed-radix, tensor, lattice, recurrent and operator candidates subject to bounded costs. Guardian should verify exact identities or bounded approximation, scope, position maps, necessary source identity and task validation. Compile invariant mathematical rules and decode/reduction operations ahead of use; keep inexpensive semantic lookup resident. An old proof reused for a new payload still requires the new payload to meet its premises, but no generic theorem should be repeatedly rediscovered at each token.</p>
+<p>The objective has several competing dimensions: complete live resident bytes (including block directory, scales, exception indices and correction state); peak temporary bytes and cache bytes transferred; prefill and decode latency; cost of appending one token and sealing a block; held-out equality/quality; backward work and optimizer storage if applicable. Select on a Pareto basis or an explicit budget, rather than equating credit counts, data bytes and time. An algorithm wins only if its measured behavior fits the user's actual constraints. Training-friendly operators must have well-defined forward and adjoint semantics; discrete code changes need separate training or bounded search policies.</p>
+
+<h2>8. Reproduce and extend</h2>
+<p><a href="examples/kv-operability.c" download>Download kv-operability.c</a> · <a href="examples/kv-operability-results.txt">Native results, including timing</a> · <a href="examples/kv-operability-sanitized-results.txt">Sanitized results</a>.</p>
+<pre><code>cc -O3 -std=c11 -Wall -Wextra -Werror kv-operability.c -lm -o kv-operability
+./kv-operability</code></pre>
+<p>The ordinary native C runtime and libm suffice. Optimized and ASan/UBSan runs passed all comparison assertions and produced byte-identical non-timing result records; leak detection was disabled because the execution host's ptrace restriction conflicts with LeakSanitizer. Timings intentionally differ. The standalone experiment is not a governed production runtime or GPU inference API. It stores logical block bases in a small serialized frame, validates complete block layouts, uses independent dense and gradient checks, and compares recognized mathematical frames in a fixed physical geometry. Existing native calculator recipe and hereditary tests from the previous paper remain separately reproducible.</p>
+<h3>Next implementation and acceptance gates</h3>
+<ol>
+<li><strong>Real tensors.</strong> Feed a known modest model's actual layer/head K/V from both prefill and generation into the research interface. Freeze test sets and measure exact native/quantized/recipe paths against strong packed attention approaches.</li>
+<li><strong>Governed live cache.</strong> Integrate sealed retained regions, bounded frame metadata, full partial-tail queries, causal masks and rotary-position semantics, direct/factored reduction operators, independent oracle and exception/refinement paths in the native engine. Avoid unbounded search on the active token path.</li>
+<li><strong>Actual accelerator.</strong> Wire efficient GPU kernels or fused tile consumption, check actual peak VRAM, transfer volume, batch and context lengths, prefill and decoded tokens per second, quality and long-range recall. Benchmark on the specified inexpensive hardware as well as a matched baseline. Data compression ratio alone does not establish viability.</li>
+<li><strong>Learning path.</strong> Implement efficient compressed forward and VJP kernels for a real training/fine-tuning interface, with gradient checks, activation checkpoint policy, parameter-versioned cache invalidation, optimizer state and independently measured held-out coding tests. Do not treat an inference cache as the complete training problem.</li>
+</ol>
+
+<h2>Context and related research</h2>
+<p><a href="https://huggingface.co/docs/transformers/main/cache_explanation">Hugging Face Transformers: how caching works</a>; <a href="https://proceedings.mlr.press/v235/liu24bz.html">KIVI: asymmetric 2-bit KV quantization</a>; <a href="https://arxiv.org/abs/2401.18079">KVQuant: low-precision cache data and attention kernels</a>; <a href="https://arxiv.org/abs/2405.04532">QServe: quantization and serving system co-design</a>; <a href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/67d57c32e20fd0a7a302cb81d36e40d5-Abstract-Conference.html">FlashAttention: I/O-aware tiled attention</a>; <a href="https://arxiv.org/abs/2405.04434">DeepSeek-V2: multi-head latent attention</a>; <a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/1feb87871436031bdc0f2beaa62a049b-Abstract.html">QLoRA: quantized model fine-tuning</a>. These motivate the distinction between packed storage, direct operation, architectural changes and training; their reported model results are not our measured results or matched comparators.</p>
+<footer>Numerion · <a href="importance-weighted-lattices.html">Paper I: Josh Varn's idea</a> · <a href="kv-mathematical-recipes.html">Paper II: mathematical recipe memory</a> · <a href="working-examples.html#kv-operability-example">Native working examples</a></footer>
+</main>
+</body>
+</html>

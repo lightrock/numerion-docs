@@ -1,0 +1,7 @@
+fixture,raw_bytes,k_frame,v_frame,combined_frame,effective_bits_per_element,savings_percent,k_mode,k_pair,k_period,k_residual,v_mode,v_pair,v_period,v_residual
+paired,32768,5063,5063,10130,4.946289,69.085693,1,1,0,0,1,1,0,0
+unstructured,32768,6693,6693,13390,6.538086,59.136963,1,0,0,0,1,0,0,0
+operator,32768,209,146,359,0.175293,98.904419,4,0,0,1,3,0,1,1
+operator_direct_attention,queries,128,dense_exp_evals,16384,group_exp_evals,1253,max_groups,10,max_abs_output_difference,2.84217094304e-13
+fullrange,32768,16395,16395,32794,16.012695,-0.079346,0,0,0,0,0,0,0,0
+independently_decoded_candidates,448

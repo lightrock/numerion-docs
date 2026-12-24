@@ -46,7 +46,77 @@ footer{margin-top:2.7rem;padding-top:1.1rem;border-top:1px solid var(--rule);col
 <h1>Beyond Quantization: Mathematical Recipe Memory</h1>
 <p class="lead">Don't just store fewer bits for every token. Discover the mathematics of the key–value cache, compile it into reusable recipes, and execute attention against those recipes whenever that is actually cheaper.</p>
 </header>
-<div class="panel"><strong>Research status.</strong> A proposed architecture with worked, independently verified native mathematical examples. The preceding <a href="importance-weighted-lattices.html#lowbit-native-results">low-bit experiment</a> measured 0.605469 bits per cache element on a controlled fixture at reduced recall, plus equal-size teacher-corrected model weights. It is a useful baseline, not the implemented architecture described here. No large-model KV deployment, universal compression ratio, or GPU speedup is claimed.</div>
+<div class="panel"><strong>Research status.</strong> A proposed architecture with independently verified native mathematical examples and a new measured lossless KV-snapshot reference client. The preceding <a href="importance-weighted-lattices.html#lowbit-native-results">low-bit experiment</a> measured 0.605469 bits per cache element on a controlled fixture at reduced recall, plus equal-size teacher-corrected model weights. It is a useful baseline, not the implemented architecture described here. No large-model KV deployment, universal compression ratio, or GPU speedup is claimed.</div>
+
+<section id="kv-compression-scoreboard">
+<h2>Measured KV compression scoreboard</h2>
+<p><strong>New native reference experiment:</strong> four complete cache snapshots, each with 128 positions, 64 key coordinates and 64 value coordinates per position: 16,384 signed-16-bit elements or 32,768 raw bytes. The first two exactly regenerate the paired and unstructured narrow-range cache fixtures from the earlier low-bit note. The third deliberately contains a separable key trajectory, affine value evolution and four sparse exceptions. The fourth uses full-range pseudorandom 16-bit values as an incompressible control. These are controlled synthetic tensors, not pretrained transformer tensors.</p>
+<div class="cols">
+<section class="panel"><h3>Structured recipe, lossless</h3><strong class="metric">91.28:1</strong><p>32,768 → 359 B, or <strong>0.175293 effective bits/element</strong>. Every original key and value is regenerated exactly from the mathematical frame, including exceptions.</p></section>
+<section class="panel"><h3>Same recipe, native cold archive</h3><strong class="metric">337.81:1</strong><p>32,768 → 97 B, or <strong>0.047363 effective bits/element</strong>. The existing native joint codec independently decoded all 359 intermediate recipe bytes. The archive is not the live direct-attention representation.</p></section>
+</div>
+<h3>All four fixtures — complete independent lossless frame sizes</h3>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Snapshot (32,768 B raw)</th><th scope="col">Best unwrapped mathematical frame</th><th scope="col">Lossless ratio (raw : frame)</th><th scope="col">Effective bits/element</th><th scope="col">Bytes saved</th></tr></thead>
+<tbody>
+<tr><td>Paired narrow-range</td><td>10,130 B</td><td>3.23:1</td><td>4.946289</td><td>69.09%</td></tr>
+<tr><td>Unstructured narrow-range</td><td>13,390 B</td><td>2.45:1</td><td>6.538086</td><td>59.14%</td></tr>
+<tr><td>Operator-structured + sparse exceptions</td><td>359 B</td><td>91.28:1</td><td>0.175293</td><td>98.90%</td></tr>
+<tr><td>Full-range noise</td><td>32,794 B (literal with framing)</td><td>≈1:1</td><td>16.012695</td><td>−0.08%</td></tr>
+</tbody></table></div>
+<p>Each recipe pair frame includes two 11-byte matrix headers, all model coefficients, discovered residual alphabets, packed ranks or sparse correction positions and values, padding, and a four-byte length to locate the boundary between matrices. The experiment explicitly uses fixed known 128 × 64 shapes within each frame. Model identity, a general-purpose layer directory, GPU allocation buffers and runtime workspaces are not part of these fixture payloads. On the random control the optimizer chooses literal rows, so a production route should keep raw storage if even the framing cost is undesirable.</p>
+<h3>Compare with existing native compression</h3>
+<p>The ordinary signed-byte representation for the first two narrow-range fixtures is also exact: 16,384 bytes plus any enclosing representation selector. That is a stronger control than assuming that every signed 16-bit element actually needs all 16 bits. We ran the bundled native direct LZMA2 and native BWT + LZMA2 comparators on the 16-bit snapshots, those exact 8-bit snapshots where eligible, and the complete mathematical recipe frames.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Snapshot</th><th scope="col">Native direct on raw16</th><th scope="col">Native BWT + LZMA2 on raw16</th><th scope="col">Best native codec on exact raw8 (if eligible)</th><th scope="col">Native direct on mathematical frame</th></tr></thead>
+<tbody>
+<tr><td>Paired</td><td>12,467 B</td><td>12,179 B</td><td>11,725 B</td><td>10,058 B</td></tr>
+<tr><td>Unstructured</td><td>15,621 B</td><td>13,925 B</td><td>13,392 B</td><td>13,371 B</td></tr>
+<tr><td>Operator-structured</td><td>5,406 B</td><td>4,288 B</td><td>Not eligible</td><td>97 B</td></tr>
+<tr><td>Full-range noise</td><td>32,778 B</td><td>32,780 B</td><td>Not eligible</td><td>32,804 B</td></tr>
+</tbody></table></div>
+<p>These columns are separately measured complete native comparator frames, not a new single selector with free route metadata. A mixed raw/model archive would additionally identify its elected decoding route. If one extra byte selects the route across these candidates, the accounted cold portfolio sizes would be 10,059, 13,372, 98 and 32,769 bytes respectively (raw literal fallback for noise); these are arithmetic cost estimates, not a separately serialized unified selector. The operator fixture improves 97.74% in bytes over the best native raw16 codec (4,288 → 97 B). For the narrow-range unstructured fixture the composed cold route improves only 21 bytes over its strong exact 8-bit/native baseline. The paper's architecture must preserve such negative and marginal results.</p>
+<h3>Visual comparison, operator fixture</h3>
+<div class="panel">
+<p><strong>Raw signed16:</strong> 32,768 B</p>
+<div style="background:#e7dfce;height:13px;border-radius:2px"><div style="background:#9e947f;width:100%;height:100%;border-radius:2px"></div></div>
+<p><strong>Native BWT + LZMA2:</strong> 4,288 B — 7.64:1</p>
+<div style="background:#e7dfce;height:13px;border-radius:2px"><div style="background:#315363;width:13.0859%;height:100%;border-radius:2px"></div></div>
+<p><strong>Mathematical recipe:</strong> 359 B — 91.28:1</p>
+<div style="background:#e7dfce;height:13px;border-radius:2px"><div style="background:#466f59;width:1.0956%;height:100%;min-width:2px;border-radius:2px"></div></div>
+<p><strong>Cold native wrap:</strong> 97 B — 337.81:1</p>
+<div style="background:#e7dfce;height:13px;border-radius:2px"><div style="background:#466f59;width:.296%;height:100%;min-width:2px;border-radius:2px"></div></div>
+<p class="caption">Bars show complete byte counts relative to the 32,768-byte raw reference; labels retain the exact sizes. Small bars have a two-pixel visual minimum.</p>
+</div>
+
+<h3>What changed mathematically?</h3>
+<p>The independent bounded C reference tries a direct residual, paired-coordinate lifting, a periodic seed with optional affine per-cycle evolution, and a separable row-plus-column tensor model. For each it compares exact sparse corrections against a mixed-radix residual frame whose per-column digit alphabets are discovered from observed minimum and maximum residuals. Every candidate is decoded independently, and only a strictly smaller complete frame replaces the incumbent. The 448 completed model/residual candidates all round-trip. The paired cache chooses the pair difference + mixed radix; unstructured narrow values choose direct mixed radix; full-range noise keeps literal storage.</p>
+<p>In the engineered operator case the keys select an additive row/column representation with two sparse exceptions (209 bytes), and the values select period-one affine evolution with two sparse exceptions (146 bytes). Four bytes join these independently decodable matrices, producing 359 bytes. Both tensor factors and exception locations/numbers are stored, not inferred for free. The first two fixtures share the exact generation seeds and shapes of the earlier low-bit experiment, but these lossless methods do not impose approximate sign tying.</p>
+<p>The actual existing native <code>compression.recipe.optimize</code> call on the complete 359-byte operator frame, with a 100-million-credit request grant and bounded candidates, selected a 97-byte native direct frame. Its independent native decode returned equality 1. The reported search work was 91,806,254 credits; direct native LZMA2 separately produced the same 97 bytes. That is evidence to prefer the already-known direct cold route for this particular frame rather than repeating that discretionary search. Work credits are not time or tokens.</p>
+
+<h3>Can we execute attention without inflating the 359-byte frame?</h3>
+<p>Yes, for the admitted operator representation in this controlled test. The reference client directly reads the actual row/column factors, affine parameters and sparse corrections from the selected frames. For a query it calculates scores from shared dot products with the row and column factors, patches exceptional keys, groups identical integer scores, and accumulates the group count and first position moment. The affine value output is formed from the weighted count, weighted position sum and sparse value corrections, without first reconstructing the complete matrices in this evaluation path.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">128 query trials (full mask)</th><th scope="col">Dense independent oracle</th><th scope="col">Direct recipe attention</th></tr></thead>
+<tbody>
+<tr><td>Exponent evaluations</td><td>16,384</td><td>1,253 (13.08× fewer)</td></tr>
+<tr><td>Maximum score groups per query</td><td>128 individually visited positions</td><td>10</td></tr>
+<tr><td>Integer query/key scores</td><td>Independent dot products</td><td>Exactly equal at every position</td></tr>
+<tr><td>Maximum absolute softmax-output difference</td><td>Reference</td><td>2.84 × 10<sup>−13</sup></td></tr>
+</tbody></table></div>
+<p>The softmax uses a declared fixed score scale of 1/64 in both double-precision paths. This measures equivalent reference arithmetic up to rounding and counts exponent evaluations, not wall-clock speedup; scanning positions and grouping scores remain part of the recipe path. The benchmark has a full mask and no RoPE/positional bias. Runtime working bytes and GPU deployment have not been measured. The 97-byte cold frame must first be opened into its 359-byte mathematical representation; do not claim direct attention on the 97 cold bytes, or direct packed execution on the narrow-range mixed-radix controls.</p>
+
+<h3>Lossless versus the earlier lossy low-bit result</h3>
+<p>The prior paired cache achieved a 1,240-byte frame (0.605469 bits/element, 96.22% reduction, 88.28% recall versus 96.09% for the reference). The exact paired snapshot above is 10,130 bytes: it preserves every fixed-point key and value, so dense attention after decoding uses the identical tensors. The much lower 0.175293-bit exact result is on a different deliberately structured fixture, not a like-for-like victory over the paired lossy candidate or the reported external 0.72-bit result. A meaningful next benchmark needs actual pretrained-model cache tensors held out from discovery and quality validation, strong conventional quantizers, and total measured inference memory and throughput.</p>
+
+<h3>Reproduce the measurements</h3>
+<p><a href="examples/kv-recipe-scoreboard.c" download>Native reference client</a> · <a href="examples/kv-recipe-scoreboard-results.txt">Complete native measurements</a> · <a href="examples/kv-recipe-native-codecs.txt">Native LZMA2/BWT comparison</a> · <a href="examples/kv-recipe-fixtures-sha256.txt">Fixture and frame SHA-256 hashes</a>. The standalone reference is C11 with ordinary libm for the attention check.</p>
+<pre><code>cc -O3 -std=c11 -Wall -Wextra -Werror kv-recipe-scoreboard.c -lm -o kv-recipe-scoreboard
+mkdir -p kv-fixtures
+./kv-recipe-scoreboard kv-fixtures</code></pre>
+<p>With a native Numerion checkout and existing reference comparator, run <code>build/joint-codec/compare-native kv-fixtures/*.bin</code> from the appropriate path. The comparator uses native level 6, dictionary 65,536, independently deserializes each resulting frame, and checks the full decoded byte input. The <a href="examples/kv-recipe-native-joint.calc.txt" download>calculator script</a> directly replays the 359-byte operator recipe through the already-shipped joint optimizer; see <a href="examples/kv-recipe-native-joint-output.txt">the recorded final result and receipt</a>. The calculator request grant was 100,000,000 credits and 268,435,456 bytes RAM.</p>
+<p>Native optimized and AddressSanitizer/UndefinedBehaviorSanitizer checks emitted identical results; leak detection disabled for the host's ptrace constraint. All four paired matrix frames and all 448 individual candidates were independently decoded and verified, and the native codec checks independently recovered every byte of the original or intermediate file. This is a finite reference client with fixed test geometry and an existing-codec comparison; no new production engine selector, full-model port or SLA is claimed.</p>
+</section>
 
 <h2>The problem is representation, not just precision</h2>
 <p>Conventional KV quantization asks how many bits are necessary to represent each stored key or value number. Numerion asks a larger question: can a shared mathematical expression describe a group of numbers, their evolution, and the operations consumers need, without storing or reconstructing every number independently?</p>

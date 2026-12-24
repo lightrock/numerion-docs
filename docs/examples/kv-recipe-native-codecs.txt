@@ -1,0 +1,12 @@
+file | original | direct native LZMA2 | native BWT + LZMA2
+paired-raw.bin | 32768 | 12467 | 12179
+paired-narrow8.bin | 16384 | 12805 | 11725
+paired-recipe.bin | 10130 | 10058 | 10090
+unstructured-raw.bin | 32768 | 15621 | 13925
+unstructured-narrow8.bin | 16384 | 13397 | 13392
+unstructured-recipe.bin | 13390 | 13371 | 13401
+operator-raw.bin | 32768 | 5406 | 4288
+operator-recipe.bin | 359 | 97 | 127
+fullrange-raw.bin | 32768 | 32778 | 32780
+fullrange-recipe.bin | 32794 | 32804 | 32806
+PASS: all complete frames independently decoded and compared

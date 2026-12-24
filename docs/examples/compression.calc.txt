@@ -1,0 +1,10 @@
+raw = vector.concat(vector.of_four(11,14,17,20),vector.of_four(23,26,29,32))
+answer = compression.recipe.optimize(raw,vector.of_five(4,3,6,65536,127),0)
+:receipt
+record.field(answer,0)
+record.field(answer,1)
+frame = record.field(answer,2)
+compression.recipe.optimized_model(frame)
+compression.recipe.decode_optimized(frame)
+matrix.equal(matrix.from_vector(1,8,raw),matrix.from_vector(1,8,compression.recipe.decode_optimized(frame)))
+:quit

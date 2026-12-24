@@ -44,6 +44,7 @@
       <a href="#math2">Structure-aware computing</a>
       <a href="#capabilities">Mathematical areas</a>
       <a href="#examples">Exact examples</a>
+      <a href="working-examples.html">Runnable examples &amp; downloads</a>
       <a href="#architecture">How it works</a>
       <a href="#using">Using the engine</a>
       <a href="native-work.html">Files, cryptography &amp; governed work</a>
@@ -91,6 +92,7 @@
 
   <section id="examples">
     <h2>Examples</h2>
+    <p>For tested, copyable calculator scripts and native clients, see the <a href="working-examples.html"><strong>working examples cookbook</strong></a>: verified release recipes, differential tower closure, persistent semantic proof reuse, Ramanujan and joint certified summation, hereditary square-root certificates and periodic cellular automata.</p>
     <h3>Observe arithmetic at hereditary tower heights</h3>
     <p>With T = 2<sup>2<sup>65536</sup></sup>, R = 2<sup>T</sup> and S = 2<sup>R</sup>, this native example uses structured tower specifications and an admitted power expression observed modulo a word.</p>
     <pre><code>T=2^(2^65536)
@@ -211,8 +213,17 @@ data + 1
     <p>Use a configured store for file-backed snapshots, or RAM for smaller imports. The output window has an explicit offset and byte count and never overwrites an existing destination. Preserve the original byte count for exact file round trips; the mathematical integer alone does not distinguish high-order zero octets. These are explicit local I/O statements, not implicit filesystem access from nested math expressions.</p>
     <p><a href="native-work.html#file-integers">Detailed file-integer reference, including a byte-exact RAM/file-backed example and refusal behavior.</a></p>
     <h3 id="native-compression">Native lossless compression</h3>
-    <p>Numerion includes native LZMA2, the reversible Burrows–Wheeler transform (BWT), record and bit-plane filtering, radix packing, and automatic complete-frame layout and segment competition. Its separately callable calculator byte portfolio also explores mathematical models and residual encodings. The native C interfaces can compose BWT and LZMA2 directly; the calculator portfolio does not yet automatically compete every native LZMA2 route.</p>
+    <p>Numerion includes native LZMA2, the reversible Burrows–Wheeler transform (BWT), record and bit-plane filtering, radix packing, and automatic complete-frame layout and segment competition. Its separately callable calculator byte portfolio competes mathematical models, residuals, native LZMA2/BWT routes, wrapped and segmented frames under explicit bounded policies. The native C interfaces can also compose BWT and LZMA2 directly; not every native backend is represented in one unified selector.</p>
     <p>Compare complete byte counts, including required metadata, and verify by independently decoding every source byte. Direct native LZMA2, supported filtered routes, and raw fallback are the first baselines; external compressors are optional comparative benchmarks. Different mathematical structure favors different encodings. <a href="demos/evidence.html#native-codec-comparison">Matched native codec comparison</a>.</p>
+    <p>The new finite-budget search preserves the best complete verified frame rather than discarding it on an exhausted optional trial. The 512-byte structured telemetry fixture returns 23 bytes in 1,278,009 solve credits (plus independent replay). Real C header and pseudorandom controls return 374 and 516 bytes respectively, so the ratio is not a universal claim. <a href="working-examples.html#compression">Parameters, runnable calculator example and actual file round trip</a>.</p>
+    <pre><code>raw = vector.concat(vector.of_four(11,14,17,20),vector.of_four(23,26,29,32))
+answer = compression.recipe.optimize(raw,vector.of_five(4,3,6,65536,127),0)
+frame = record.field(answer,2)
+compression.recipe.decode_optimized(frame)</code></pre>
+    <h3 id="verified-recipes">Release-verified mathematical recipes and bounded discovery</h3>
+    <p>135 native recipe carriers ship admitted and independently audited. Exact alpha-matching requests avoid arithmetic replay; a warm equivalent cosine primitive took 70 credits. Source rows that do not pass admission remain candidates; new substitutions and cold external proof archives require the applicable verification. Automatic finite differential-span solution, prepared semantic indices, cost-based route choice and optional persistent archives are exposed through the native C APIs. <a href="working-examples.html#verified-kb">Working integration client and source acquisition</a> · <a href="working-examples.html#persistent-reuse">cross-process proof reuse</a>.</p>
+    <h3 id="certified-summation">Certified analysis and hereditary observations</h3>
+    <p><a href="working-examples.html#summation">Gosper and Abramov antidifferences, parameterized and joint summation, guarded equivalence and optional weaker certified bounds</a>; <a href="working-examples.html#ramanujan">Ramanujan inverse-pi recurrence, Euler products and retained tail certificates</a>; <a href="working-examples.html#hereditary">hereditary square-root series certificates, periodic 51-cell Rule 30, exact probability, sparse calculus, matrix solve and tensor Hessian-vector observations</a>. Each example identifies its verifier or independent exact check and its remaining scope.</p>
     <h3>Native dependencies and experimental post-quantum research</h3>
     <p>The native mathematical and cryptographic providers are self-contained C using normal compiler and operating-system facilities. The audited Linux calculator and native crypto test program link only platform runtimes. OpenSSL, FLINT and other independent reference tools are test or benchmark peers, not production dependencies. The separate native Lempel–Ziv–Markov chain algorithm 2 (LZMA2) codec is compiled by default from a bundled C software development kit (SDK), with governed encode and decode. It is not an external compressor process or an arithmetic dependency.</p>
     <p>Experimental native implementations cover the three ML-KEM parameter sets, three pure ML-DSA parameter sets, and all twelve pure SHAKE- and SHA2-family SLH-DSA parameter sets from <a href="https://csrc.nist.gov/pubs/fips/203/final">FIPS 203</a>, <a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204</a> and <a href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205</a>. Independent test-only interoperability was checked. Prehash profiles, complete errata review, formal side-channel/fault review and standards validation are separate work.</p>

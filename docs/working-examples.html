@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Runnable native Numerion examples: budget-aware lossless compression, verified knowledge, differential towers, certified summation, Ramanujan identities and hereditary scale.">
+<title>Numerion · Working examples</title>
+<style>
+:root{color-scheme:light;--ink:#292722;--muted:#5e574d;--accent:#315363;--rule:#d5cbb8;--paper:#f4efe3;--panel:#fdfaf3;--rust:#9b502f}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}main{max-width:64rem;margin:auto;padding:clamp(1.2rem,5vw,3.5rem)}
+h1,h2,h3{font-family:Georgia,"Palatino Linotype",Palatino,serif;line-height:1.2;letter-spacing:-.025em;font-weight:600}h1{font-size:clamp(2.6rem,7vw,4rem);margin:0;font-weight:500}h2{font-size:1.8rem;margin:2.5rem 0 .7rem}h3{font-size:1.2rem;margin:1.35rem 0 .4rem}
+p{max-width:84ch;margin:.5rem 0 1rem}a{color:var(--accent);text-underline-offset:.2em}nav{display:flex;flex-wrap:wrap;gap:.6rem 1.3rem;padding:.8rem 0;border-bottom:1px solid var(--rule)}
+.lead{color:var(--muted);font-size:1.25rem;max-width:62ch}.eyebrow{color:var(--rust);font-weight:650;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem}
+pre{background:var(--panel);border:1px solid var(--rule);border-radius:.35rem;padding:1rem;overflow-x:auto;line-height:1.5;white-space:pre;tab-size:4}code{font-size:.89em;overflow-wrap:anywhere}pre code{overflow-wrap:normal}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}th,td{vertical-align:top;padding:.6rem .5rem;border-bottom:1px solid var(--rule)}th{font-weight:650}caption{text-align:left;font-weight:600;margin-bottom:.45rem}.table-scroll{overflow-x:auto}.scope{background:var(--panel);border-left:3px solid var(--rust);padding:.75rem 1rem;color:var(--muted)}.downloads{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center}.download{padding:.45rem .75rem;border:1px solid var(--rule);border-radius:.25rem;background:var(--panel);font-weight:600}
+footer{color:var(--muted);margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.9rem}
+</style>
+</head>
+<body><main>
+<header>
+<p class="eyebrow">Native calculator &amp; C integration</p>
+<h1>Working examples</h1>
+<p class="lead">Run real Numerion calculations, discover verified mathematical recipes, compress a file, and carry exact mathematics across sessions. Every downloadable example on this page was exercised against the native engine.</p>
+<nav aria-label="Documentation"><a href="index.html">Home</a><a href="reference.html">Technical reference</a><a href="extreme.html">Hereditary scale</a><a href="demos/index.html">Interactive demonstrations</a></nav>
+<nav aria-label="Example sections"><a href="#start">Run examples</a><a href="#compression">Lossless compression</a><a href="#recipe-discovery">Recipe discovery</a><a href="#verified-kb">Verified knowledge &amp; integration</a><a href="#persistent-reuse">Persistent reuse</a><a href="#summation">Summation</a><a href="#ramanujan">Ramanujan</a><a href="#hereditary">Hereditary applications</a><a href="#acceptance">Acceptance &amp; limits</a></nav>
+</header>
+
+<section id="start">
+<h2>1. Run the examples</h2>
+<p>Use the native Numerion source distribution at checkpoint <code>acec7bf</code> or a compatible later revision. From its repository root, on a supported Linux shell with C development tools:</p>
+<pre><code>bash tools/build-native-calculator.sh
+CALC=build/native-calculator/numerion-calculator
+"$CALC" --work 1000000000 --ram 268435456 --depth 512</code></pre>
+<p>Paste the calculator statements below one at a time, or save the downloadable <code>.calc.txt</code> files to a local directory and pass them to the calculator. For example, after saving <code>compression.calc.txt</code> in the current directory:</p>
+<pre><code>"$CALC" --work 1000000000 --ram 268435456 --depth 512 --display-work 3000000 &lt; compression.calc.txt</code></pre>
+<p>Assignments retain typed Values; <code>record.field(value,index)</code> and <code>vector.entry(vector,index)</code> use zero-based indices. A verifier returns <code>1</code> if the supplied certificate is valid, <code>0</code> if it does not establish the requested claim. <code>number.rational_compare(a,b)</code> returns −1, 0 or 1. An object too large to print can remain a usable retained value. A refusal is not an approximate answer.</p>
+<p><strong>Budget controls:</strong> <code>--work</code> gives the entire calculator process a finite computational-credit allowance, including setup, observations and display; it is not reset at every line. <code>--ram</code> is a byte bound, <code>--depth</code> limits recursive frames, and <code>--display-work</code> bounds rendering. <code>:receipt</code> reports the preceding calculation's engine work (not AI tokens or wall-clock seconds). Start a new session to change the grant. The C API allows an explicit per-demand total grant.</p>
+<p class="scope">Browser demonstrations visualize recorded evidence. These scripts run in the real native calculator, not in a browser calculator emulator. The separate C examples demonstrate APIs not exposed as terminal commands in this checkpoint.</p>
+</section>
+
+<section id="compression">
+<h2>2. Lossless mathematical compression</h2>
+<p>Numerion competes complete encoded frames, not merely model coefficients. A mathematical model may predict most bytes; residuals correct every mismatch. Native LZMA2, BWT compositions, radix and residual encoders, segmentation, and a literal fallback provide additional alternatives. Under a finite grant, the search retains a verified incumbent instead of spending its entire budget on increasingly expensive trials.</p>
+<h3>Calculator example: compress and restore a vector of bytes</h3>
+<p class="downloads"><a class="download" download href="examples/compression.calc.txt">Download runnable script</a></p>
+<pre><code>raw = vector.concat(vector.of_four(11,14,17,20),vector.of_four(23,26,29,32))
+answer = compression.recipe.optimize(raw,vector.of_five(4,3,6,65536,127),0)
+:receipt
+record.field(answer,0)
+record.field(answer,1)
+frame = record.field(answer,2)
+compression.recipe.optimized_model(frame)
+compression.recipe.decode_optimized(frame)
+matrix.equal(matrix.from_vector(1,8,raw),matrix.from_vector(1,8,compression.recipe.decode_optimized(frame)))</code></pre>
+<p>Recorded output (excluding the variable assignments): mode <code>3</code>, length <code>10</code>, a modular Newton model, the original vector, and equality <code>1</code>. This intentionally tiny example grows from eight to ten bytes because metadata counts. It demonstrates the interface, not a compression ratio.</p>
+<h3>Parameters and results</h3>
+<p><code>compression.recipe.optimize(source_byte_vector,limits,candidate_list)</code> takes exact unsigned byte values (0–255). The five limit entries are:</p>
+<div class="table-scroll"><table><thead><tr><th>Index</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td>0</td><td>Maximum motif period (physical cap 128)</td><td>4</td></tr>
+<tr><td>1</td><td>Maximum modular Newton difference degree (cap 16)</td><td>3</td></tr>
+<tr><td>2</td><td>Native LZMA2 level (0–9)</td><td>6</td></tr>
+<tr><td>3</td><td>Native dictionary bound in bytes (4,096–1,048,576 when native LZMA2 is enabled)</td><td>65536</td></tr>
+<tr><td>4</td><td>Bit mask of optional candidate routes</td><td>127</td></tr>
+</tbody></table></div>
+<p>Mask bits: <code>1</code> native LZMA2, <code>2</code> BWT plus native LZMA2, <code>4</code> native wrapping, <code>8</code> history-based prediction, <code>16</code> exact mathematical archive hypotheses, <code>32</code> segmented frames, <code>64</code> interleaved Newton models. Bits 2 and 4 require bit 1. Raw fallback and the ordinary bounded motif/finite-difference search are always considered. Use <code>127</code> for the full supported portfolio, <code>1</code> with period/degree zero for the direct-oriented baseline. Pass <code>0</code> as the candidate list to ask for automatic discovery without supplied models.</p>
+<p>The result is <code>triple(mode, complete_frame_byte_count, frame_vector)</code>. Modes: 0 raw, 1 direct native, 2 BWT, 3 mathematical model, 4 wrapped, 5 segmented. <code>compression.recipe.decode_optimized(frame_vector)</code> reconstructs the bytes independently. <code>compression.recipe.optimized_model(frame_vector)</code> validates the frame and exposes its retained model description when present (otherwise 0); it is not an estimate of compression quality.</p>
+
+<h3 id="file-roundtrip">Actual file → 23-byte frame → actual file</h3>
+<p class="downloads"><a class="download" download href="examples/compression-roundtrip.sh">Download POSIX file round-trip example</a></p>
+<p>Generate the same 512-byte synthetic telemetry fixture (an affine byte pattern with sparse corrections every 97 positions), then use the script. It converts binary bytes into a calculator vector, writes the actual encoded frame, starts a <em>new</em> calculator process using only that frame, writes the decoded bytes, and runs <code>cmp</code>. The output directory must not exist.</p>
+<pre><code>LC_ALL=C awk 'BEGIN {for(i=0;i&lt;512;i++)printf "%c",(3*i+11+(i%97==0?37:0))%256}' &gt; telemetry.bin
+WORK_CREDITS=1000000000 sh compression-roundtrip.sh "$CALC" telemetry.bin telemetry-result
+cmp telemetry.bin telemetry-result/restored.bin
+wc -c telemetry.bin telemetry-result/frame.njr telemetry-result/restored.bin</code></pre>
+<p>Verified sizes: <strong>512, 23, 512 bytes</strong>. The complete frame itself is only 23 physical bytes, including model and correction metadata. Log and restored-file sizes are not part of the compressed frame. Use an existing 1–512-byte file instead of the fixture to experiment. This bounded educational shell bridge is not a streaming arbitrary-size file compressor; it refuses larger files and existing output directories. For general native file/integer I/O see <a href="native-work.html#file-integers">file snapshots and explicit byte windows</a>.</p>
+<div class="table-scroll"><table><caption>Matched native acceptance · complete frames (512-byte input; 4B grant)</caption><thead><tr><th>Source</th><th>Direct-oriented frame</th><th>Portfolio frame</th><th>Portfolio solve credits</th></tr></thead><tbody>
+<tr><td>Structured synthetic telemetry</td><td>272 B</td><td><strong>23 B</strong></td><td>1,278,009</td></tr>
+<tr><td>Real C header prefix</td><td>374 B</td><td>374 B</td><td>262,806,760</td></tr>
+<tr><td>Pseudorandom control</td><td>516 B</td><td>516 B</td><td>185,446,353</td></tr>
+</tbody></table></div>
+<p>The telemetry frame is 95.51% smaller than input; an independent check cost 600,252 more credits. The same 23-byte result and 1,278,009 solve credits were recorded under a 180M grant. Previously full portfolio searches exhausted even 4B credits without a returned frame; the improvement is in bounded search and verified incumbent retention. The real header and opaque control illustrate why no universal compression ratio is claimed. Compare within the same fixture/grants; the CLI receipt can differ from the native harness due to expression and display costs.</p>
+<p class="scope">Only a bounded set of supported native and mathematical candidates competes. The smallest verified frame found is not a proof of globally optimal compression. A grant too small for even a checked fallback can still refuse. Unbounded research runs retain a more exhaustive search policy. See <a href="demos/evidence.html#native-codec-comparison">historical native codec evidence</a> and <a href="demos/evidence.html#precompiled-kb-acceptance">the newer acceptance results</a>.</p>
+</section>
+
+<section id="recipe-discovery">
+<h2>3. Discover, retain and compress mathematical recipes</h2>
+<p class="downloads"><a class="download" download href="examples/recipe-discovery.calc.txt">Download runnable Catalan example</a></p>
+<p>Give Numerion sixteen exact coefficients. The model is a mathematical Value, not just a compressed byte string.</p>
+<pre><code>samples = vector.concat(vector.concat(vector.of_four(1,1,2,5),vector.of_four(14,42,132,429)),vector.concat(vector.of_four(1430,4862,16796,58786),vector.of_four(208012,742900,2674440,9694845)))
+model = discovery.math_recipe_discover(samples,vector.of_four(0,0,2,2))
+discovery.math_recipe_at(model,15,0)
+discovery.math_recipe_at(model,16,1)
+frame = compression.mathematical_sequence_encode(samples,vector.of_four(2,2,0,0))
+record.field(frame,1)
+compression.verify_mathematical_sequence(record.field(frame,2),samples)</code></pre>
+<p>Outputs: <code>9694845</code> (last supplied value), <code>35357670</code> (formal continuation), <code>18</code> bytes, and verification <code>1</code>. The full script compares raw (64 bytes), implicit algebraic (22 bytes), and a current compact gamma-ratio frame (18 bytes). Historical 20-byte holonomic results remain distinct measurements. The four caps limit recurrence order/degree and implicit algebraic x/y degree. The explicit continuation flag <code>1</code> permits extrapolation from the admitted formal model; a finite sample by itself does not prove an unknown source continues that way.</p>
+</section>
+
+<section id="verified-kb">
+<h2>4. Verified knowledge and automatic differential tower closure</h2>
+<p>When the engine ships a mathematical recipe, it is admitted during release preparation and independently audited against its actual expression key. The immutable distribution has 135 verified native recipe carriers occupying 1,161,112 packed bytes. A normal exact match does not compile or replay the proof again. Out of 262 candidate rows, 127 did not meet the bounded release-admission policy and remain acquisition candidates, not trusted proofs.</p>
+<div class="table-scroll"><table><caption>Measured native requests in one owner</caption><thead><tr><th>Actual mathematical demand</th><th>Route</th><th>Total work</th></tr></thead><tbody>
+<tr><td>integral(cos(x),x)</td><td>First compiled materialization; 26 lookup credits, zero replay</td><td>41,413</td></tr>
+<tr><td>integral(cos(z),z)</td><td>Warm alpha-renamed compiled reuse; zero replay</td><td><strong>70</strong></td></tr>
+<tr><td>integral(1/(1+x**4),x)</td><td>Compiled primitive</td><td>79,441</td></tr>
+<tr><td>integral(exp(2*x)*cos(3*x),x)</td><td>Novel finite derivative-span solve + verification</td><td>728,792</td></tr>
+<tr><td>integral(exp(3*x)*sin(7*x),x)</td><td>Novel finite derivative-span solve + verification</td><td>728,864</td></tr>
+</tbody></table></div>
+<p>A name change of the integration variable is allowed only when exact matching preserves all other variables. The native materialized carrier is cached within the owner (bounded cache), not recomputed on every use. When it is not already an admitted exact match, Numerion inspects the actual demand, including sparse structure and denominator/function families, quotes eligible routes, and selects among native discovery, resident proof reuse and explicitly supplied-source lookup. Cost estimates are advisory, not reservations.</p>
+<p>For example, differentiating the two functions e<sup>2x</sup>cos(3x) and e<sup>2x</sup>sin(3x) stays within their two-dimensional rational span. Solving the resulting exact linear system gives e<sup>2x</sup>(2cos(3x)+3sin(3x))/13, a primitive of the first. The native solver follows the actual chain rule rather than requiring a coded function for this specific example. This bounded closure handles up to eight monomials; it is not a complete Risch decision procedure or a global branch theorem.</p>
+<h3>Working native C client (no runtime database required)</h3>
+<p class="downloads"><a class="download" download href="examples/knowledge-demo.c">Download knowledge-demo.c</a></p>
+<p>The calculator's ordinary expression parser does not yet expose <code>integral(cos(x),x)</code> as a top-level terminal command. The resolver accepts that expression string through the public native <code>g_knowledge_math_resolve_expression</code> API. The downloadable C client makes the requests in sequence, prints the actual verification/reuse receipts, exercises an inspect-only plan, and releases all handles.</p>
+<p>For this example and the next C example, place both downloaded C files in the Numerion source root. The core-only build below is sufficient for mathematical knowledge; it does not build the optional byte codec.</p>
+<pre><code>mkdir -p build/docs-example
+cc -std=c11 -O0 -g0 -Ic -DNUMERION_CALC_PROVENANCE -c c/spatial.c -o build/docs-example/spatial.o
+cc -std=c11 -O0 -Ic -DNUMERION_CALC_PROVENANCE knowledge-demo.c build/docs-example/spatial.o c/knowledge_corpus_index.c c/crypto_native.c c/governor.c c/factored_period.c -pthread -o build/docs-example/knowledge-demo
+build/docs-example/knowledge-demo</code></pre>
+<p>Expected: <code>found=1 verified=1</code> for all five demands; method 5 denotes a shipped compiled recipe, method 6 the new finite derivative-span route. The first two show <code>source_replay=0</code>. For a fresh native discovery, the independent arithmetic verification is part of overall native route work, not the external-source replay column. Actual receipts take precedence over the illustrative human-readable antiderivative above.</p>
+
+<h3 id="on-demand-acquisition">Explicit local-source acquisition and semantic indexing</h3>
+<p>The same client accepts a supported local corpus file, prepares a sorted ready-RAM index, opens that image once, then requests a previously unseen chain-rule specialization.</p>
+<pre><code>build/docs-example/knowledge-demo data/external/fungrim/elementary-v2.jsonl</code></pre>
+<p>Recorded: nine rows and a 376-byte index; <code>integral(3*x**2*cos(x**3),x)</code> returns <code>found=1 verified=1 reused=0</code>, with 243 index credits and roughly 972k source verification credits. The applicable elementary primitive is sin(x<sup>3</sup>). This genuinely new binding still requires verification.</p>
+<p>For a custom supported JSONL adapter, the native interfaces are <code>g_knowledge_corpus_index_build</code>, <code>g_knowledge_semantic_build</code>, <code>g_knowledge_semantic_open</code> and the governed resolver. Local bytes and locator storage are caller-owned; a portable image can be stored or mapped and reopened with its matching source documents. SHA-256 source identities provide attribution and version matching, not mathematical proof. A separate sample importer <code>g_knowledge_import_samples</code> supports bounded integer sequence b-file, CSV and Mathematica-list sample syntax; it does not execute foreign code. There is no implicit HTTP scraping or arbitrary database interpreter. The native integration adapters handle supported elementary expression syntax and preserve original domain conditions; unsupported or unproved rows must not become trusted facts.</p>
+<h3 id="native-interchange">Native mathematical interchange (NMI1)</h3>
+<p>The same C example imports a CSV sample sequence as ordinary retained Values, hashes the exact source and statement locator, and submits a native discovery record with caller-owned operand slots. Its schematic format is <code>NMI1 D DOCUMENT_SHA256 STATEMENT_SHA256 discovery.math_recipe_discover 0 1</code>. Both digests must be 64 hexadecimal digits. A <code>D</code> record requests a bounded compiled discovery route; <code>C</code> describes a verifier claim. Slot indices are zero-based into the supplied Values, never raw handles from another owner. Use <code>g_knowledge_interchange_import</code> with <code>G_KNOWLEDGE_INTERCHANGE_VERIFY</code> for immediate independent admission, and <code>g_knowledge_interchange_export</code> to return a canonical claim record and owning operand slots for durable Value transport.</p>
+<p>The demonstrated NMI1 round trip prints <code>status=0 verified=1 exported_slots=3</code>. Export does not confer mathematical authority on another process, and no source text is executed. A local user can transform a supported foreign data format into these slots and then request verification on demand rather than building an entire foreign evaluator into Numerion.</p>
+<p class="scope">A separately recorded 260-row pinned semantic index occupied 8,504 bytes; exact lookup was about 68 credits. The 1.16 MB compiled bank contains admitted native proof carriers rather than a giant runtime text index. The 135-carrier release audit is done outside the request path. Newly acquired, differently specialized or untrusted external proof records must still pass the applicable verifier.</p>
+</section>
+
+<section id="persistent-reuse">
+<h2>5. Learn once, reuse across processes</h2>
+<p class="downloads"><a class="download" download href="examples/persistent-reuse.c">Download persistent-reuse.c</a></p>
+<p>Caller-authorized archives hold discovered mathematical witnesses. A separate prepared lookup index nominates the correct archive record, and a measured economics bank helps choose among native discovery, live reuse, supplied verified claims and cold archive reuse. The resolver checks the actual expression and allows one total grant for preprocessing, index access, candidate routes and optional saving. Cold records are independently replayed before admission; only the trusted linked release table has the no-replay privilege.</p>
+<p>This example discovers the infinite sum of the <em>pointwise difference</em> 1/(n+k+7) − 1/(n+k+8), which is 1/(n+7) for nonnegative n. It saves the proof and the exact-key locator, exits, then opens a new process with the ingredients permuted. The final independent check specializes the retained parameter to S = 2<sup>2<sup>2<sup>2<sup>65536</sup></sup></sup></sup> without iterating over S.</p>
+<pre><code>cc -std=c11 -O0 -Ic -DNUMERION_CALC_PROVENANCE persistent-reuse.c build/docs-example/spatial.o c/knowledge_corpus_index.c c/crypto_native.c c/governor.c c/factored_period.c -pthread -o build/docs-example/persistent-reuse
+mkdir proof-example-store
+build/docs-example/persistent-reuse learn proof-example-store
+build/docs-example/persistent-reuse reuse proof-example-store</code></pre>
+<p>Expected: learning selects native route 0, returns verified and saved; reopening selects cold route 3, returns verified and checks the exact same result at S. The example writes a 48-byte locator, a 328-byte economics image, and the separate durable proof record. It requires a fresh directory for learning; it will not overwrite the demonstration image files.</p>
+<div class="table-scroll"><table><caption>Native acceptance for the same parameterized family</caption><thead><tr><th>Operation</th><th>Work credits</th></tr></thead><tbody>
+<tr><td>Automatic discovery and authorized archival save</td><td>1,925,058</td></tr>
+<tr><td>Equivalent permuted family, resident proof</td><td>40,223</td></tr>
+<tr><td>Cold archive, independent replay into a new owner</td><td>311,073</td></tr>
+</tbody></table></div>
+<p>Use <code>g_knowledge_recipe_resolve_budgeted</code> with an allowed-route mask, caller-owned profile bank, archive directory and optional prepared <code>g_knowledge_proof_index</code>. A typed unresolved request such as <code>discover(v0,v1,v2)</code> can automatically nominate the matching native provider from operand shape. The public example uses explicit save authorization; it does not write or search hidden directories. The prepared index is a hint, not permission to accept an unrelated proof.</p>
+</section>
+
+<section id="summation">
+<h2>6. Convergence, telescoping and joint mathematical recipe discovery</h2>
+<p class="downloads"><a class="download" download href="examples/summation.calc.txt">Download full runnable summation examples</a></p>
+<p>A rational hypergeometric quotient describes t<sub>n+1</sub>/t<sub>n</sub> = P(n)/Q(n) with polynomial coefficient vectors in ascending power order. The engine can analyze convergence, discover a rational antidifference or accelerated residual, and independently verify the actual sum or interval. These routines do not require a table of special cases for each recurrence.</p>
+<h3>Accelerate the slowly convergent Leibniz series</h3>
+<pre><code>a = vector.of_two(-1,-2)
+b = vector.of_two(3,2)
+policy = vector.of_three(40,6,128)
+leibniz = analysis.hypergeometric.accelerate(a,b,1,policy)
+analysis.hypergeometric.verify_acceleration(a,b,1,policy,leibniz)
+number.rational_compare(record.field(record.field(record.field(leibniz,2),2),1)-record.field(record.field(record.field(leibniz,2),2),0),1/2^40)</code></pre>
+<p>Outputs: <code>1</code>, <code>-1</code>; the certified interval for π/4 is narrower than 2<sup>−40</sup>. The policy is [target bits, correction-order cap, physical prefix cap]. The three-element form is strict.</p>
+<h3>Explicit best verified result, even if a requested target cannot be met</h3>
+<pre><code>a = vector.of_three(1,0,1)
+b = vector.of_three(2,2,1)
+strict = vector.of_three(128,6,128)
+best = vector.of_four(128,6,128,1)
+approx = analysis.hypergeometric.accelerate(a,b,1,best)
+analysis.hypergeometric.verify_acceleration(a,b,1,best,approx)
+analysis.hypergeometric.verify_acceleration(a,b,1,strict,approx)</code></pre>
+<p>Outputs: <code>1</code>, <code>0</code>. The fourth policy entry <code>1</code> allows the best independently verified enclosure available, even if the strict target width was not attained. The actual endpoints are <code>record.field(record.field(approx,2),2)</code>. Always observe their width; never report a weaker enclosure as 128-bit accuracy. A hard budget or mathematical domain failure may still refuse.</p>
+
+<h3>Find exact cancellations before adding terms</h3>
+<pre><code>tree = record.pair(record.triple(vector.of_one(1),vector.of_two(2,1),1),record.triple(vector.of_one(1),vector.of_two(5,1),-1))
+sum = analysis.rational.joint_sum(tree,vector.of_one(0),vector.of_two(4,8))
+record.field(sum,2)
+analysis.rational.verify_joint_sum(tree,vector.of_one(0),vector.of_two(4,8),sum)</code></pre>
+<p>Result: <code>13/12</code>, verification <code>1</code>. This is the sum of the termwise difference of 1/(n+2) and 1/(n+5), not subtraction of two divergent infinite sums. The original poles are checked before cancellation. One-element range [lower] means an infinite tail; two entries [lower, upper] describe a half-open finite interval.</p>
+<p>The downloadable script also exercises:</p>
+<ul>
+<li><code>analysis.hypergeometric.equivalent</code> — exact guarded cross-product equality for differently factored quotients.</li>
+<li><code>analysis.hypergeometric.gosper</code> and <code>verify_gosper</code> — discover and replay a bounded shift-chain antidifference. The shifted recurrence with numerator [10,7,1], denominator [18,9,1], seed 3/10 has exact sum 13/12; zero prefix visits needed in this successful telescope.</li>
+<li><code>analysis.rational.abramov_sum</code> and <code>verify_abramov_sum</code> — shift-seven rational antidifference, exact sum 481/280.</li>
+<li><code>analysis.hypergeometric.joint_accelerate</code> and <code>verify_joint_acceleration</code> — combine a common base recurrence with a weighted rational family before selecting an acceleration certificate. Both interval endpoints are 13/12 in the example.</li>
+<li><code>analysis.rational.family_telescoper</code>, <code>verify_family_telescoper</code> and <code>family_evaluate</code> — construct the parameterized difference 1/(n+k+7) − 1/(n+k+8), evaluate its half-open sum over k from 0 to H, and verify at n=H that it equals 1/(H+7) − 1/(2H+7). Here H=2<sup>2<sup>65536</sup></sup>. The script returns <code>1</code> for the proof and <code>0</code> for rational comparison.</li>
+</ul>
+<p class="scope">The finite shift, degree, denominator and order search spaces are explicitly bounded. These are reusable exact Gosper/Abramov and parameterized creative-telescoping capabilities, not unrestricted summation or general convergence decision procedures. Supported coefficient representations and certificates must preserve original denominators and branch conditions.</p>
+</section>
+
+<section id="ramanujan">
+<h2>7. Ramanujan, Euler products and hereditary tails</h2>
+<p class="downloads"><a class="download" download href="examples/ramanujan.calc.txt">Download runnable Ramanujan examples</a></p>
+<p>The classical rapidly convergent 1914 formula for 1/π supplies a first-class recurrence recipe. Numerion verifies the resulting rational series using the shared hypergeometric engine, not a hard-coded decimal value.</p>
+<pre><code>recipe = number_theory.ramanujan_pi_recipe(1)
+a = record.field(recipe,0)
+b = record.field(recipe,1)
+t = record.field(recipe,2)
+cert = analysis.hypergeometric.sum(a,b,t,5)
+analysis.hypergeometric.verify_sum(a,b,t,5,cert)
+lo = record.field(record.field(record.field(cert,2),2),0)
+hi = record.field(record.field(record.field(cert,2),2),1)
+number.rational_compare(8*hi^2*(3141592653589793238462643383279/10^30)^2,9801^2)
+number.rational_compare(8*lo^2*(3141592653589793238462643383280/10^30)^2,9801^2)</code></pre>
+<p>Outputs: <code>1</code>, <code>-1</code>, <code>1</code>. Conditional on Ramanujan's established inverse-pi identity, these exact squared comparisons put π between 3.141592653589793238462643383279 and 3.141592653589793238462643383280. The proof here certifies series bounds and their comparison, not a new formal derivation of Ramanujan's analytic identity.</p>
+<p>The script also requests adaptive 128-bit certified absolute sum width with <code>analysis.hypergeometric.sum_to_bits(a,b,t,128)</code> and independently verifies it. At H=2<sup>2<sup>65536</sup></sup>, <code>analysis.hypergeometric.relative_tail(vector.of_one(1),vector.of_one(2),0,H,64)</code> certifies a relative tail smaller than 2<sup>−60</sup> without traversing H terms.</p>
+<h3>Formal Euler products</h3>
+<pre><code>number_theory.modular_euler_product(691,-1,16)
+number_theory.modular_euler_product(691,24,16)
+number_theory.modular_residue_partition_series(691,5,vector.of_two(1,4),16)
+number_theory.modular_residue_partition_series(691,5,vector.of_two(2,3),16)</code></pre>
+<p>The first gives partition coefficients [1,1,2,3,5,7,11,15,22,30,42,56,77,101,135,176]. The second gives the product coefficients of ∏(1−q<sup>n</sup>)<sup>24</sup> modulo 691, i.e. the coefficient sequence of the discriminant divided by q. The last two give the formal Rogers–Ramanujan product coefficients for residue classes 1,4 and 2,3 modulo 5. These are exact finite formal coefficient observations, not evaluation of arbitrary analytic q-series.</p>
+</section>
+
+<section id="hereditary">
+<h2>8. Hereditary precision, probability, calculus and cellular automata</h2>
+<p class="downloads"><a class="download" download href="examples/hereditary.calc.txt">Download full hereditary-scale script</a></p>
+<p>Define H = 2<sup>2<sup>65536</sup></sup> (called T elsewhere in the documentation), R=2<sup>H</sup>, and S=2<sup>R</sup>. These are ordinary retained native Values, not materialized digit strings.</p>
+<pre><code>H = 2^(2^65536)
+R = 2^H
+S = 2^R
+number.rational.radix_window(1/109,10,S+137,18)</code></pre>
+<p>Exact zero-based fractional digit window: <code>926605504587155963</code>.</p>
+
+<h3>Certified square-root precision without a dense endpoint</h3>
+<pre><code>cert = real.certified.series_certificate(10,2,4*S)
+number.rational_compare(record.field(record.field(cert,2),0),4*S+4)
+number.rational_compare(record.field(record.field(cert,2),1),1/2^(4*S+1))
+interval = real.certified.series_evaluate(10,2,32)
+number.rational_compare(record.field(interval,0)^2,2)
+number.rational_compare(record.field(interval,1)^2,2)
+number.rational_compare(record.field(interval,1)-record.field(interval,0),1/2^32)</code></pre>
+<p>Outputs: <code>0, 0, -1, 1, -1</code>. Function code 10 is the scaled rational square-root binomial chart. The retained certificate contains the function code, original input and pair (finite term count, error radius). The 4S+4 terms remain a finite-sum specification; the radius 2<sup>−4S−1</sup> is smaller than 10<sup>−S</sup>. The separate 32-term observation produces a concrete rational bracket and independently checks both sides of √2. This proves the retained series specification at hereditary precision, not a dense printed √2 expansion or arbitrary distant digits of √2. The scaled chart covers supported rational radicands in [1/2,27/8].</p>
+<h3>Rule 30 on a 51-cell periodic ring at hereditary time S</h3>
+<pre><code>ca = cellular_automata.ring_rotation_jump(321685687669321,30,51,S,200)
+record.field(ca,0)</code></pre>
+<p>Output: <code>0</code> with receipt <code>triple(0,pair(2,1),pair(1,0))</code>. The exact integer seed is a three-bit motif (001 in little-endian cell order) repeated seventeen times. Local transitions commute with repetition on this periodic boundary, so the three-cell cyclic quotient can be evolved and exactly lifted to width 51. The last parameter is the orbit-search cap. This does not project an arbitrary infinite or aperiodic Rule 30 configuration. An equivalent symbolic quotient seed hit an existing physical-seed representation limit; use the exact literal shown above.</p>
+<h3>Combined hereditary examples</h3>
+<p>The full downloadable script additionally executes:</p>
+<div class="table-scroll"><table><thead><tr><th>Native capability</th><th>Actual result checked</th></tr></thead><tbody>
+<tr><td><code>probability.bernoulli.any_success_bounds(S,1/(S*R))</code></td><td>Exact interval [1/R − (S−1)/(2SR²), 1/R], checked by rational equality.</td></tr>
+<tr><td><code>statistics.hypergeometric.moments(3*S,S,12)</code></td><td>Mean 4, variance (8/3)(3S−12)/(3S−1).</td></tr>
+<tr><td><code>statistics.bayes.beta_binomial_posterior(2,3,R,S)</code></td><td>Exact posterior mean (R+2)/(R+S+5).</td></tr>
+<tr><td><code>polynomial.modular.unit_series_power(101,vector.of_three(1,2,3),S+17,8)</code></td><td>[1,89,66,6,88,99,44,8]. Only eight coefficients requested.</td></tr>
+<tr><td><code>matrix.solve</code> with hereditary triangular system</td><td>Exact column [3,5], equality 1.</td></tr>
+<tr><td><code>calculus.polynomial.sparse_box_integral</code> of 3x<sup>H</sup>+5x<sup>H+1</sup> from 0 to 2</td><td>Exact result 3·2<sup>H+1</sup>/(H+1) + 5·2<sup>H+2</sup>/(H+2).</td></tr>
+</tbody></table></div>
+<p>The full script also checks exact hereditary gcd and residues, the 100-digit sqrt bracket, local hereditary log1p error, zero/one-event repeat probabilities, exact Markov hitting probabilities, five compressed tensor primal/gradient/Hessian-vector equalities with H, R and S axes, and the Rth derivative of a monomial of degree S+19 modulo 1009.</p>
+<p>See also <a href="extreme.html#ten-frontiers">the ten verified extreme-scale frontiers</a>, including tensor Hessian-vector and hereditary tower arithmetic. These applications use retained mathematical structure; arbitrary unstructured problems at those extents are not claimed to be tractable.</p>
+</section>
+
+<section id="acceptance">
+<h2>9. What passed, and what still refuses</h2>
+<div class="table-scroll"><table><caption>Same 51 bounded native acceptance attempts</caption><thead><tr><th>Outcome</th><th>Earlier checkpoint</th><th>Current checkpoint</th></tr></thead><tbody><tr><td>Verified successes</td><td>34</td><td><strong>44</strong></td></tr><tr><td>Scoped limits</td><td>14</td><td>4</td></tr><tr><td>Correct rejections</td><td>3</td><td>3</td></tr><tr><td>Unexpected failures</td><td>0</td><td>0</td></tr></tbody></table></div>
+<p>The four remaining limits were a nonperiodic ring with an insufficient orbit cap, a dense nonlocal sqrt endpoint at S decimal places, a strict 128-bit tail request outside its bounded search, and the non-elementary Gaussian primitive. The focused follow-on examples demonstrate periodic quotient projection, an alternative retained sqrt certificate and explicit weaker convergence bounds, not magical removal of those original limits.</p>
+<p>All 135 linked native carriers passed independent release auditing, 221 semantic/Ramanujan predecessor assertions and 79 joint recipe codec checks passed, and all 276 native header checks passed. The native dynamic dependency boundary is platform-only. The downloadable calculator examples above and the two native C clients were additionally exercised; the file round-trip script demonstrates real cold decode. Credits are engine accounting units, not CPU cycles, energy measurements or AI-token counts. No universal speedup, compression ratio or complete symbolic integration is claimed.</p>
+<p><a href="demos/evidence.html#precompiled-kb-acceptance">Recorded acceptance evidence</a> · <a href="reference.html">Technical reference</a> · <a href="index.html">Return home</a></p>
+</section>
+<footer>Numerion — Mathematical intelligence at extraordinary scales. Native examples verified against engine checkpoint acec7bf (December 2026). The scope and proofs travel with the mathematical Values.</footer>
+</main></body></html>

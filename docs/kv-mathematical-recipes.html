@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Numerion's proposed mathematical recipe architecture for bounded, adaptive KV-cache compression and direct attention execution, with native verified examples and explicit limitations.">
+<title>Beyond Quantization: Mathematical Recipe Memory — Numerion</title>
+<style>
+:root{color-scheme:light;--paper:#f4efe3;--panel:#fdfaf3;--ink:#292722;--muted:#5e574d;--accent:#315363;--green:#466f59;--rule:#d5cbb8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
+main{max-width:61rem;margin:auto;padding:clamp(1.2rem,5vw,3.4rem)}
+a{color:var(--accent);text-underline-offset:.18em}nav{margin-bottom:2.2rem}
+h1,h2,h3{font-family:Georgia,"Palatino Linotype",Palatino,serif;line-height:1.2;letter-spacing:-.025em;font-weight:600}
+h1{font-size:clamp(2.3rem,6vw,3.9rem);margin:.4rem 0 1rem;max-width:21ch}
+h2{font-size:clamp(1.55rem,3vw,2.15rem);margin:2.5rem 0 .8rem}
+h3{font-size:1.3rem;margin:1.6rem 0 .6rem}
+p{margin:.6rem 0 1rem}.lead{font-size:1.23rem;max-width:60ch;color:var(--muted)}
+.eyebrow{font-size:.85rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1.15rem;margin:1rem 0}
+.panel h3{margin:.15rem 0 .55rem}.caption{color:var(--muted);font-size:.9rem}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.metric{display:block;color:var(--green);font:600 2.5rem/1 Georgia,serif;margin:.25rem 0}
+.flow{max-width:46rem;margin:1.5rem auto;text-align:center}
+.flow .panel{margin:.5rem 0;padding:.9rem}.flow .panel p{margin:.2rem 0;font-size:.92rem;color:var(--muted)}
+.arrow{line-height:1.25;color:var(--accent);font-size:1.35rem}
+.formula{background:var(--panel);border-left:3px solid var(--accent);font:1.13rem/1.65 Georgia,serif;padding:.8rem 1rem;margin:1rem 0;overflow-wrap:anywhere}
+.table-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:4px;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;vertical-align:top;padding:.7rem .8rem;border-bottom:1px solid var(--rule)}
+th{background:#eee7d8;color:var(--muted)}tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+code,pre{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace}code{font-size:.9em;background:#eee7d8;border-radius:2px;padding:.1em .25em;overflow-wrap:anywhere}
+pre{background:#eae3d3;border:1px solid var(--rule);border-radius:4px;padding:1rem;overflow-x:auto;line-height:1.5}
+pre code{background:none;padding:0;white-space:pre}
+ul,ol{padding-left:1.4rem}li{margin:.45rem 0}
+footer{margin-top:2.7rem;padding-top:1.1rem;border-top:1px solid var(--rule);color:var(--muted)}
+@media(max-width:650px){.cols{grid-template-columns:1fr}.table-wrap table{min-width:35rem}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="importance-weighted-lattices.html">← Josh Varn's idea and measured experiments</a> · <a href="index.html">Numerion documentation</a></nav>
+<header>
+<div class="eyebrow">Numerion research paper · December 24, 2026</div>
+<h1>Beyond Quantization: Mathematical Recipe Memory</h1>
+<p class="lead">Don't just store fewer bits for every token. Discover the mathematics of the key–value cache, compile it into reusable recipes, and execute attention against those recipes whenever that is actually cheaper.</p>
+</header>
+<div class="panel"><strong>Research status.</strong> A proposed architecture with worked, independently verified native mathematical examples. The preceding <a href="importance-weighted-lattices.html#lowbit-native-results">low-bit experiment</a> measured 0.605469 bits per cache element on a controlled fixture at reduced recall, plus equal-size teacher-corrected model weights. It is a useful baseline, not the implemented architecture described here. No large-model KV deployment, universal compression ratio, or GPU speedup is claimed.</div>
+
+<h2>The problem is representation, not just precision</h2>
+<p>Conventional KV quantization asks how many bits are necessary to represent each stored key or value number. Numerion asks a larger question: can a shared mathematical expression describe a group of numbers, their evolution, and the operations consumers need, without storing or reconstructing every number independently?</p>
+<p>A transformer cache retains attention projections, not the entire conversation as ordinary text. Its keys select what to attend to; its values contribute to the output. The useful representation therefore depends on attention queries, position-dependent transformations, causal masks and the downstream task. A compact archive that must be completely inflated on every generated token is not necessarily useful in active memory.</p>
+<p>Represent an admitted region as a mathematical model plus corrections, rather than forcing the same quantizer onto every layer, head, position or coordinate:</p>
+<div class="formula">K(t) = B<sub>K</sub> f<sub>K</sub>(t) + r<sub>K</sub>(t)<br>V(t) = B<sub>V</sub> f<sub>V</sub>(t) + r<sub>V</sub>(t).</div>
+<p>The basis B describes common geometry; the feature f may be a discrete recurrence, an indexed tensor factor, a polynomial, a finite palette, a piecewise operator, or simply explicit packed numbers. Residual r is the smallest correction that meets the assigned quality policy. Exact mode retains every required correction. Approximate mode deliberately discards some information and must not be confused with lossless recovery.</p>
+
+<h2>Full Numerion machinery, one representation competition</h2>
+<p>Colossus is the proposed discovery and cost-routing component; Guardian is the proposed independent verification and admission boundary. They should reuse existing native capabilities, not introduce a separate optimizer or proof authority for AI.</p>
+<div class="flow" aria-label="Incoming cache tensors, preprocessing, recipe search, joint admission, compiled memory and attention execution">
+<div class="panel"><strong>Incoming K/V tensors</strong><p>Layer, head, position, masks, scale and model identity</p></div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="panel"><strong>Inspect before calculating</strong><p>Range, variation, repeated motifs, difference statistics, covariance, tensor ranks and estimated costs</p></div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="panel"><strong>Colossus: compete and compose</strong><p>Radix · recurrence · tensor · geometry · operators · direct quantization · residual codecs</p></div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="cols">
+<div class="panel"><strong>Reusable compiled recipe</strong><p>Mathematical description, seek/reduction operations, proof references</p></div>
+<div class="panel"><strong>Measured corrections</strong><p>Local residual, exceptions, uncertainty and actual frame cost</p></div>
+</div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="panel"><strong>Guardian: verify and keep the best admitted result</strong><p>Exact replay or bounded error; quality, memory, search and execution budgets</p></div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="panel"><strong>Live mathematical KV cache</strong><p>Direct attention reductions where eligible; indexed decode or ordinary cache fallback everywhere else</p></div>
+</div>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Native mathematical direction</th><th>What to discover in KV memory</th><th>What must be verified</th></tr></thead>
+<tbody>
+<tr><td>Automatic radix and bit-plane representations</td><td>Coordinate-specific alphabets, signed offsets, local scales, wraparound, repeated digit layouts and mixed-radix packing of indices and residuals.</td><td>Actual framed bytes, independent round trip, random-access cost and eligibility. No artificial two-bit-per-value rule.</td></tr>
+<tr><td>Arithmetic Tensor Geometry</td><td>Rank reduction, shared bases across heads, layered or cyclic factorizations, common parameter networks, separable position/channel geometry.</td><td>Correct index maps and contractions; exact equality or independently bounded residual. Count basis bytes and workspace.</td></tr>
+<tr><td>Recurrences, holonomic and telescoping mathematics</td><td>Repeated token motifs, constant/variable-coefficient recurrences, polynomial differences, generating functions and closed sums over admitted regions.</td><td>Initial conditions, recurrence or pointwise identity, exceptional positions, range and independent reconstruction. A finite fit is not a theorem about unseen tokens.</td></tr>
+<tr><td>Walsh–Hadamard and lattice geometry</td><td>Transform correlated coordinates to a cheaper basis; use implicit lattice/trellis indices for structured quantization; allocate residual precision by downstream sensitivity.</td><td>Paired key/query transformations, correct scalings and inverse, exact rank/decode, task and error measurements.</td></tr>
+<tr><td>Heaviside, Ore/Weyl and differential towers</td><td>Compile shifts, repeated transformations, discrete evolution and bounded continuous surrogate operators. Compose or factor compatible operators, and seek exact primitive/reduction identities.</td><td>Actual operator law, domain and order of noncommuting compositions; singular branches and boundary terms. No unsupported continuous extrapolation.</td></tr>
+<tr><td>Liouville-inspired transport</td><td>Find whether latent trajectories and distributions admit reusable transport maps with small corrections instead of independent state samples.</td><td>Model-specific evolution and residual tests. No presumption that transformer states obey Hamiltonian mechanics.</td></tr>
+<tr><td>Teacher-guided derivatives, Hessians and exact quadratic fitting</td><td>Optimize the shared recipe, rank, scale, radix, residual and allocation against actual attention outputs and coding behavior, rather than uniform scalar MSE.</td><td>Held-out query and task losses, exact finite optimization checks where available, and the sensitivity of downstream layers.</td></tr>
+<tr><td>Native residual compression and semantic KB</td><td>Compete sparse/periodic, mathematical sequence, radix, arithmetic entropy and existing native BWT/LZMA2 routes for cold or suitable residual regions.</td><td>Complete model, correction, framing and index bytes; independent exact replay for lossless routes. Do not decompress a whole cold archive per generated token.</td></tr>
+</tbody></table></div>
+<p>The existing native framed byte and recipe portfolios, bundled LZMA2, reversible BWT and structured filters supply candidate components. They are not yet a unified hot-KV selector; their suitability must be measured together with the random-access and contraction costs. Direct conventional quantization remains the cheap fallback.</p>
+
+<h2>Radix should be part of the mathematics, not an afterthought</h2>
+<p>Suppose a residual coordinate needs three allowed states, another needs five, another needs two, and another needs seven. A fixed three-bit allocation uses 12 bits for their four indices; even separately rounded binary widths use 2 + 3 + 1 + 3 = 9 bits. The joint mixed-radix space has just 3 × 5 × 2 × 7 = 210 states, so a fixed eight-bit index suffices to distinguish them, assuming the alphabets are already known by the decoder.</p>
+<div class="formula">I = d<sub>0</sub> + r<sub>0</sub>(d<sub>1</sub> + r<sub>1</sub>(d<sub>2</sub> + r<sub>2</sub>d<sub>3</sub>)), &nbsp; 0 ≤ d<sub>i</sub> &lt; r<sub>i</sub>.</div>
+<p>Successive quotient and remainder recover the digits. This is an illustrative exact count, not a measured KV result: if the radices, symbols or scales must be declared, their storage and decoding costs belong in the frame. The real search jointly chooses the transformation, basis, radices, integer code, residual distribution and index layout. Local grouping, periodicity, sparse corrections or constrained lattice indices may reduce the state space further. High-entropy regions must stay packed directly; no representation can losslessly shorten every possible input.</p>
+
+<h2>Execute attention in the compressed mathematics</h2>
+<p>The strongest opportunity is not just storing a matrix more compactly; it is eliminating work that the original dense representation would do. For a query column q and a key matrix K whose rows are position-dependent keys, use a factored representation K = F B and compute the score vector F(Bq), instead of inflating K. If V = G C, compute the weighted result (p<sup>T</sup>G)C, where p is the normalized attention weight vector. Exact residuals add their corresponding score or output terms; approximate residuals require error accounting.</p>
+<p>A basis change must preserve the key/query pairing. For column keys k and invertible A, set k′ = Ak and q′ = A<sup>−T</sup>q. Then q′<sup>T</sup>k′ = q<sup>T</sup>k. This permits reversible or appropriately scaled rotations without changing the real-arithmetic dot product. Rotations, scale normalization and any loss of precision must be explicitly represented. For position-dependent rotations such as RoPE, grouping must use the effective post-position keys or a verified position-aware operator law; identical pre-position keys alone are insufficient.</p>
+<p>Factorization can reduce dot-product and value arithmetic, but an arbitrary softmax still generally needs a score per retained position. Avoiding a full scan needs stronger verified structure, not just low rank.</p>
+
+<h3>A concrete exact shortcut: identical key groups</h3>
+<p>Group positions whose effective keys and query-specific additive score bias are identical and which are admitted by the current mask. For group g, let its common score be s<sub>g</sub>, its count m<sub>g</sub> and its value sum S<sub>g</sub> = Σ<sub>t∈g</sub>v<sub>t</sub>. The attention output is exactly</p>
+<div class="formula">y = [Σ<sub>g</sub> exp(s<sub>g</sub>) S<sub>g</sub>] / [Σ<sub>g</sub> m<sub>g</sub> exp(s<sub>g</sub>)].</div>
+<p>We only need one score per eligible distinct group and the count and value sum, not separate identical contributions. Values do <em>not</em> have to be equal. The sums can be maintained incrementally or calculated by verified recurrence, tensor or telescoping recipes. An exact key group with a partially visible causal prefix must use the prefix count and prefix value sum; an arbitrary mask may split or invalidate the group. Retention of the original state, if required for a separate task, is a separate obligation.</p>
+
+<figure class="panel">
+<h3>Worked native Numerion example</h3>
+<div class="cols">
+<div><strong>Four positions</strong><pre><code>keys     values
+(2,1)    (2,-1)
+(2,1)    (4, 1)
+(1,3)    (1, 3)
+(1,3)    (3, 5)</code></pre></div>
+<div><strong>Two exact groups</strong><pre><code>key     count   value sum
+(2,1)   2       (6,0)
+(1,3)   2       (4,8)</code></pre></div>
+</div>
+<p>For q = (3, −1), the native direct and factored dot products both yield (5, 5, 0, 0), before any head-dimension scaling. A separate algebra check chooses positive exponential-weight placeholders a = (2,3), rather than asserting these numbers equal exp(5) and exp(0). The direct and grouped numerator both equal (24,24); the denominator equals 10; the output is exactly (12/5,12/5). The identity holds for arbitrary positive group weights.</p>
+<figcaption class="caption">Actual native exact matrix operations return 1 for all three equivalence checks. The value transformation is a grouping calculation, not a complete measured memory frame or GPU inference benchmark.</figcaption>
+</figure>
+
+<h3>Hierarchical attention summaries and distributed execution</h3>
+<p>For an attention block A, maintain the maximum logit M<sub>A</sub>, scaled denominator Z<sub>A</sub> = Σ exp(s<sub>t</sub> − M<sub>A</sub>), and scaled numerator U<sub>A</sub> = Σ exp(s<sub>t</sub> − M<sub>A</sub>)v<sub>t</sub>. Combine two disjoint eligible blocks with M = max(M<sub>A</sub>,M<sub>B</sub>):</p>
+<div class="formula">Z = exp(M<sub>A</sub> − M)Z<sub>A</sub> + exp(M<sub>B</sub> − M)Z<sub>B</sub><br>U = exp(M<sub>A</sub> − M)U<sub>A</sub> + exp(M<sub>B</sub> − M)U<sub>B</sub>; &nbsp; y = U/Z.</div>
+<p>These are query-dependent reductions that compose associatively in exact real arithmetic, with empty-block handling. They support block trees, bounded parallel work and streaming accumulation; finite-precision evaluation needs a measured rounding or enclosure policy. A summary computed for one query cannot simply be reused for another unless its semantic premises match. The recipe, group count, value sum or factored basis may be query-independent and reusable. Native retained arithmetic and distributed reductions are candidate building blocks; complete query-aware KV execution is proposed, not shipped.</p>
+
+<h2>Liouville, Heaviside and mathematical evolution</h2>
+<p>Consider the phase-space cloud that winds into a spiral under a known Hamiltonian. Instead of recording every point at every time, a mathematical description of the initial state and the transformation expresses the evolution. That is the useful analogy for KV memory: seek a generator or transport map and store the residual when that map fails.</p>
+<div class="formula">Discrete candidate: z<sub>t+1</sub> = A<sub>t</sub>z<sub>t</sub> + b<sub>t</sub> + e<sub>t</sub><br>Continuous transport candidate: ∂<sub>t</sub>ρ + ∇·(ρF) = 0.</div>
+<p>The continuity equation describes conserved density under a suitable flow F; the Hamiltonian Liouville equation is its phase-space specialization. Transformer token steps are discrete and there is no assumption of an underlying Hamiltonian. A volume-preserving invertible map alone cannot generally remove information; it may expose useful structure, but any actual compression comes from shared structure, bounded approximation or cheaper corrections. The first experiment should test finite discrete operators in latent coordinates; only use continuous transport, differential towers or conserved quantities when a fitted model and its domain justify them. The number-theoretic Liouville sign function and Liouville's elementary-integration theorem are distinct mathematics, not proofs that neural memory follows a physical flow.</p>
+<p>Heaviside's operational viewpoint and discrete shift algebra suggest representing repeated operations symbolically. A constant linear recurrence can have a compact generating function and jump/aggregate recipe; variable-coefficient holonomic theory gives more general candidates. Numerion's creative telescoping and normalized differential machinery can verify particular identities and boundaries. The operator, initial conditions, position transforms, exceptions and residuals must be admitted together. A guess that happens to predict several samples is never authority to remove unseen cache states.</p>
+
+<h2>Hereditary scale: reduce a represented region, not its individual tokens</h2>
+<div class="cols">
+<section class="panel">
+<h3>Measured byte recipe</h3>
+<strong class="metric">16 → 10 B</strong>
+<p>Sixteen deliberately affine one-byte values 1,4,7,…,46 encoded by the existing automatic native joint recipe portfolio into a complete 10-byte frame; independent decode matches all 16 source values.</p>
+<p class="caption">The separate portable rational-sequence codec reduces its 51-byte raw rational frame to 10 bytes, also verified. Those are different baseline formats; do not equate 51 bytes with the 16-byte raw byte input.</p>
+</section>
+<section class="panel">
+<h3>Measured hereditary sum</h3>
+<strong class="metric">H = 2<sup>2<sup>65536</sup></sup></strong>
+<p>For a represented value coordinate v(t) = 1 + 3t, the native polynomial telescoper computes the finite sum over 0 ≤ t &lt; H and verifies equality to H(3H − 1)/2.</p>
+<p class="caption">With one repeated effective key, the exact uniform attention value for this coordinate is (3H − 1)/2. The native rational comparison returns 0 (equal); no term-by-term traversal is required.</p>
+</section>
+</div>
+<p>The second result uses an explicitly supplied affine polynomial and native discrete summation, not an extrapolation from the sixteen finite observations. This is how hereditary mathematics applies: exact multiplicities and recurrence summaries can represent extraordinary logical extents without materializing them. It is not a claim that a model processed H real tokens, that arbitrary KV vectors are compressible, or that a physically unstructured input can be ingested without reading it.</p>
+<p><a href="examples/kv-mathematical-recipes.calc.txt" download>Download the complete native calculator script</a> · <a href="examples/kv-mathematical-recipes-output.txt">Recorded output</a>. Run against the existing native calculator with <code>--work 100000000 --ram 268435456</code>. The recipe selection uses the existing bounded <code>compression.recipe.optimize</code> interface; the polynomial sum uses <code>symbolic.polynomial.discrete_sum</code>. These are verified compositions of existing operations, not a new KV-cache API.</p>
+
+<h2>Approximate representations need error guarantees as well as teacher scores</h2>
+<p>For each query, bound the score error by a dual-norm estimate. If both use the same mask and score scale and each key error satisfies ‖k<sub>t</sub> − k̂<sub>t</sub>‖ ≤ ε<sub>K</sub>, then in ordinary scaled dot-product attention:</p>
+<div class="formula">δ = ‖q‖<sub>*</sub> ε<sub>K</sub> / √d, &nbsp; |s<sub>t</sub> − ŝ<sub>t</sub>| ≤ δ.</div>
+<p>Here d is the head dimension and ‖q‖<sub>*</sub> is the dual norm. Extra positional transforms, bias errors and rounding require their own bounds. If every score error is at most δ, normalized probabilities change by a ratio between exp(−2δ) and exp(2δ). A conservative bound on their L¹ difference is min(2, exp(2δ) − 1). For value errors bounded by ε<sub>V</sub> and reference value norms bounded by M<sub>V</sub>:</p>
+<div class="formula">‖y − ŷ‖ ≤ ε<sub>V</sub> + M<sub>V</sub> min(2, exp(2δ) − 1).</div>
+<p>It follows by splitting the output difference into value error and probability error. This bound may be too conservative to admit a useful candidate; use tighter group or per-position enclosures where possible rather than declaring success. Guardian can decline, expand a residual, refine a block, retain more exact keys, or fall back. A verified local output bound does not establish downstream language-model quality, a coding pass rate, or behavior across multiple layers. Those require separate tests. Teacher logit loss, correlated activation Gram matrices, JVP/VJP/HVP and direct attention-output correction should guide the search; the measured downstream result governs admission.</p>
+
+<h2>Do not spend millions of credits rediscovering the same thing</h2>
+<p>The expensive work belongs before or beside the active decoding loop. Keep a resident semantic index of compiled and verified mathematical rules. A structural signature can cheaply route an observed segment to plausible native providers, but a signature is a hint, never a proof. Bind the actual shape, ordering, model/layer/head, precision, positional rule, mask semantics, interval, coefficients, residual policy, payload identity, recipe version and query-dependence of each admitted representation.</p>
+<ol>
+<li><strong>Offline:</strong> compile generic exact identities, decompositions, kernels and their proofs; profile representative model activations; preselect candidate families and calibrate quality budgets. Train teacher-guided choices separately from held-out evaluation.</li>
+<li><strong>Prefill and append:</strong> keep newest tokens in a cheap direct block; inspect sealed older blocks for structure. Quote candidate costs before granting search. Use known resident recipes first, then limited discovery only if potentially worthwhile.</li>
+<li><strong>Admission:</strong> independently replay finite exact data or verify the stated error bound and validation policy. Compile a block's query/reduction operations once. Do not replay an already released generic proof on every generated token. New data still has to meet its premises.</li>
+<li><strong>Decode:</strong> run a packed, contracted or grouped native reduction when the query and mask are eligible. Retrieve correction blocks locally as needed. If a bound fails, use a more precise carrier or direct fallback. Recurring queries may reuse only matching query-specific summaries.</li>
+<li><strong>Reuse and retirement:</strong> move immutable admitted recipes and source identities into persistent storage under the existing proof lifecycle; keep fast lookup indices resident. Account for retained raw fallback copies, metadata, exceptions, GPU and CPU residency. Reclaim a dense copy only after the current policy permits it and the new representation is committed.</li>
+</ol>
+<p>Set a total work grant for preprocessing, acquisition, search, verification and publication. Always retain the best verified result found so far. A candidate must compete on complete resident bytes, decode and prefill latency, temporary allocations, I/O and measured quality. For a speed-motivated replacement with compile cost C and per-use times T<sub>old</sub> and T<sub>new</sub>, one basic break-even test is n(T<sub>old</sub> − T<sub>new</sub>) &gt; C for an anticipated n uses, when T<sub>new</sub> is smaller. Memory saving may justify extra time under an explicit user policy; credits, latency and memory are not the same unit. A no-benefit or exhausted search returns the best prior verified candidate immediately. A compressed representation that increases peak residency or cannot keep pace in generation is not a win by default.</p>
+
+<h2>The native implementation work order</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Stage</th><th>Deliverable</th><th>Acceptance gate</th></tr></thead>
+<tbody>
+<tr><td>KV-RECIPE-01<br>Inspect and represent</td><td>Retained layer/head/position Value Objects and cheap segment signatures; typed frame with mixed radix, direct codes, recurrence, tensor basis, exceptional positions and independently addressable residuals.</td><td>Byte-exact supported routes, malformed-frame rejection, full size accounting, random access and a direct fallback. Structured and randomized controls.</td></tr>
+<tr><td>KV-RECIPE-02<br>Joint discovery</td><td>Native candidate portfolio with radix, tensor rank, lattice, operators, finite sequence recipes and residual codecs competing on complete size/seek/reduction costs.</td><td>Same-size and same-quality comparisons against direct 16-, 8-, 4-, 2-bit and other applicable strong low-bit baselines on actual model tensors. Search is bounded; no regression to an unverified candidate.</td></tr>
+<tr><td>KV-RECIPE-03<br>Contract without inflating</td><td>Factored key scores, grouped softmax with exact counts/prefix sums, query-dependent block-tree reduction, packed residual path; compiled admission and RAM semantic lookup.</td><td>Independent dense attention oracle, positions and masks, exact/approximate paths, enclosure/refinement tests, selected-kernel and total-runtime measures including temporary memory.</td></tr>
+<tr><td>KV-RECIPE-04<br>Adaptive precision</td><td>Teacher/activation-sensitive joint projection, basis, mixed-radix allocation and correction. Test operator transport as an optional candidate; retain only if it predicts held-out states economically.</td><td>Held-out retrieval, next-token quality, executable coding tests, attention MSE and worst-case bounds. No extrapolation from synthetic fit.</td></tr>
+<tr><td>KV-RECIPE-05<br>Real machine</td><td>Native consumable packed frames and streaming inference integration for a modest open model on inexpensive hardware; optional accelerator kernels only after reference correctness.</td><td>Actual peak GPU/CPU memory, bytes per cache element including all metadata, context and batch sizes, prefill/decode speed, recall across distances, agreement with full reference and repeated trials. Measure complete VRAM, not just payload bytes.</td></tr>
+</tbody></table></div>
+<p>Evaluate each mechanism independently and in joint competition, then compare against the measured low-bit reference in the <a href="importance-weighted-lattices.html#lowbit-native-results">earlier note</a>. Include natural model KV tensors from code, text, repeated and irregular contexts; hold out query streams and tasks; test unstructured/randomized controls and changing position or attention masks. Compare graph retrieval separately when the task is retrieval rather than exactly the same attention computation. A graph or a recurrent memory can be valuable without being an equivalent replacement for the original cache.</p>
+<p>Our objective is not one spectacular bit rate on friendly data. It is an implementation that can select the most economical verified mathematical representation for the actual region, reuse that choice cheaply, consume the representation directly where possible, and decline where ordinary memory is better.</p>
+<footer>Numerion · <a href="importance-weighted-lattices.html">Josh Varn research note</a> · <a href="working-examples.html#kv-mathematical-recipes">Native working example</a> · Independent design with measured mathematical examples</footer>
+</main>
+</body>
+</html>

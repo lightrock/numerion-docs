@@ -294,6 +294,13 @@ geometry.lattice.leech_grid_rank(grid_point,3)</code></pre>
 <h2>Background and earlier work</h2>
 <p>The underlying mathematics is established prior art. See the <a href="https://math.mit.edu/research/highschool/primes/materials/2023/YD/viazovska-yulias-dream-slides-english.pdf">Leech lattice construction from Golay codes</a>, <a href="https://arxiv.org/abs/2402.04396">QuIP# research on lattice-based model quantization</a> and <a href="https://arxiv.org/abs/2406.11235">QTIP research on trellis-based model quantization</a>. The equal-index comparison above is Numerion's independent synthetic result, not a neural-model benchmark.</p>
 <p>Our <a href="importance-weighted-lattices-history.html">earlier lattice and lossless file experiments</a> remain available with their complete tables and original numerical results. Those tested exact recovery of ordinary data; that is a separate objective and no longer the center of this research note.</p>
+<section id="mathematical-recipe-memory">
+<h2>Beyond bit quantization: the Numerion approach</h2>
+<p>The independent follow-on paper takes the full native mathematical approach: automatically discover radix, tensors, recurrences, geometry, operator evolution and residual recipes, then execute attention against the best verified representation instead of inflating the entire cache on every query.</p>
+<p><a href="kv-mathematical-recipes.html"><strong>Read Beyond Quantization: Mathematical Recipe Memory</strong></a> — a concrete architecture, Liouville-inspired transport and Heaviside/operator candidates, exact grouped attention, precompiled proof reuse and budgeted discovery, with native working examples and a staged real-model acceptance plan.</p>
+<p>The new examples verify identical-key attention grouping, an exact 16-to-10-byte structured value-stream frame, and a hereditary polynomial reduction. They are working mathematical building blocks, not a claim that the complete cache architecture has already been implemented.</p>
+</section>
+
 <footer>Numerion · <a href="index.html">Documentation</a> · Independent experimental research note</footer>
 </main>
 </body>

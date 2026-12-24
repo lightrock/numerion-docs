@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Josh Varn's idea explored independently by Numerion: importance-weighted neural memory, arithmetic-defined lattice representations and exact lossless file compression.">
+<meta name="description" content="Josh Varn's idea explored independently by Numerion: low-bit language model weights, KV-cache compression, teacher-guided correction and Numerion’s independent importance-weighted lattice experiment.">
 <title>Josh Varn’s Idea — An Exploration by Numerion</title>
 <style>
 :root { color-scheme: light; --paper:#f4efe3; --panel:#fdfaf3; --ink:#292722; --muted:#5e574d; --accent:#315363; --green:#466f59; --rule:#d5cbb8; --scalar:#a58d70; }
@@ -48,31 +48,92 @@ ul { padding-left:1.25rem } li { margin:.4rem 0 }
 footer { border-top:1px solid var(--rule); color:var(--muted); margin-top:2.8rem; padding-top:1rem }
 @media(max-width:700px){.charts {grid-template-columns:1fr}.metrics {gap:.6rem}.metric{padding:.9rem}.bar-row{grid-template-columns:minmax(6.2rem,auto) 1fr 4rem}}
 @media(max-width:360px){.metrics {grid-template-columns:1fr}}
+.quote {font:1.3rem/1.5 Georgia,serif;margin:1.5rem 0;padding:1rem 1.25rem;border-left:3px solid var(--green);background:var(--panel)}
+.budget .track {height:18px;position:relative}
+.budget .bar-row {grid-template-columns:5rem 1fr 6rem}
+.budget .fill{background:var(--green)}
+.budget .bar-row:last-child .fill{background:#987452}
+.steps {padding-left:1.5rem}
+.steps li {margin:.8rem 0}
 </style>
 </head>
 <body>
 <main>
 <nav><a href="index.html">← Numerion documentation</a></nav>
 <header>
-<div class="eyebrow">An independent exploration by Numerion · December 23, 2026</div>
+<div class="eyebrow">An independent exploration by Numerion · Revised December 24, 2026</div>
 <h1>Josh Varn’s Idea</h1>
-<p class="lead">What if the relationships between bits, and the importance of those bits to a computation, tell us how to represent information more economically?</p>
+<p class="lead">A useful two-bit coding model on inexpensive hardware — with the help of a teacher model, and less memory consumed by the working context.</p>
 </header>
 
-<h2>What I think Josh is doing</h2>
-<p>Josh, my understanding is that your original thought was to arrange binary information geometrically, on a sphere, and ask whether the relationships between its points could tell us more than an ordinary array of zeros and ones. That is an interesting starting point: instead of treating every stored number as equally important and independent, look at the structure connecting those numbers.</p>
-<p>From the project description Allen shared with us, I think the idea evolved into a more practical question about artificial intelligence: a model's internal numerical values do not all contribute equally to its output. If changing one value has very little effect on the answer, it may not need as much precision as a value to which the model is highly sensitive. We can use fewer bits for less sensitive values and retain more precision where it matters. A shared representation may also exploit relationships across several values instead of encoding each one separately.</p>
-<p>I see two especially interesting directions in that idea. First, <strong>importance-weighted precision</strong>: allocate a limited budget of bits according to how much numerical changes affect a task. Second, <strong>shared mathematical representations</strong>: use constraints and relationships between values so that a group of numbers can be described by one compact index. A trellis is a graph of successive choices that can enforce those constraints without listing every possible representation.</p>
-<p>Those ideas are relevant to model weights and the key–value cache, which stores information from earlier tokens so a language model can reuse it during inference. A model may tolerate some approximation in these internal values provided its outputs remain useful. This is different from a lossless file compressor, which must reproduce every original bit. It is my interpretation of the research direction, not a description of your unpublished implementation or an independent verification of your reported model results.</p>
+<div class="quote">“Tell me you wouldn't like a 2bit Muse or Qwen4 that had weights shifted to self learn its own coding mistakes from a teacher model??? AND fits on a 8GB $45 video card?”<p class="caption">— Josh Varn, December 23, 2026, as shared by Allen</p></div>
+<p>That changes the emphasis of our earlier exploration. Josh is not primarily proposing a general-purpose lossless file compressor. The goal is to make capable language models useful on ordinary, inexpensive hardware by spending scarce bits where they matter most, then recovering coding ability through teacher-guided correction. This is a research goal, not a claim that either Josh or Numerion has already demonstrated such a model.</p>
 
-<h2>What we did, and why</h2>
-<p>We wanted to test the mathematical part of your idea without requiring a particular neural model or a precomputed table of possible vectors. Numerion already has exact integer arithmetic, mathematical recipe discovery, and general tools for choosing and verifying representations. We extended those with the 24-dimensional Leech lattice, a highly structured arrangement of points in 24-dimensional space. A lattice point can represent a group of 24 numerical values.</p>
-<p>Instead of storing a <strong>codebook</strong> (a table containing all possible representative vectors), we generate the lattice point directly from an integer index using the extended Golay error-correcting code and exact arithmetic. This lets us represent an enormous collection of possible points without materializing that collection.</p>
-<p>Our first experiment asks whether selecting lattice points using importance weights, instead of treating every coordinate equally, preserves more of the information needed by a particular task at the same index size. We use an intentionally simple synthetic task so we can calculate what the best choice is and independently check the answer. This is a test of the mechanism, not a benchmark of your neural system.</p>
-<p>Our second experiment takes the idea further: could the same geometry help compress completely ordinary files <em>without losing anything</em>? We stored all corrections needed to recover the original bytes. That exposed a crucial distinction: the best approximation is not necessarily the best lossless encoding. So we changed the objective again, minimizing the total bits for the index and its corrections, and let other reversible mathematical encodings compete against it.</p>
-<p>The results below tell that story in order: importance-weighted approximation, exact recovery, and the improved lossless compression experiment.</p>
+<h2>Two different things to compress</h2>
+<div class="charts">
+<section class="panel">
+<h3>Model weights</h3>
+<p>The learned parameters of a model. Quantizing them to a small number of representable values reduces the storage needed to load the model. The challenge is preserving its behavior, especially on programming tasks.</p>
+<p><strong>Target:</strong> approximately two bits per weight, with calibration and teacher-guided correction.</p>
+</section>
+<section class="panel">
+<h3>Key–value (KV) cache</h3>
+<p>The attention keys and values retained from previous tokens at each attention layer during inference. Compressing them can reduce the memory cost of long contexts without changing the stored model weights.</p>
+<p><strong>Target:</strong> lower effective bits per cached element while preserving recall and generation quality.</p>
+</section>
+</div>
+<p>Both consume GPU memory. They need different objectives, experiments and measurements. They are neither interchangeable nor equivalent to compressing a ZIP file: a useful approximate representation can be acceptable for a model even when it cannot reproduce the original floating-point values bit for bit.</p>
 
-<h2>How we measure approximation error</h2>
+<h2>What fits on an 8 GB video card?</h2>
+<p>A useful starting estimate is the number of stored parameters multiplied by bits per parameter, divided by eight. Count <em>all</em> stored parameters, including all resident experts in a mixture-of-experts model, not just the parameters active for one token.</p>
+<div class="formula">Ideal packed weight bytes = parameters × bits per weight ÷ 8.</div>
+<figure class="panel budget">
+<h3>Ideal weight-only storage at two bits</h3>
+<div role="img" aria-label="In a decimal 8 GB budget, 7 billion weights require 1.75 GB, 14 billion require 3.50 GB, 27 billion require 6.75 GB, and 32 billion require 8.00 GB, before overhead.">
+<div class="bar-row"><span>7B</span><div class="track"><div class="fill" style="width:21.875%"></div></div><span class="value">1.75 GB</span></div>
+<div class="bar-row"><span>14B</span><div class="track"><div class="fill" style="width:43.75%"></div></div><span class="value">3.50 GB</span></div>
+<div class="bar-row"><span>27B</span><div class="track"><div class="fill" style="width:84.375%"></div></div><span class="value">6.75 GB</span></div>
+<div class="bar-row"><span>32B</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="value">8.00 GB</span></div>
+</div>
+<figcaption class="caption">The full bar is 8 billion bytes. Illustrative parameter counts, not specifications of any named model. Empty space is not a measured runtime allowance. GB is decimal; GiB is binary.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Stored parameters</th><th scope="col">2 bits</th><th scope="col">4 bits</th><th scope="col">16 bits</th></tr></thead>
+<tbody>
+<tr><td>7 billion</td><td>1.75 GB</td><td>3.50 GB</td><td>14 GB</td></tr>
+<tr><td>14 billion</td><td>3.50 GB</td><td>7.00 GB</td><td>28 GB</td></tr>
+<tr><td>27 billion</td><td>6.75 GB</td><td>13.50 GB</td><td>54 GB</td></tr>
+<tr><td>32 billion</td><td>8.00 GB</td><td>16.00 GB</td><td>64 GB</td></tr>
+</tbody></table></div>
+<p>Real memory is higher: quantization scales, codebooks or decoder metadata, unquantized tensors, activations, KV cache, temporary buffers and runtime overhead all need room. An ideal number is not a guarantee that inference fits. A model split between system RAM and GPU is another valid experiment, but it is not the same as fitting completely in GPU memory. The actual GPU's usable capacity, supported kernels and measured speed matter as much as the nominal bit rate.</p>
+<p>Two-bit storage alone does not make a model fast or preserve its coding skill. Quantization-friendly representations, inference kernels and validation determine whether the idea is practical.</p>
+
+<h2>Recover coding ability from a teacher</h2>
+<p>The interesting proposal is not simply rounding weights down. It is choosing the low-bit weights so that the student still behaves usefully, and using a stronger teacher and execution feedback to correct its errors. One possible collaboration would use the following workflow; it is not a description of Josh's unpublished training algorithm.</p>
+<ol class="steps">
+<li><strong>Establish a reference.</strong> Freeze the original model and a capable teacher. Measure the student's uncompressed coding performance on a separate held-out test set.</li>
+<li><strong>Calibrate importance.</strong> Use representative code prompts and recorded activations to estimate which weight errors most affect outputs. Optimize groups, scales and representable values under a complete storage budget.</li>
+<li><strong>Correct the student.</strong> Use teacher outputs, logits when available, compiler diagnostics and unit-test failures as training signals. Quantization-aware training or distillation can move weights toward better representable values rather than storing a full-precision correction for every weight.</li>
+<li><strong>Pack and test the actual result.</strong> Export the low-bit artifact and run it. Evaluate unseen programming problems using executable tests, keeping the test set out of calibration and training. Compare the result against strong standard quantizers at the same effective size.</li>
+</ol>
+<p>For a linear layer, let Δw be the difference between a row of original weights and its quantized representation, and let x be the input activation vector. The expected squared change in the output of that row is:</p>
+<div class="formula">E[(Δwᵀx)²] = Δwᵀ E[xxᵀ] Δw.</div>
+<p>The activation second-moment matrix E[xxᵀ] captures which combinations of weights matter to that layer. Using only its diagonal gives a task-sensitive weighted squared-error proxy. Correlations require the off-diagonal terms and a more general optimizer. The final criterion is the student's actual coding and language-model performance, not this proxy alone.</p>
+<p>A teacher can help supply the learning signal, but the student does not automatically learn from mistakes during normal inference. Training and deployment are distinct. Any extra information needed at deployment, including learned scales or residuals, must fit the memory budget.</p>
+
+<h2>KV compression and long-context memory</h2>
+<p>The cache is a second opportunity. During ordinary autoregressive inference, the model keeps per-layer key and value vectors so it need not recompute them for earlier tokens. The cache grows with retained token count. Full attention over a prompt has quadratic attention work in the sequence length; attention for a single newly generated token compares against the retained context, not a fresh recomputation of every previous pair. Attention variants can change these costs.</p>
+<div class="formula">Ideal KV bytes = batch × layers × retained tokens × 2 × KV heads × head dimension × bits per cached element ÷ 8.</div>
+<p>For example, a batch of one, 32 layers, 8 KV heads, head dimension 128 and 32,768 retained tokens would use <strong>4 GiB</strong> of raw 16-bit KV storage, or <strong>0.5 GiB</strong> at two bits, assuming identical key and value precision and no overhead. This is a worked memory calculation, not a measured inference result. Quantization metadata and any retained higher-precision cache are additional.</p>
+<p>A commenter in the discussion reported <strong>0.72 bits and 86.6% KV savings</strong>. These are reported figures, not independently reproduced results. We need the definition of effective bits, the reference cache size, what metadata was counted, and the quality and inference-speed measurements. The two numbers need not describe the same accounting denominator.</p>
+<p>Another reported experiment took a different direction: a coherence graph with 131,840 nodes and approximately 600 million edges, processing 5,242,880 tokens in 5,120 chunks (1,024 tokens each), with reported targeted recall at the far end. Structured memory and retrieval are interesting alternatives or supplements to cache retention. The report does not establish that a standard transformer KV cache was entirely replaced, that all prior tokens remain recoverable, or that equivalent workloads were run. Graph storage, retrieval quality and compute costs must be measured too.</p>
+<p>For a KV experiment, test the sensitivity of keys and values separately across layers, heads and token positions. Check long-context retrieval, perplexity and generation behavior as well as peak memory, prompt processing speed and decode speed. Comparing weight compression, KV compression and graph memory requires separate baselines and matched tasks.</p>
+
+<h2>What Numerion can contribute now</h2>
+<p>We have already built and tested a reusable mathematical primitive directly relevant to the calibration problem: exact importance-weighted selection of a point from an implicitly indexed 24-dimensional Leech lattice. Rather than storing a huge table of codewords, Numerion generates a representative vector from its compact index using exact arithmetic, and uses a trellis to find an optimal index under an additive weighted error criterion.</p>
+<p>This establishes a mathematical mechanism for spending the same number of bits more intelligently. It does not establish a trained two-bit language model, a KV-cache codec, a GPU inference kernel or teacher-guided training. Those are the experiments to do together.</p>
+
+<h3>How we measure approximation error</h3>
 <p>Mean squared error (MSE) is the average of the squared differences between the original values and their approximations. For example, if the original values are 10 and 20 and the approximations are 12 and 19, the mean squared error is (4 + 1) ÷ 2 = 2.5. Zero means exact reconstruction; a smaller value means a closer approximation under this measure. Squaring makes large errors count more heavily. Mean squared error is a number in squared units, not a percentage of accuracy or a measurement of a model's intelligence.</p>
 <p>In our weighted experiment, the task error is the mean squared error across the simulated queries, so frequently queried coordinates affect it more. We separately report the error across all coordinates, including those that are queried less often.</p>
 
@@ -81,7 +142,7 @@ footer { border-top:1px solid var(--rule); color:var(--muted); margin-top:2.8rem
   <div class="metric"><strong>36.2%</strong><span>less task error at 60 bits</span><small>2.5 bits per coordinate; weighted vs unweighted lattice</small></div>
 </div>
 
-<h2>Equal-bit-cost comparison</h2>
+<h3>Equal-bit-cost comparison</h3>
 <p>All three methods use the same fixed index budget at each rate. The metric shown is mean squared error of the synthetic query responses; lower is better. Bar lengths share a scale within each chart.</p>
 <div class="charts">
 <figure class="panel" style="margin:0">
@@ -116,7 +177,7 @@ footer { border-top:1px solid var(--rule); color:var(--muted); margin-top:2.8rem
 </div>
 <p><strong>The tradeoff is intentional.</strong> Overall numerical error goes up when the lattice prioritizes frequently queried coordinates, while the task-weighted error goes down. The static mixed-precision scalar control is a reasonable simple allocation, not an optimized scalar or neural quantizer baseline.</p>
 
-<h2>What was measured?</h2>
+<h3>What was measured?</h3>
 <ul>
 <li><strong>Calibration:</strong> a synthetic workload of 204 coordinate queries, with 16 queries for each of the first 12 coordinates and one for each of the remaining 12. The observed query frequencies supply the integer importance weights. This is a transparent calibration model, not a trained neural network.</li>
 <li><strong>Held-out data:</strong> 32 independent 24-byte blocks per rate from a deterministic xorshift32 stream (seed <code>0x163927d5</code>, shifts 13, 17, 5). Both rates use the same blocks, distinct from calibration.</li>
@@ -124,14 +185,14 @@ footer { border-top:1px solid var(--rule); color:var(--muted); margin-top:2.8rem
 <li><strong>Scalar comparator:</strong> at 36 bits, two bits per important coordinate and one per other coordinate; at 60 bits, three and two. Uniform levels span 0–255. Both methods use shared scale and predetermined geometry/allocation.</li>
 </ul>
 
-<h2>No codebook to store</h2>
+<h3>No codebook to store</h3>
 <p>The finite grid is the intersection of the scaled Leech lattice with the integer box from zero to 2<sup>b</sup>−1 in each of 24 coordinates. The extended Golay code is generated by polynomial multiplication using arithmetic modulo two (the two-element Galois field), and a parity constraint determines the last quotient coordinate.</p>
 <div class="formula">Index bits = 1 + 12 + 23(b − 2) + (b − 3) = 24b − 36.</div>
 <p>At b = 3, <strong>2<sup>36</sup> possible points</strong> are addressed by a 36-bit index. At b = 4, 2<sup>60</sup> possible points are addressed by a 60-bit index. For 8-bit source coordinates, the uncompressed source block is 192 bits. Index-only payload fractions are 18.75% and 31.25% of source size. These are lossy index budgets, not measured complete archive sizes; per-block byte alignment, container metadata, any model description and any residual must be counted separately.</p>
 
 <p>Numerion minimizes the exact additive objective across two common-parity cosets. Each coordinate offers four residue choices, and a 13-bit syndrome (8,192 possible states) enforces the Golay and quotient-parity requirements. The solver evaluates a layered trellis, not all 2<sup>36</sup> or 2<sup>60</sup> lattice points. It uses checked exact integer costs rather than approximate floating-point comparisons. The chosen index can be decoded without the importance weights.</p>
 
-<h2>What can a consumer do?</h2>
+<h3>Native mathematical operations</h3>
 <p>Supply a 24-entry integer source vector <code>v0</code> and a 24-entry vector of nonnegative integer importance weights <code>v1</code>, in the admitted cost range. The following native calculator operation returns the index, grid point, reconstructed rational values, exact residuals, and the weighted squared error.</p>
 <pre><code>geometry.lattice.leech_grid_optimize(v0,255,3,v1,8192)</code></pre>
 <p>To decode or independently rank a finite grid point:</p>
@@ -139,63 +200,23 @@ footer { border-top:1px solid var(--rule); color:var(--muted); margin-top:2.8rem
 geometry.lattice.leech_grid_rank(grid_point,3)</code></pre>
 <p>The residual is not part of the 36-bit or 60-bit lossy index. Keeping it gives exact reconstruction of the input; omitting it deliberately makes the representation approximate. Any lossless codec must account for every residual bit and all framing.</p>
 
-<h2>Actual lossless files: head-to-head comparison</h2>
-<p><strong>The original lossless Numerion codec wins on every matched fixture.</strong> The importance-weighted approach above optimizes a task's tolerance for error, not the size of an exact archive. To compare them fairly, we encoded the same files with each method and retained every correction needed to recover every byte.</p>
-<p>All values below are complete framed byte counts (B denotes bytes), including bit-packed indices, rounding corrections, residual codec headers, length and padding. Uniform and weighted use the same 36- or 60-bit lattice index budget per 24 input bytes. The weighted experiment uses the synthetic 16:1 importance profile, not a learned file model or a collaborator's implementation.</p>
+<h2>What we should test together</h2>
+<p>Make the first comparison on a modest open model that both collaborators can run. Use the original full-precision reference, established low-bit baselines and an importance-weighted or teacher-corrected candidate. Increase model size only after the smaller result is reproducible.</p>
 <div class="table-wrap"><table>
-<thead><tr><th scope="col">Input</th><th scope="col">Original (B)</th><th scope="col">Original lossless codec (B)</th><th scope="col">Uniform 36 (B)</th><th scope="col">Weighted 36 (B)</th><th scope="col">Uniform 60 (B)</th><th scope="col">Weighted 60 (B)</th></tr></thead>
+<thead><tr><th scope="col" style="text-align:left">Question</th><th scope="col" style="text-align:left;white-space:normal">Evidence to collect</th></tr></thead>
 <tbody>
-<tr><td>Zeros</td><td>2,400</td><td>404</td><td>858</td><td>858</td><td>1,158</td><td>1,158</td></tr>
-<tr><td>Cyclic byte ramp</td><td>2,400</td><td>469</td><td>1,571</td><td>1,846</td><td>2,065</td><td>2,186</td></tr>
-<tr><td>Leech lattice data</td><td>2,400</td><td>2,104</td><td>2,858</td><td>2,858</td><td>2,831</td><td>2,894</td></tr>
-<tr><td>Leech data with residuals</td><td>2,400</td><td>2,204</td><td>2,858</td><td>2,858</td><td>2,830</td><td>2,890</td></tr>
-<tr><td>C source code</td><td>14,460</td><td>13,670</td><td>17,095</td><td>17,182</td><td>16,670</td><td>17,109</td></tr>
-<tr><td>Technical prose</td><td>20,539</td><td>18,703</td><td>24,401</td><td>24,401</td><td>23,641</td><td>24,105</td></tr>
-<tr><td>Random data</td><td>2,400</td><td>2,404</td><td>2,858</td><td>2,858</td><td>2,836</td><td>2,882</td></tr>
-<tr><td>Gzipped C source</td><td>4,655</td><td>4,659</td><td>5,536</td><td>5,536</td><td>5,487</td><td>5,596</td></tr>
-<tr><td>Gzipped technical prose</td><td>8,097</td><td>8,101</td><td>9,626</td><td>9,626</td><td>9,556</td><td>9,734</td></tr>
+<tr><td>Do the weights fit?</td><td style="text-align:left;white-space:normal">Exact model and parameter count; packed artifact bytes, effective bits including metadata, peak GPU memory, CPU offload.</td></tr>
+<tr><td>Can it still code?</td><td style="text-align:left;white-space:normal">Held-out executable coding tests, pass@1, compiler failures, and comparison with the uncompressed student and teacher.</td></tr>
+<tr><td>Did correction help?</td><td style="text-align:left;white-space:normal">Matched-size student before and after teacher-guided correction; test isolation; reproducible calibration and training settings.</td></tr>
+<tr><td>Does it remember?</td><td style="text-align:left;white-space:normal">KV bytes and effective bits at several context lengths, long-context recall and language-model quality against the same reference.</td></tr>
+<tr><td>Is it practical?</td><td style="text-align:left;white-space:normal">Actual GPU, supported decoding kernels, prefill/decode speed, peak VRAM, context limit, batch size and repeated runs.</td></tr>
 </tbody></table></div>
-<p>For the C source, the best weighted result is <strong>17,109 B</strong> versus the earlier codec's <strong>13,670 B</strong> (25.2% larger). For technical prose, 24,105 B versus 18,703 B (28.9% larger). The earlier codec already uses raw fallback for random and previously gzipped input. The quantization columns deliberately show the full candidate even when raw fallback would be smaller.</p>
-<p>Method: round each grid prediction to an 8-bit value, form a centered modulo-256 residual, zigzag-map it, and compress the entire residual stream with the original native byte codec. Store the packed ranks and residual frame together. Replay the serialized residual frame, verify its exact byte value and length, independently decode the lattice indices arithmetically, and check every reconstructed byte. Source and prose are byte-identical to the prior lossless experiment; gzip is only a test fixture.</p>
-<p>There is no contradiction: task-weighted quantization reduces important errors at a fixed <em>lossy</em> index budget. Exact compression instead requires encoding the missing information, and these residuals cost more than the original codec's direct representation. The result motivates decoder-synchronized prediction and entropy-aware lattice selection, judged by complete lossless frame size rather than squared error.</p>
+<p>Numerion can supply exact arithmetic, implicit geometric representations, reusable optimization primitives, governed search budgets and independently checkable mathematical results. A model-aware integration would need activation-derived sensitivity, correlated error optimization where appropriate, training and evaluation interfaces, and efficient supported inference kernels. We should not claim these are already implemented merely because the mathematical primitive works.</p>
+<p>Josh, the first things worth comparing are the actual effective weight and KV bit rates, how the teacher's correction enters the student, the model and task used, and how much of the memory reduction survives the complete inference workload. We can compare results without requiring you to disclose unpublished internals.</p>
 
-<h2>Improvement: optimize total encoded bits, not distortion</h2>
-<p>The next experiment replaced the squared-error objective with the exact cost of the lattice rank plus all lossless residual prefix bits. For each 24-byte block, Numerion searches finite Leech grids of 3–8 coordinate bits, both parity cosets, and Rice parameters 0–7. The rank costs 24b−36 bits; a residual z costs floor(z/2<sup>k</sup>)+1+k bits. These additive costs let a sparse syndrome trellis find the exact minimum in this admitted family. The lower bound from independent residue minima discards candidates that cannot improve the complete current block.</p>
-<div class="formula">min [24b − 36 + Σ (floor(zᵢ / 2ᵏ) + 1 + k)]</div>
-<p>All index and residual bits share a single packed stream; mode byte and final padding count. There is no stored lattice codebook. On an independently checked 24-byte finite-grid fixture, the complete frame fell from 27 to 12 bytes; a perturbed variant reached 15 bytes. An exhaustive test-only Golay oracle independently confirmed the optima.</p>
-<p>We also competed the cost-lattice compressor against the Burrows–Wheeler transform (BWT), which rearranges symbols reversibly to group related contexts, and move-to-front (MTF) coding, which moves a recently encountered symbol to the front of a shared list. Other reversible candidates include adaptive byte arithmetic coding, differences between consecutive values and predictions based on the last observed successor, run-length and literal coding, Rice coding, and mixed-radix packing of the observed alphabet. The winner is chosen by the actual serialized frame, not a distortion or estimated-entropy score. The same nine byte-identical fixtures were tested again.</p>
-<div class="table-wrap"><table>
-<thead><tr><th scope="col">Input</th><th scope="col">Original (B)</th><th scope="col">Prior lossless (B)</th><th scope="col">Bit-cost lattice (B)</th><th scope="col">Full portfolio (B)</th><th scope="col">Winning representation</th></tr></thead>
-<tbody>
-<tr><td>Zeros</td><td>2,400</td><td>404</td><td>404</td><td><strong>8</strong></td><td>Alphabet radix</td></tr>
-<tr><td>Cyclic byte ramp</td><td>2,400</td><td>469</td><td>469</td><td><strong>34</strong></td><td>Delta + runs + adaptive entropy</td></tr>
-<tr><td>Leech lattice data</td><td>2,400</td><td>2,104</td><td>2,104</td><td><strong>2,104</strong></td><td>Exact lattice index</td></tr>
-<tr><td>Leech data with residuals</td><td>2,400</td><td>2,204</td><td>2,204</td><td><strong>2,204</strong></td><td>Lattice + one residual</td></tr>
-<tr><td>C source code</td><td>14,460</td><td>13,670</td><td>13,661</td><td><strong>4,942</strong></td><td>BWT + MTF + adaptive entropy</td></tr>
-<tr><td>Technical prose</td><td>20,539</td><td>18,703</td><td>18,699</td><td><strong>7,872</strong></td><td>BWT + MTF + adaptive entropy</td></tr>
-<tr><td>Random data</td><td>2,400</td><td>2,404</td><td>2,404</td><td><strong>2,404</strong></td><td>Raw fallback</td></tr>
-<tr><td>Gzipped C source</td><td>4,655</td><td>4,659</td><td>4,659</td><td><strong>4,659</strong></td><td>Raw fallback</td></tr>
-<tr><td>Gzipped technical prose</td><td>8,097</td><td>8,101</td><td>8,101</td><td><strong>8,101</strong></td><td>Raw fallback</td></tr>
-</tbody></table></div>
-<p><strong>C source: 65.8% reduction; technical prose: 61.7% reduction.</strong> Relative to our previous lossless frames these are 63.8% and 57.9% smaller. The original gzip controls were 4,655 B and 8,097 B respectively: the new source-code frame is 6.2% larger than gzip, while the technical prose frame is 2.8% smaller. This is one small matched corpus, not a general compressor ranking.</p>
-<p>Most of the gain on ordinary text comes from the reversible transform and adaptive entropy combination, not the lattice by itself. On lattice-aligned data, the original implicit lattice index remains the winner. Random and already compressed data retain raw fallback; no lossless method is guaranteed to shrink arbitrary input.</p>
-<h3>Follow-up: existing native LZMA2 baseline</h3>
-<p>The earlier table compares calculator byte frames, not every native codec. Numerion already includes governed native Lempel–Ziv–Markov chain algorithm 2 (LZMA2) encoding and decoding and the independently callable Burrows–Wheeler transform (BWT). The same ordinary file bytes were tested using direct native LZMA2 and plain BWT followed by native LZMA2, including complete trial framing and exact serialized replay.</p>
-<table><thead><tr><th>Input</th><th>Calculator portfolio (bytes)</th><th>Direct native LZMA2 (bytes)</th><th>Native BWT + LZMA2 (bytes)</th></tr></thead><tbody><tr><td>C source</td><td>4,942</td><td><strong>4,525</strong></td><td>5,090</td></tr><tr><td>Technical prose</td><td>7,872</td><td><strong>7,659</strong></td><td>8,061</td></tr></tbody></table>
-<p>Use the existing native codec as a baseline before external compressor comparisons. These results do not alter the historical weighted and lattice experiments, and a future unified selector should compete the complete existing mathematical and LZMA2-based frames. <a href="reference.html#native-compression">Native compression reference</a> · <a href="demos/evidence.html#native-codec-comparison">Matched evidence</a>.</p>
-<p>Native entry points: <code>compression.bytes.lattice_optimize(byte_length,packed_bytes)</code>, <code>compression.bytes.optimize(byte_length,packed_bytes)</code>, and <code>compression.bytes.decode(frame)</code>. Both new encoders retain all bits; legacy frames remain readable. The total-cost guarantee is limited to the declared fixed-grid/Rice family and the serialized candidates tested, not all possible encodings or true neural lossless compression.</p>
-
-<h2>Where I think the ideas meet</h2>
-<p>Josh, I think our two directions complement one another. If you are compressing a model's internal memory, you can choose the representation that best preserves the task's behavior at a given memory budget. If you are compressing a file, you can instead choose the representation that minimizes the total stored bits while retaining every correction. Both approaches benefit from implicit mathematical representations, shared predictions and choosing the right cost function.</p>
-<p>The next bridge would be to measure the sensitivity of a real model's values to its outputs, use those measurements to choose the lattice point or trellis path, and account for the complete storage budget. The meaningful comparison would be output quality and inference speed at the same memory cost. We have not performed that neural-model benchmark here.</p>
-
-<h2>What this does — and does not — establish</h2>
-<p>The native experiment proves the selected point minimizes the admitted diagonal-weighted objective within its finite Leech grid; the test separately enumerates Golay words and checks the minimum on four held-out blocks for each objective and bit budget. All returned indices are independently decoded and the exact source residual is checked. It does not establish preserved intelligence, perplexity, key–value cache retrieval accuracy, whole-model inference speed, arbitrary non-diagonal Hessian optimality, or superiority to modern neural quantizers.</p>
-<p>A natural next experiment is to estimate weights from a frozen model's task sensitivity, preserve a separate validation set, evaluate actual model outputs at matching complete memory budgets, then compare against strong scalar, vector and trellis quantization baselines. General correlated error requires a non-diagonal metric and a different or extended solver.</p>
-
-<h2>Mathematical background</h2>
-<p>The mathematical construction is established prior art. Numerion's contribution here is the reusable exact weighted optimization, implicit finite-grid indexing, source residual replay, and the controlled application experiment. See the <a href="https://math.mit.edu/research/highschool/primes/materials/2023/YD/viazovska-yulias-dream-slides-english.pdf">Leech lattice construction from Golay codes</a>, <a href="https://arxiv.org/abs/2402.04396">research on lattice-based model quantization</a>, and <a href="https://arxiv.org/abs/2406.11235">research on trellis-based model quantization</a>. The findings and numerical results on this page are Numerion’s independent work, inspired by Josh Varn’s idea. They are not measurements of Josh’s unpublished system.</p>
-
+<h2>Background and earlier work</h2>
+<p>The underlying mathematics is established prior art. See the <a href="https://math.mit.edu/research/highschool/primes/materials/2023/YD/viazovska-yulias-dream-slides-english.pdf">Leech lattice construction from Golay codes</a>, <a href="https://arxiv.org/abs/2402.04396">QuIP# research on lattice-based model quantization</a> and <a href="https://arxiv.org/abs/2406.11235">QTIP research on trellis-based model quantization</a>. The equal-index comparison above is Numerion's independent synthetic result, not a neural-model benchmark.</p>
+<p>Our <a href="importance-weighted-lattices-history.html">earlier lattice and lossless file experiments</a> remain available with their complete tables and original numerical results. Those tested exact recovery of ordinary data; that is a separate objective and no longer the center of this research note.</p>
 <footer>Numerion · <a href="index.html">Documentation</a> · Independent experimental research note</footer>
 </main>
 </body>

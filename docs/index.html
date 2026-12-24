@@ -217,7 +217,7 @@
       <p>For a supplied compressed tensor circuit of logical shape T × R × S, Numerion verifies the contraction TRS·TR, gradient [TRS·R, TRS·T] and Hessian-vector [TRS, TRS]. Each axis has one retained class, and the five exact comparisons agree. <a href="extreme.html#frontier-tensors">Native tensor result and scope</a>.</p>
       <p class="scope"><strong>Scope:</strong> supplied exact factors and compressed classes, not arbitrary latent tensor discovery or a measured neural-network training speedup.</p>
     </div>
-    <p><a href="importance-weighted-lattices.html">Importance-weighted lattice quantization experiment</a> — exact implicit lattice optimization at equal index budgets, with a synthetic calibrated task, measured distortion tradeoffs, and explicit scope.</p>
+    <p><a href="importance-weighted-lattices.html">Josh Varn’s idea: low-bit AI models on inexpensive GPUs</a> — two-bit weights, teacher-guided recovery of coding skill, KV-cache compression, and Numerion’s independently tested importance-weighted lattice optimization. Includes memory estimates and a proposed matched-budget model experiment.</p>
     <h3>Apply the ingredients to your own models</h3>
     <p>Explore low-rank factorizations of weight or attention-projection matrices, sparse exceptions and redundant parameters; compare contraction orders, exact gradients and Hessian-vector products, and representation or encoding costs. Native joint tensor/radix discovery can look for favorable mathematical structure and a suitable storage representation together. Exact replay can establish lossless equivalence where it applies; approximate compression must be assessed separately for error and downstream model quality.</p>
     <div class="evidence">

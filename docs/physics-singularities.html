@@ -1,48 +1,68 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Numerion · Physics singularities: native transcripts</title><style>
 body{background:#f4efe3;color:#292722;font:1rem/1.6 system-ui,sans-serif;margin:0}main{max-width:65rem;margin:auto;padding:2rem 1rem}h1,h2,h3{font-family:Georgia,serif}h1{font-size:2.5rem}a{color:#315363}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fdfaf3;border:1px solid #d5cbb8;border-radius:.4rem;padding:1rem;font: .87rem/1.45 ui-monospace,monospace}small{color:#5e574d}
-</style></head><body><main><nav><a href="index.html">Numerion</a> · <a href="working-examples.html">Working examples</a></nav><h1>Physics singularities: native calculator transcripts</h1>
-<p><small>Executed against Numerion main checkpoint d1e55aab67eb62e1eabc3a7d8d61cbd243a5c48d. Commands and stdout below are the actual native calculator input and output, including refusals and retained records. No other CAS comparison is claimed.</small></p><section><h2>1. Energy–momentum relation</h2><h3>Inputs</h3><pre>F=simplify([e,p,m,c],e^2-p^2*c^2-m^2*c^4)
+section{margin:2.25rem 0;padding-top:1.25rem;border-top:1px solid #d5cbb8}.comment{color:#416448}.refusal{color:#963e2d}math{font-size:1.32rem;margin:.85rem 0;max-width:100%;overflow-x:auto}.equations{padding:.7rem 1rem;background:#eee8d8;border-left:3px solid #8c7752;margin:1rem 0;overflow-x:auto}table{border-collapse:collapse}th,td{padding:.55rem;text-align:left;vertical-align:top;border-bottom:1px solid #d5cbb8}.why{padding:1.1rem 1.3rem;background:#fdfaf3;border:1px solid #d5cbb8;border-radius:.4rem}h2{line-height:1.25}code{overflow-wrap:anywhere}</style></head><body><main><nav><a href="index.html">Numerion</a> · <a href="working-examples.html">Working examples</a></nav><h1>Physics singularities: native calculator transcripts</h1>
+<div class="why"><h2>Why this matters: Numerion versus the conventional CAS workflow</h2><p>These are not five dedicated physics solvers. The same native mathematical engine reasons about the expressions, their domains, actual singularities and possible solution branches. Conventional CAS also have generic symbolic algorithms; Numerion's distinctive objective is to combine exact calculation, candidate discovery, verification, and reuse in one governed mathematical graph rather than requiring the caller to manually orchestrate a collection of application-specific shortcuts.</p><ul><li><strong>Shared mathematical DAG (directed acyclic graph):</strong> common subexpressions, exact values, conditions and verified relationships are retained as reusable objects instead of repeatedly expanding expression trees.</li><li><strong>Colossus:</strong> proposes and routes mathematical reductions and competing representations.</li><li><strong>Guardian:</strong> checks applicable premises, preserves domains and branches, and verifies admitted certificates. It refuses invalid or unsupported answers rather than silently erasing conditions.</li><li><strong>En Passant:</strong> exploits established mathematical evidence and discoveries as they become available; independently admitted knowledge may be retained and reused rather than recalculated.</li><li><strong>Governor:</strong> controls work and memory and retains scoped results when more discovery is unaffordable. Hereditary-scale inputs need not be materialized.</li></ul><p>Think of the verification aspect as <em>Lean-like checking inside a native CAS</em>: the engine works with mathematical premises, certificates and reusable rules, not solely a formula or a plausible numerical answer. It is not Lean itself, does not implement all of Lean or unrestricted theorem proving, and not every provider currently has the same proof coverage. The ordinary calculator still exposes explicit mathematical operations and policies. No comparative speed claim is made by these examples.</p><p><strong>Example:</strong> simplifying (x²−1)/(x−1) yields x+1 <em>when x≠1</em>. That condition is part of the answer and survives subsequent calculations.</p></div><p><small>Native calculator, PRACTICAL-FRONTIERS-10, commit <code>b5a10372e3fe47a8296f58d0c51c545cd3151c64</code>. Annotated actual inputs and stdout below; green <code>//</code> lines are author notes emitted by the native optional transcript feature. Refusals remain visible. Inputs can be copied directly.</small></p><section><h2>1. Energy–momentum relation</h2><div class="equations"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>E</mi><mn>2</mn></msup><mo>=</mo><msup><mi>p</mi><mn>2</mn></msup><msup><mi>c</mi><mn>2</mn></msup><mo>+</mo><msup><mi>m</mi><mn>2</mn></msup><msup><mi>c</mi><mn>4</mn></msup></math></div><p>Solve both branches of the mass shell, retain excluded denominators, then certify actual massless analytic germs at the singular cone.</p><h3>Input script</h3><pre>:comments on
+<span class="comment">// Check both energy branches against the squared mass shell.</span>
+F=simplify([e,p,m,c],e^2-p^2*c^2-m^2*c^4)
 subs(F,vector.of_four(5,3,4,1))
 subs(F,vector.of_four(-5,3,4,1))
+<span class="comment">// Solve the squared energy equation exactly.</span>
 S=solve(e,e^2-25)
 record.field(S,2)
+<span class="comment">// Real square root must produce the absolute value.</span>
 A=simplify(e,sqrt(e^2))
 :guarded A
 subs(A,-5)
+<span class="comment">// Cancel a factor without erasing the original excluded denominator.</span>
 C=simplify([e,p],(e^2-4*p^2)/(e-2*p))
 :guarded C
 subs(C,vector.of_two(2,1))
 subs(C,vector.of_two(-2,1))
+<span class="comment">// Encode the massless differential equation (energy as a function of momentum).</span>
 G=matrix.from_vector(2,5,vector.concat(vector.of_five(0,1,0,2,0),vector.of_five(0,-4,2,0,0)))
+<span class="comment">// Find consistent initial jets at the singular point.</span>
 I=consistentinit(G,matrix.from_vector(1,2,vector.of_two(0,0)),0,vector.of_three(1,2,100000))
 record.field(record.field(I,0),0)
 verifyconsistentinit(I)
+<span class="comment">// Certify both actual analytic germs, not just formal jet candidates.</span>
 R=autogerm(G,0,matrix.from_vector(1,1,vector.of_one(0)),vector.of_five(1,3,1,100000,10000))
 record.field(record.field(R,0),0)
 verifyautogerm(R)
+:note The two analytic germs and protected cancellation have been checked.
 :quit
-</pre><h3>Outputs</h3><pre>F = x1^(2) - x2^(2)*x4^(2) - x3^(2)*x4^(4) [real x1, x2, x3, x4]
+</pre><h3>Actual output</h3><pre><span class="comment">// Check both energy branches against the squared mass shell.</span>
+F = x1^(2) - x2^(2)*x4^(2) - x3^(2)*x4^(4) [real x1, x2, x3, x4]
 0
 0
+<span class="comment">// Solve the squared energy equation exactly.</span>
 S = triple(0,pair([-25,0,1],[[-20493/4096,-10233/2048],[10233/2048,20493/4096]]),[0,1,0,1,0])
 [0,1,0,1,0]
+<span class="comment">// Real square root must produce the absolute value.</span>
 A = abs(x) [real x]
 abs(x) [real x]
 5
+<span class="comment">// Cancel a factor without erasing the original excluded denominator.</span>
 C = x1 + 2*x2 [real x1, x2; x1 - 2*x2 != 0]
 x1 + 2*x2 [real x1, x2; x1 - 2*x2 != 0]
-refused: status=6
+<span class="refusal">refused: status=6</span>
 0
+<span class="comment">// Encode the massless differential equation (energy as a function of momentum).</span>
 G = [[0,1,0,2,0],[0,-4,2,0,0]]
+<span class="comment">// Find consistent initial jets at the singular point.</span>
 I = pair(triple([[0,1,0,0,0,2],[1,2,0,0,1,1],[2,2,0,1,0,1],[2,2,0,0,2,0],[2,-8,0,0,0,0],[3,1,0,0,0,1]],triple(2,pair(0,pair([[0,1,0,0,2,0],[0,-4,0,0,0,0],[1,1,0,0,0,1]],[[0,-1/4,0,2,0,0],[1,-1/8,0,1,1,0],[2,1/8,0,1,0,1],[2,1/2,0,0,0,0],[7,1,0,0,0,0]])),triple(0,[[0,0,0],[1,0,0],[2,0,0],[3,0,0],[4,0,0]],[[0,0,0]])),pair([[0,1,1]],triple([0,0,0,1],[[0,1,1,0,0,0],[1,1,0,1,0,0],[2,1,0,0,1,0],[3,0,0,0,0,0]],[[0,1,0,0,2,0],[0,-4,0,0,0,0]]))),triple(pair([[0,1,0,2,0],[0,-4,2,0,0]],[[0,0]]),0,[1,2,100000]))
 [[0,1,0,0,0,2],[1,2,0,0,1,1],[2,2,0,1,0,1],[2,2,0,0,2,0],[2,-8,0,0,0,0],[3,1,0,0,0,1]]
 1
+<span class="comment">// Certify both actual analytic germs, not just formal jet candidates.</span>
 R = pair(triple(2,pair(1,1),pair(1,triple([1],pair([[0,1,0,2,0],[0,-4,0,0,0]],[2]),triple(1,pair(triple(pair([[0,1,1,0],[0,-1/4,0,1],[1,1,0,2],[1,-4,0,0]],[[0,-1/4,1,0],[1,-1/4,0,1],[2,1,0,0],[3,0,0,0]]),[[0,1,2],[0,-4,0]],pair(triple(1,pair(0,pair([[0,1,2],[0,-4,0]],[[0,1,0]])),triple(0,[[0,1,2],[0,-4,0],[1,1,1]],[[0,1,1]])),triple([0],[[0,1,1]],[[0,1,2],[0,-4,0]]))),pair(0,0)),pair(2,pair(triple(1,pair([5],[[0,-2,0,0,0]]),pair(triple(1,[[-2,0,0,0]],triple([[-4]],[[0]],pair(0,1))),triple([[0,2,0,1,1]],[0,-2,0],pair(0,[1,3])))),triple(1,pair([5],[[0,2,0,0,0]]),pair(triple(1,[[2,0,0,0]],triple([[4]],[[0]],pair(0,1))),triple([[0,2,0,1,1]],[0,2,0],pair(0,[1,3])))))))))),triple([[0,1,0,2,0],[0,-4,2,0,0]],0,pair([[0]],[1,3,1,100000,10000])))
 2
 1
-</pre></section><section><h2>2. Schwarzschild horizon and curvature</h2><h3>Inputs</h3><pre>F=simplify([r,s],1-s/r)
+<span class="comment">// The two analytic germs and protected cancellation have been checked.</span>
+</pre></section><section><h2>2. Schwarzschild horizon and curvature</h2><div class="equations"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi><mo>(</mo><mi>r</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mn>2</mn><mi>m</mi></mrow><mrow><mi>r</mi></mrow></mfrac><mo>,</mo><mi>r</mi><mo>=</mo><mn>2</mn><mi>m</mi></math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>d</mi><mi>s</mi></mrow><mn>2</mn></msup><mo>=</mo><mo>−</mo><mi>f</mi><msup><mrow><mi>d</mi><mi>v</mi></mrow><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>d</mi><mi>v</mi><mi>d</mi><mi>r</mi><mo>+</mo><msup><mi>r</mi><mn>2</mn></msup><msup><mrow><mi>d</mi><mi>Ω</mi></mrow><mn>2</mn></msup></math></div><p>In units G=c=1, the old radial-coordinate pole is distinguished from a true curvature singularity. The ingoing metric is independently supplied, not obtained by dropping a pole.</p><h3>Input script</h3><pre>:comments on
+<span class="comment">// The symbolic radial factor is 1 - s/r; use s=2 in the remaining checks.</span>
+F=simplify([r,s],1-s/r)
 :guarded F
+<span class="comment">// Test the zero and pole of the original Schwarzschild coordinates.</span>
 G=simplify(r,1-2/r)
 B=simplify(r,1/(1-2/r))
 :guarded G
@@ -51,6 +71,7 @@ subs(G,2)
 subs(B,2)
 subs(G,0)
 subs(B,0)
+<span class="comment">// Classify leading orders at r=2 and r=0 by exact rational endpoint analysis.</span>
 P=matrix.from_vector(1,3,vector.of_three(0,1,1))
 Q=matrix.from_vector(2,3,vector.concat(vector.of_three(0,2,0),vector.of_three(0,1,1)))
 U=calculus.integral.sparse_rational_power_endpoint(P,Q,0,0)
@@ -63,6 +84,7 @@ N=matrix.from_vector(2,3,vector.concat(vector.of_three(0,-2,0),vector.of_three(0
 Z=calculus.integral.sparse_rational_power_endpoint(P,N,0,0)
 record.field(Z,2)
 calculus.integral.verify_sparse_rational_power_endpoint(P,N,0,0,Z)
+<span class="comment">// Check radial null slopes on either side of the horizon.</span>
 T=simplify([r,v],(1-2/r)^2*v^2-1)
 :guarded T
 subs(T,vector.of_two(3,3))
@@ -70,6 +92,7 @@ subs(T,vector.of_two(3,-3))
 subs(T,vector.of_two(1,1))
 subs(T,vector.of_two(1,-1))
 subs(T,vector.of_two(2,0))
+<span class="comment">// Factor into the two null directions; the reciprocal slope excludes r=2.</span>
 S=factor([r,v],((r-2)*v-r)*((r-2)*v+r))
 S
 A=simplify(r,r/(r-2))
@@ -77,35 +100,44 @@ A=simplify(r,r/(r-2))
 subs(A,3)
 subs(A,1)
 subs(A,2)
+<span class="comment">// Try the change to an ingoing coordinate without erasing its original pole.</span>
 E=simplify([r,v,w],-(1-2/r)*(v-w/(1-2/r))^2+w^2/(1-2/r))
 :guarded E
 subs(E,vector.of_three(2,1,1))
+<span class="comment">// Independently supply the regular ingoing metric and evaluate at r=2.</span>
 R=simplify([r,v,w],-(1-2/r)*v^2+2*v*w)
 :guarded R
 subs(R,vector.of_three(2,1,1))
+<span class="comment">// Radial-time metric determinant is -1.</span>
 D=simplify(r,-1+0*(1-2/r))
 :guarded D
 subs(D,2)
+<span class="comment">// Earlier benchmark: verify the supplied Kretschmann scalar (derived independently below).</span>
 K=simplify(r,48/r^6)
 :guarded K
 subs(K,2)
 subs(K,0)
 N=matrix.from_vector(1,3,vector.of_three(0,48,0))
+<span class="comment">// Classify leading orders at r=2 and r=0 by exact rational endpoint analysis.</span>
 P=matrix.from_vector(1,3,vector.of_three(0,1,6))
 L=calculus.integral.sparse_rational_power_endpoint(N,P,0,0)
 record.field(L,2)
 calculus.integral.verify_sparse_rational_power_endpoint(N,P,0,0,L)
+:note At the horizon the old chart has a pole; the ingoing chart is regular.
 :quit
-</pre><h3>Outputs</h3><pre>F = (x1 - x2)/(x1) [real x1, x2; x1 != 0]
+</pre><h3>Actual output</h3><pre><span class="comment">// The symbolic radial factor is 1 - s/r; use s=2 in the remaining checks.</span>
+F = (x1 - x2)/(x1) [real x1, x2; x1 != 0]
 (x1 - x2)/(x1) [real x1, x2; x1 != 0]
+<span class="comment">// Test the zero and pole of the original Schwarzschild coordinates.</span>
 G = (x - 2)/(x) [real x; x != 0]
 B = (x)/(x - 2) [real x; x != 0; x - 2 != 0]
 (x - 2)/(x) [real x; x != 0]
 (x)/(x - 2) [real x; x != 0; x - 2 != 0]
 0
-refused: status=6
-refused: status=6
-refused: status=6
+<span class="refusal">refused: status=6</span>
+<span class="refusal">refused: status=6</span>
+<span class="refusal">refused: status=6</span>
+<span class="comment">// Classify leading orders at r=2 and r=0 by exact rational endpoint analysis.</span>
 P = [[0,1,1]]
 Q = [[0,2,0],[0,1,1]]
 U = triple(pair(0,0),1,pair(1,1/2))
@@ -118,6 +150,7 @@ N = [[0,-2,0],[0,1,1]]
 Z = triple(pair(0,0),1,pair(1,-1/2))
 pair(1,-1/2)
 1
+<span class="comment">// Check radial null slopes on either side of the horizon.</span>
 T = (x1^(2)*x2^(2) - x1^(2) - 4*x1*x2^(2) + 4*x2^(2))/(x1^(2)) [real x1, x2; x1 != 0]
 (x1^(2)*x2^(2) - x1^(2) - 4*x1*x2^(2) + 4*x2^(2))/(x1^(2)) [real x1, x2; x1 != 0]
 0
@@ -125,155 +158,330 @@ T = (x1^(2)*x2^(2) - x1^(2) - 4*x1*x2^(2) + 4*x2^(2))/(x1^(2)) [real x1, x2; x1 
 0
 0
 -1
+<span class="comment">// Factor into the two null directions; the reciprocal slope excludes r=2.</span>
 S = pair(pair(pair(2,[[0,1,1,1],[0,-1,1,0],[0,-2,0,1],[1,1,1,1],[1,1,1,0],[1,-2,0,1]]),pair(1,[[0,1,0,0]])),[[0,1,0,0]])
 pair(pair(pair(2,[[0,1,1,1],[0,-1,1,0],[0,-2,0,1],[1,1,1,1],[1,1,1,0],[1,-2,0,1]]),pair(1,[[0,1,0,0]])),[[0,1,0,0]])
 A = (x)/(x - 2) [real x; x - 2 != 0]
 (x)/(x - 2) [real x; x - 2 != 0]
 3
 -1
-refused: status=6
+<span class="refusal">refused: status=6</span>
+<span class="comment">// Try the change to an ingoing coordinate without erasing its original pole.</span>
 E = ( - x1*x2^(2) + 2*x1*x2*x3 + 2*x2^(2))/(x1) [real x1, x2, x3; x1 != 0; x1 - 2 != 0]
 ( - x1*x2^(2) + 2*x1*x2*x3 + 2*x2^(2))/(x1) [real x1, x2, x3; x1 != 0; x1 - 2 != 0]
-refused: status=6
+<span class="refusal">refused: status=6</span>
+<span class="comment">// Independently supply the regular ingoing metric and evaluate at r=2.</span>
 R = ( - x1*x2^(2) + 2*x1*x2*x3 + 2*x2^(2))/(x1) [real x1, x2, x3; x1 != 0]
 ( - x1*x2^(2) + 2*x1*x2*x3 + 2*x2^(2))/(x1) [real x1, x2, x3; x1 != 0]
 2
+<span class="comment">// Radial-time metric determinant is -1.</span>
 D =  - 1 [real x; x != 0]
  - 1 [real x; x != 0]
 -1
+<span class="comment">// Earlier benchmark: verify the supplied Kretschmann scalar (derived independently below).</span>
 K = (48)/(x^(6)) [real x; x != 0]
 (48)/(x^(6)) [real x; x != 0]
 3/4
-refused: status=6
+<span class="refusal">refused: status=6</span>
 N = [[0,48,0]]
+<span class="comment">// Classify leading orders at r=2 and r=0 by exact rational endpoint analysis.</span>
 P = [[0,1,6]]
 L = triple(pair(1,0),0,pair(-6,48))
 pair(-6,48)
 1
-</pre></section><section><h2>3. Tunneling and a simple turning point</h2><h3>Inputs</h3><pre>F=simplify([p,e,v,m],p^2-2*m*(e-v))
+<span class="comment">// At the horizon the old chart has a pole; the ingoing chart is regular.</span>
+</pre></section><section><h2>3. Schwarzschild: derive curvature from the metric</h2><div class="equations"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>R</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msub><mo>=</mo><mn>0</mn><mo>,</mo><mi>K</mi><mo>=</mo><msub><mi>R</mi><mrow><mi>μ</mi><mi>ν</mi><mi>ρ</mi><mi>σ</mi></mrow></msub><msup><mi>R</mi><mrow><mi>μ</mi><mi>ν</mi><mi>ρ</mi><mi>σ</mi></mrow></msup></math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>K</mi><mo>=</mo><msup><msub><mi>R</mi><mi>B</mi></msub><mn>2</mn></msup><mo>+</mo><mfrac><mrow><mn>8</mn><msup><mrow><mo>‖</mo><msup><mi>∇</mi><mn>2</mn></msup><mi>r</mi><mo>‖</mo></mrow><mn>2</mn></msup></mrow><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>4</mn><msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><msup><mrow><mo>‖</mo><mi>∇</mi><mi>r</mi><mo>‖</mo></mrow><mn>2</mn></msup><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><msup><mi>r</mi><mn>4</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>48</mn><msup><mi>m</mi><mn>2</mn></msup></mrow><mrow><msup><mi>r</mi><mn>6</mn></msup></mrow></mfrac></math></div><p>New: derive the connection, base Ricci tensor, radius Hessian and contractions from the metric using ordinary guarded differentiation and simplification. The supplied general warped-product identity yields the four-dimensional vacuum Ricci conditions and Kretschmann scalar; the final formula is checked, not fed to a black-box Schwarzschild function. In the Lorentzian formula the squared norms denote metric contractions, not Euclidean norms.</p><h3>Input script</h3><pre>:comments on
+<span class="comment">// Derive the curvature from the supplied ingoing Schwarzschild metric.</span>
+<span class="comment">// Units G=c=1; coordinates (v,r), with a unit two-sphere of radius r.</span>
+F=simplify([r,m],1-2*m/r)
+Gvv=simplify([r,m],-F)
+Gvr=simplify([r,m],1)
+Grr=simplify([r,m],0)
+<span class="comment">// Invert the radial-time metric, retaining the original r != 0 condition.</span>
+D=simplify([r,m],Gvv*Grr-Gvr^2)
+Ivv=simplify([r,m],Grr/D)
+Ivr=simplify([r,m],-Gvr/D)
+Irr=simplify([r,m],Gvv/D)
+simplify([r,m],Gvv*Ivv+Gvr*Ivr-1)
+simplify([r,m],Gvv*Ivr+Gvr*Irr)
+simplify([r,m],Gvr*Ivv+Grr*Ivr)
+simplify([r,m],Gvr*Ivr+Grr*Irr-1)
+<span class="comment">// Levi-Civita connection: use metric derivatives (the metric is independent of v).</span>
+A=diff(Gvv,0)
+B=diff(Gvr,0)
+C=diff(Grr,0)
+U=simplify([r,m],-Ivr*A/2)
+V=simplify([r,m],-Irr*A/2)
+W=simplify([r,m],Ivv*A/2)
+X=simplify([r,m],Ivr*A/2)
+Y=simplify([r,m],Ivv*B+Ivr*C/2)
+Z=simplify([r,m],Ivr*B+Irr*C/2)
+<span class="comment">// U,V = Gamma^v_vv, Gamma^r_vv; W,X = Gamma^v_vr, Gamma^r_vr; Y,Z = Gamma^v_rr, Gamma^r_rr.</span>
+<span class="comment">// Ricci components on the two-dimensional base from the coordinate definition.</span>
+DV=diff(V,0)
+DX=diff(X,0)
+DZ=diff(Z,0)
+DT= simplify([r,m],U+X)
+DR= simplify([r,m],W+Z)
+DTr=diff(DT,0)
+DRr=diff(DR,0)
+Rvv=simplify([r,m],DV+DT*U+DR*V-(U^2+2*W*V+X^2))
+Rvr=simplify([r,m],DX-DTr+DT*W+DR*X-(U*W+W*X+V*Y+X*Z))
+Rrr=simplify([r,m],DZ-DRr+DT*Y+DR*Z-(W^2+2*X*Y+Z^2))
+RB=simplify([r,m],Ivv*Rvv+2*Ivr*Rvr+Irr*Rrr)
+<span class="comment">// Warped-product geometry: Hessian(r) = -Gamma^r, grad(r)^2 = g^rr.</span>
+Hvv=simplify([r,m],-V)
+Hvr=simplify([r,m],-X)
+Hrr=simplify([r,m],-Z)
+Lap=simplify([r,m],Ivv*Hvv+2*Ivr*Hvr+Irr*Hrr)
+<span class="comment">// Contract H_ab H_cd g^ac g^bd by first raising one index.</span>
+Jvv=simplify([r,m],Ivv*Hvv+Ivr*Hvr)
+Jvr=simplify([r,m],Ivv*Hvr+Ivr*Hrr)
+Jrv=simplify([r,m],Ivr*Hvv+Irr*Hvr)
+Jrr=simplify([r,m],Ivr*Hvr+Irr*Hrr)
+H2=simplify([r,m],Jvv^2+2*Jvr*Jrv+Jrr^2)
+<span class="comment">// For a unit 2-sphere warped by r, the 4D Ricci tensor is zero iff the base components and sphere coefficient vanish.</span>
+simplify([r,m],Rvv-2*Hvv/r)
+simplify([r,m],Rvr-2*Hvr/r)
+simplify([r,m],Rrr-2*Hrr/r)
+simplify([r,m],1-Irr-r*Lap)
+<span class="comment">// Riemann squared: base curvature squared + mixed curvature + sphere curvature.</span>
+K=simplify([r,m],RB^2+8*H2/r^2+4*(1-Irr)^2/r^4)
+:guarded K
+simplify([r,m],K-48*m^2/r^6)
+<span class="comment">// At m=1, r=2 is regular; r=0 is excluded.</span>
+subs(K,vector.of_two(2,1))
+subs(K,vector.of_two(0,1))
+:note The vacuum Ricci conditions vanish; the horizon is regular, but r=0 is excluded.
+:quit
+</pre><h3>Actual output</h3><pre><span class="comment">// Derive the curvature from the supplied ingoing Schwarzschild metric.</span>
+<span class="comment">// Units G=c=1; coordinates (v,r), with a unit two-sphere of radius r.</span>
+F = (x1 - 2*x2)/(x1) [real x1, x2; x1 != 0]
+Gvv = ( - x1 + 2*x2)/(x1) [real x1, x2; x1 != 0]
+Gvr = 1 [real x1, x2]
+Grr = 0 [real x1, x2]
+<span class="comment">// Invert the radial-time metric, retaining the original r != 0 condition.</span>
+D =  - 1 [real x1, x2; x1 != 0]
+Ivv = 0 [real x1, x2; x1 != 0]
+Ivr = 1 [real x1, x2; x1 != 0]
+Irr = (x1 - 2*x2)/(x1) [real x1, x2; x1 != 0]
+0 [real x1, x2; x1 != 0]
+0 [real x1, x2; x1 != 0]
+0 [real x1, x2; x1 != 0]
+0 [real x1, x2; x1 != 0]
+<span class="comment">// Levi-Civita connection: use metric derivatives (the metric is independent of v).</span>
+A = ( - 2*x2)/(x1^(2)) [real x1, x2; x1 != 0]
+B = 0 [real x1, x2]
+C = 0 [real x1, x2]
+U = (x2)/(x1^(2)) [real x1, x2; x1 != 0]
+V = (x1*x2 - 2*x2^(2))/(x1^(3)) [real x1, x2; x1 != 0]
+W = 0 [real x1, x2; x1 != 0]
+X = ( - x2)/(x1^(2)) [real x1, x2; x1 != 0]
+Y = 0 [real x1, x2; x1 != 0]
+Z = 0 [real x1, x2; x1 != 0]
+<span class="comment">// U,V = Gamma^v_vv, Gamma^r_vv; W,X = Gamma^v_vr, Gamma^r_vr; Y,Z = Gamma^v_rr, Gamma^r_rr.</span>
+<span class="comment">// Ricci components on the two-dimensional base from the coordinate definition.</span>
+DV = ( - 2*x1*x2 + 6*x2^(2))/(x1^(4)) [real x1, x2; x1 != 0]
+DX = (2*x2)/(x1^(3)) [real x1, x2; x1 != 0]
+DZ = 0 [real x1, x2; x1 != 0]
+DT = 0 [real x1, x2; x1 != 0]
+DR = 0 [real x1, x2; x1 != 0]
+DTr = 0 [real x1, x2; x1 != 0]
+DRr = 0 [real x1, x2; x1 != 0]
+Rvv = ( - 2*x1*x2 + 4*x2^(2))/(x1^(4)) [real x1, x2; x1 != 0]
+Rvr = (2*x2)/(x1^(3)) [real x1, x2; x1 != 0]
+Rrr = 0 [real x1, x2; x1 != 0]
+RB = (4*x2)/(x1^(3)) [real x1, x2; x1 != 0]
+<span class="comment">// Warped-product geometry: Hessian(r) = -Gamma^r, grad(r)^2 = g^rr.</span>
+Hvv = ( - x1*x2 + 2*x2^(2))/(x1^(3)) [real x1, x2; x1 != 0]
+Hvr = (x2)/(x1^(2)) [real x1, x2; x1 != 0]
+Hrr = 0 [real x1, x2; x1 != 0]
+Lap = (2*x2)/(x1^(2)) [real x1, x2; x1 != 0]
+<span class="comment">// Contract H_ab H_cd g^ac g^bd by first raising one index.</span>
+Jvv = (x2)/(x1^(2)) [real x1, x2; x1 != 0]
+Jvr = 0 [real x1, x2; x1 != 0]
+Jrv = 0 [real x1, x2; x1 != 0]
+Jrr = (x2)/(x1^(2)) [real x1, x2; x1 != 0]
+H2 = (2*x2^(2))/(x1^(4)) [real x1, x2; x1 != 0]
+<span class="comment">// For a unit 2-sphere warped by r, the 4D Ricci tensor is zero iff the base components and sphere coefficient vanish.</span>
+0 [real x1, x2; x1 != 0]
+0 [real x1, x2; x1 != 0]
+0 [real x1, x2; x1 != 0]
+0 [real x1, x2; x1 != 0]
+<span class="comment">// Riemann squared: base curvature squared + mixed curvature + sphere curvature.</span>
+K = (48*x2^(2))/(x1^(6)) [real x1, x2; x1 != 0]
+(48*x2^(2))/(x1^(6)) [real x1, x2; x1 != 0]
+0 [real x1, x2; x1 != 0]
+<span class="comment">// At m=1, r=2 is regular; r=0 is excluded.</span>
+3/4
+<span class="refusal">refused: status=6</span>
+<span class="comment">// The vacuum Ricci conditions vanish; the horizon is regular, but r=0 is excluded.</span>
+</pre></section><section><h2>4. Tunneling and a simple turning point</h2><div class="equations"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>p</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><mi>m</mi><mo>(</mo><mi>E</mi><mo>−</mo><mi>V</mi><mo>)</mo></math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi><mo>=</mo><mo>±</mo><msqrt><mn>2</mn><mi>m</mi><mo>(</mo><mi>E</mi><mo>−</mo><mi>V</mi><mo>)</mo></msqrt></math></div><p>Real and imaginary branches, root collision, and exact sheet exchange around a turning point. This is not a tunneling transmission coefficient.</p><h3>Input script</h3><pre>:comments on
+<span class="comment">// Check both real momenta in the classically allowed region.</span>
+F=simplify([p,e,v,m],p^2-2*m*(e-v))
 subs(F,vector.of_four(2,6,4,1))
 subs(F,vector.of_four(-2,6,4,1))
+<span class="comment">// Solve real, double-root and imaginary momentum equations.</span>
 A=solve(p,p^2-4)
 record.field(A,2)
 B=solve(p,p^2)
 record.field(B,2)
 C=solve(p,p^2+4)
 record.field(C,2)
+<span class="comment">// Check the complex square root and both signs exactly.</span>
 D=complex.exact.sqrt(-4)
 D
 D^2+4
 (-D)^2+4
+<span class="comment">// Construct the algebraic curve and discover its branch point.</span>
 Q=matrix.from_vector(2,4,vector.concat(vector.of_four(0,1,0,2),vector.of_four(0,-1,1,0)))
 E=newtonsingularcandidates(Q,10000)
 E
+<span class="comment">// Transport sheets around the turning point along a closed loop.</span>
 L=matrix.from_vector(5,2,vector.concat(vector.of_five(1,0,0,1,-1),vector.of_five(0,0,-1,1,0)))
 S=matrix.from_vector(2,2,vector.of_four(1,0,-1,0))
 M=sheetloop(Q,L,S,vector.of_two(12,128))
 record.field(M,0)
 verifysheetloop(M)
+<span class="comment">// Apply an odd hereditary repetition without traversing the loop H times.</span>
 H=2^(2^(2^16))
 K=sheetpower(M,H+1)
 record.field(K,0)
 verifysheetpower(K)
+:note The odd loop repetition exchanges the sheets.
 :quit
-</pre><h3>Outputs</h3><pre>F = x1^(2) - 2*x2*x4 + 2*x3*x4 [real x1, x2, x3, x4]
+</pre><h3>Actual output</h3><pre><span class="comment">// Check both real momenta in the classically allowed region.</span>
+F = x1^(2) - 2*x2*x4 + 2*x3*x4 [real x1, x2, x3, x4]
 0
 0
+<span class="comment">// Solve real, double-root and imaginary momentum equations.</span>
 A = triple(0,pair([-4,0,1],[[-2049/1024,-4095/2048],[4095/2048,2049/1024]]),[0,1,0,1,0])
 [0,1,0,1,0]
 B = triple(0,pair([0,1],[[0,0]]),[0,1,0])
 [0,1,0]
 C = triple(0,pair([4,0,1],0),[0])
 [0]
+<span class="comment">// Check the complex square root and both signs exactly.</span>
 D = (0+2*i)
 (0+2*i)
 0
 0
+<span class="comment">// Construct the algebraic curve and discover its branch point.</span>
 Q = [[0,1,0,2],[0,-1,1,0]]
 E = [[1,2,2,-1,1],[1,2,2,1,1]]
 [[1,2,2,-1,1],[1,2,2,1,1]]
+<span class="comment">// Transport sheets around the turning point along a closed loop.</span>
 L = [[1,0],[0,1],[-1,0],[0,-1],[1,0]]
 S = [[1,0],[-1,0]]
 M = [retained structured record; binding value id=20]
 [1,0]
 1
+<span class="comment">// Apply an odd hereditary repetition without traversing the loop H times.</span>
 H = [retained rational; binding value id=23]
 K = [retained structured record; binding value id=24]
 [1,0]
 1
-</pre></section><section><h2>4. Double barrier: direct sheet atlas attempt</h2><h3>Inputs</h3><pre>F=simplify([x,p],p^2+(x^2-1)^2-1/4)
+<span class="comment">// The odd loop repetition exchanges the sheets.</span>
+</pre></section><section><h2>5. Double barrier: direct sheet atlas attempt</h2><div class="equations"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>p</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>−</mo><msup><mrow><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup></math></div><p>A deliberately retained refusal: the direct atlas did not admit this path at the supplied policy. No fictitious certificate is substituted.</p><h3>Input script</h3><pre>:comments on
+<span class="comment">// Encode the quartic double-barrier energy relation.</span>
+F=simplify([x,p],p^2+(x^2-1)^2-1/4)
 :guarded F
 subs(F,vector.of_two(1,1/2))
 subs(F,vector.of_two(1,-1/2))
+<span class="comment">// Isolate the real turning points.</span>
 S=solve(x,(x^2-1)^2-1/4)
 record.field(S,2)
+<span class="comment">// Encode the two-sheet algebraic curve.</span>
 P=matrix.from_vector(4,4,vector.concat(vector.concat(vector.of_four(0,1,0,2),vector.of_four(0,1,4,0)),vector.concat(vector.of_four(0,-2,2,0),vector.of_four(0,3/4,0,0))))
+<span class="comment">// Specify two based loops around different turning points.</span>
 L=matrix.from_vector(5,2,vector.concat(vector.of_five(1,0,3/4,1/4,1/2),vector.of_five(0,3/4,-1/4,1,0)))
 R=matrix.from_vector(5,2,vector.concat(vector.of_five(1,0,5/4,-1/4,3/2),vector.of_five(0,5/4,1/4,1,0)))
+<span class="comment">// Attempt direct numerical sheet-atlas admission at the stated budget.</span>
 A=monodromyatlas(P,record.pair(L,record.pair(R,0)),vector.of_three(8,48,0),vector.of_two(11,256))
 verifymonodromyatlas(A)
+<span class="comment">// Try the group commutator; after an atlas refusal there is no admitted A.</span>
 W=record.pair(record.pair(0,1),record.pair(record.pair(1,1),record.pair(record.pair(0,-1),record.pair(record.pair(1,-1),0))))
+<span class="comment">// Do not interpret a missing atlas as a mathematical identity.</span>
 C=monodromyword(A,W)
 record.field(C,0)
 verifymonodromyword(C)
+:note A refusal means no admitted direct atlas for this request; see the exact winding route next.
 :quit
-</pre><h3>Outputs</h3><pre>F = x1^(4) - 2*x1^(2) + x2^(2) + 3/4 [real x1, x2]
+</pre><h3>Actual output</h3><pre><span class="comment">// Encode the quartic double-barrier energy relation.</span>
+F = x1^(4) - 2*x1^(2) + x2^(2) + 3/4 [real x1, x2]
 x1^(4) - 2*x1^(2) + x2^(2) + 3/4 [real x1, x2]
 0
 0
+<span class="comment">// Isolate the real turning points.</span>
 S = triple(0,pair([3/4,0,-2,0,1],[[-5017/4096,-627/512],[-2897/4096,-181/256],[181/256,2897/4096],[627/512,5017/4096]]),[0,1,0,1,0,1,0,1,0])
 [0,1,0,1,0,1,0,1,0]
+<span class="comment">// Encode the two-sheet algebraic curve.</span>
 P = [[0,1,0,2],[0,1,4,0],[0,-2,2,0],[0,3/4,0,0]]
+<span class="comment">// Specify two based loops around different turning points.</span>
 L = [[1,0],[3/4,1/4],[1/2,0],[3/4,-1/4],[1,0]]
 R = [[1,0],[5/4,-1/4],[3/2,0],[5/4,1/4],[1,0]]
-refused: status=9
-refused: status=1
+<span class="comment">// Attempt direct numerical sheet-atlas admission at the stated budget.</span>
+<span class="refusal">refused: status=9</span>
+<span class="refusal">refused: status=1</span>
+<span class="comment">// Try the group commutator; after an atlas refusal there is no admitted A.</span>
 W = pair(pair(0,1),pair(pair(1,1),pair(pair(0,-1),pair(pair(1,-1),0))))
-refused: status=1
-refused: status=1
-refused: status=1
-</pre></section><section><h2>5. Double barrier: exact winding certificate</h2><h3>Inputs</h3><pre>F=simplify([x,p],p^2+(x^2-1)^2-1/4)
+<span class="comment">// Do not interpret a missing atlas as a mathematical identity.</span>
+<span class="refusal">refused: status=1</span>
+<span class="refusal">refused: status=1</span>
+<span class="refusal">refused: status=1</span>
+<span class="comment">// A refusal means no admitted direct atlas for this request; see the exact winding route next.</span>
+</pre></section><section><h2>6. Double barrier: exact winding certificate</h2><div class="equations"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>w</mi><mo>(</mo><mi>γ</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><mi>π</mi><mi>i</mi></mrow></mfrac><mo>∮</mo><mfrac><mrow><mi>P</mi><mo>′</mo><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><mi>z</mi><mo>)</mo></mrow></mfrac><mi>d</mi><mi>z</mi></math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>σ</mi><mn>1</mn></msub><mo>=</mo><msub><mi>σ</mi><mn>2</mn></msub><mo>=</mo><mo>(</mo><mn>1</mn><mn>2</mn><mo>)</mo><mo>,</mo><msub><mi>σ</mi><mn>1</mn></msub><msub><mi>σ</mi><mn>2</mn></msub><msup><msub><mi>σ</mi><mn>1</mn></msub><mn>−1</mn></msup><msup><msub><mi>σ</mi><mn>2</mn></msub><mn>−1</mn></msup><mo>=</mo><mi>I</mi></math></div><p>The radicand has winding one along each loop, so both actions exchange the same two sheets. Their commutator is identity; this does not establish noncommuting wave transfer.</p><h3>Input script</h3><pre>:comments on
+<span class="comment">// Use the same quartic energy curve and turning points.</span>
+F=simplify([x,p],p^2+(x^2-1)^2-1/4)
 :guarded F
 subs(F,vector.of_two(1,1/2))
 subs(F,vector.of_two(1,-1/2))
 S=solve(x,(x^2-1)^2-1/4)
 record.field(S,2)
+<span class="comment">// Specify the curve and the same two based loops.</span>
 P=matrix.from_vector(4,4,vector.concat(vector.concat(vector.of_four(0,1,0,2),vector.of_four(0,1,4,0)),vector.concat(vector.of_four(0,-2,2,0),vector.of_four(0,3/4,0,0))))
 L=matrix.from_vector(5,2,vector.concat(vector.of_five(1,0,3/4,1/4,1/2),vector.of_five(0,3/4,-1/4,1,0)))
 R=matrix.from_vector(5,2,vector.concat(vector.of_five(1,0,5/4,-1/4,3/2),vector.of_five(0,5/4,1/4,1,0)))
+<span class="comment">// Use the radicand polynomial: logarithmic winding decides the square-root sheet action.</span>
 N=vector.of_five(-3/4,0,2,0,-1)
 Q=vector.of_one(1)
+<span class="comment">// Verify the exact winding of the first loop.</span>
 A=logmonodromy(N,Q,L,1)
 record.field(A,0)
 verifylogmonodromy(A)
+<span class="comment">// Verify the exact winding of the second loop.</span>
 B=logmonodromy(N,Q,R,1)
 record.field(B,0)
 verifylogmonodromy(B)
+<span class="comment">// The signed windings cancel in the commutator; this is a two-sheet permutation result.</span>
 C=record.field(A,0)+record.field(B,0)-record.field(A,0)-record.field(B,0)
 C
+:note The commutator is the identity on the two sheets, not a wave-transfer matrix.
 :quit
-</pre><h3>Outputs</h3><pre>F = x1^(4) - 2*x1^(2) + x2^(2) + 3/4 [real x1, x2]
+</pre><h3>Actual output</h3><pre><span class="comment">// Use the same quartic energy curve and turning points.</span>
+F = x1^(4) - 2*x1^(2) + x2^(2) + 3/4 [real x1, x2]
 x1^(4) - 2*x1^(2) + x2^(2) + 3/4 [real x1, x2]
 0
 0
 S = triple(0,pair([3/4,0,-2,0,1],[[-5017/4096,-627/512],[-2897/4096,-181/256],[181/256,2897/4096],[627/512,5017/4096]]),[0,1,0,1,0,1,0,1,0])
 [0,1,0,1,0,1,0,1,0]
+<span class="comment">// Specify the curve and the same two based loops.</span>
 P = [[0,1,0,2],[0,1,4,0],[0,-2,2,0],[0,3/4,0,0]]
 L = [[1,0],[3/4,1/4],[1/2,0],[3/4,-1/4],[1,0]]
 R = [[1,0],[5/4,-1/4],[3/2,0],[5/4,1/4],[1,0]]
+<span class="comment">// Use the radicand polynomial: logarithmic winding decides the square-root sheet action.</span>
 N = [-3/4,0,2,0,-1]
 Q = [1]
+<span class="comment">// Verify the exact winding of the first loop.</span>
 A = triple(1,1,triple(pair([-3/4,0,2,0,-1],[1]),[[1,0],[3/4,1/4],[1/2,0],[3/4,-1/4],[1,0]],1))
 1
 1
+<span class="comment">// Verify the exact winding of the second loop.</span>
 B = triple(1,1,triple(pair([-3/4,0,2,0,-1],[1]),[[1,0],[5/4,-1/4],[3/2,0],[5/4,1/4],[1,0]],1))
 1
 1
+<span class="comment">// The signed windings cancel in the commutator; this is a two-sheet permutation result.</span>
 C = 0
 0
-</pre></section><section><h2>Interpretation and scope</h2>
-<ul><li>At c=1, p=3 and rest mass 4, both E=5 and E=-5 satisfy the supplied squared equation. Real sqrt(E²)=abs(E). Cancellation retains the original excluded denominator. With rest mass fixed to zero, c=2 and momentum as independent variable, the second jet and the analytic germ receipts admit both slopes ±2. These are mathematical branches, not evidence that negative physical energy is realized.</li>
-<li>In Schwarzschild units with horizon radius 2, the two radial metric factors have leading orders +1 and -1 at r=2. The singular coordinate transformation is not evaluable there. A separately supplied ingoing metric form is regular at the same radius, with radial-time determinant -1. The supplied Schwarzschild Kretschmann scalar 48/r⁶ is 3/4 at r=2 and has a sixth-order pole at r=0. This is not a curvature tensor computation from scratch; the formula was an input.</li>
-<li>The nonrelativistic momentum equation admits real branches at positive kinetic energy, a double root at a simple turning point, and imaginary momentum for negative kinetic energy. The verified two-sheet loop interchanges branches, including the odd hereditary repetition. This is a momentum branch calculation, not a full tunneling transmission solution.</li>
-<li>For the double barrier, the direct sheet atlas refused the provided path/budget. The exact rational logarithmic monodromy provider instead verifies one winding of the radicand around zero on each loop. Both loops therefore swap the two square-root sheets. Their commutator is trivial (the two-sheet permutation group is abelian); the winding sum is exactly zero. Noncommuting wave-transfer matrices or higher-sheet monodromy are different mathematical objects and are not established by this example.</li></ul>
-<p>These are tests of guarded symbolic mathematics and exact certificates on supplied physical models, not new physical laws. A certificate verifies its admitted mathematical statement; it does not validate the physical assumptions.</p></section><section><h2>Reading the calculator transcript</h2><p>Every line executes when entered. <code>A=simplify(...)</code> constructs, evaluates and retains a guarded value immediately; Guardian's domain conditions are already active. <code>:guarded A</code> is a read-only inspection command for the existing binding, not an instruction to prepare or enable guarding for later calculation. It is redundant when ordinary output already shows the conditions.</p><table><thead><tr><th>Status</th><th>Meaning in these transcripts</th></tr></thead><tbody><tr><td>6</td><td>Domain violation, for example substituting at the original excluded pole. This is expected in the deliberate boundary controls.</td></tr><tr><td>9</td><td>Output/result admission limit: the direct sheet-atlas route did not produce its requested certificate under the supplied case and policy. This is an actual limitation, not a mathematical impossibility claim.</td></tr><tr><td>1</td><td>Invalid request/input. Here subsequent expressions refer to a binding that the preceding failed operation did not create.</td></tr></tbody></table><p>The separate exact winding transcript proves the two-sheet double-barrier loop behavior without the failed atlas route. No unsupported result is treated as a proof. The original inputs and outputs above remain unchanged.</p></section></main></body></html>
+<span class="comment">// The commutator is the identity on the two sheets, not a wave-transfer matrix.</span>
+</pre></section><section><h2>Interpretation and scope</h2><ul><li>Both squared energy roots are mathematical solutions, not proof of physical negative energy.</li><li>The ingoing Schwarzschild chart has radial-time determinant −1; the new metric derivation establishes vacuum Ricci components and K=48m²/r⁶, finite at r=2m for m&gt;0 and singular at r=0 for nonzero m. The metric family and general warped-product identity are supplied; the full Einstein field equation has not been solved for an unknown metric.</li><li>The turning-point and double-barrier cases establish branch behavior, not scattering transmission or general wave-transfer monodromy.</li></ul></section><section><h2>Reading the calculator transcript</h2><p>Every line executes when entered. <code>A=simplify(...)</code> constructs, evaluates and retains a guarded value immediately; Guardian's domain conditions are already active. <code>:guarded A</code> is a read-only inspection command for the existing binding, not an instruction to prepare or enable guarding for later calculation. It is redundant when ordinary output already shows the conditions.</p><table><thead><tr><th>Status</th><th>Meaning in these transcripts</th></tr></thead><tbody><tr><td>6</td><td>Domain violation, for example substituting at the original excluded pole. This is expected in the deliberate boundary controls.</td></tr><tr><td>9</td><td>Output/result admission limit: the direct sheet-atlas route did not produce its requested certificate under the supplied case and policy. This is an actual limitation, not a mathematical impossibility claim.</td></tr><tr><td>1</td><td>Invalid request/input. Here subsequent expressions refer to a binding that the preceding failed operation did not create.</td></tr></tbody></table><p>The separate exact winding transcript proves the two-sheet double-barrier loop behavior without the failed atlas route. No unsupported result is treated as a proof. The annotations are not mathematical output or certificates.</p><h3>Comments and annotated output</h3><p>Start with <code>// explain the mathematics</code> on any input line or after an expression. By default comments are silent. <code>:comments on</code> (or <code>--comments on</code>) echoes source comments into stdout; <code>:note TEXT</code> emits an author-supplied comment after a result when enabled. <code>:comments off</code> restores raw machine output. Comment text never enters the mathematical parser or changes a receipt. File command paths and note text are opaque; use a separate source comment before a raw path.</p></section></main></body></html>

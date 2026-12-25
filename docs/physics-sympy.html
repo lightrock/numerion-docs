@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numerion · What happens if you try this with SymPy?</title>
+<style>
+body{background:#f4efe3;color:#292722;font:1rem/1.6 system-ui,sans-serif;margin:0}main{max-width:65rem;margin:auto;padding:2rem 1rem}h1,h2,h3{font-family:Georgia,serif}h1{font-size:2.5rem;line-height:1.12;margin-bottom:.65rem}h2{line-height:1.25}a{color:#315363}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fdfaf3;border:1px solid #d5cbb8;border-radius:.4rem;padding:1rem;font:.87rem/1.45 ui-monospace,monospace}small{color:#5e574d}section{margin:2.25rem 0;padding-top:1.25rem;border-top:1px solid #d5cbb8}.why{padding:1.1rem 1.3rem;background:#fdfaf3;border:1px solid #d5cbb8;border-radius:.4rem}.equations{padding:.7rem 1rem;background:#eee8d8;border-left:3px solid #8c7752;margin:1rem 0;overflow-x:auto}math{font-size:1.25rem}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:.55rem;text-align:left;vertical-align:top;border-bottom:1px solid #d5cbb8}th{font-weight:650}.pass{color:#416448;font-weight:650}.wrong{color:#963e2d;font-weight:650}.muted{color:#5e574d}code{overflow-wrap:anywhere}details{margin:1rem 0}summary{cursor:pointer;color:#315363;font-weight:600}ul{padding-left:1.5rem}nav{font-size:.94rem}@media(max-width:36rem){h1{font-size:2rem}main{padding:1.4rem .8rem}th,td{padding:.45rem}}
+</style>
+</head>
+<body><main>
+<nav><a href="index.html">Numerion</a> · <a href="working-examples.html">Working examples</a> · <a href="physics-singularities.html">Physics singularities</a></nav>
+<h1>What happens if you try this with SymPy?</h1>
+<p>We asked SymPy to do the same selected mathematics as the <a href="physics-singularities.html">native physics singularities transcripts</a>, using its own symbolic tools. It does the ordinary algebra and the supplied Schwarzschild geometry very well. But the result is quite different when the mathematics depends on preserving domains, analytic germs and complex branches.</p>
+<p><small>Executed comparison: Python 3.12.16, SymPy 1.14.0, mpmath 1.3.0. Numerion results are from the linked, release-identified native transcripts; Numerion was not rerun for this comparison. This is a functional comparison, not a timing benchmark.</small></p>
+<div class="why">
+<h2 style="margin-top:0">The surprise: a wrong winding number, not a refusal</h2>
+<p>On both double-barrier paths, direct symbolic integration of the logarithmic derivative returned zero. The correct winding is one. Exact algebraic root counting, independent numerical quadrature and Numerion's verified winding certificates all agree.</p>
+<div class="table-wrap"><table><thead><tr><th>Closed contour</th><th>SymPy symbolic integration</th><th>Numerion verified</th><th>Independent exact check</th></tr></thead><tbody><tr><td>Left turning point</td><td class="wrong">0</td><td class="pass">1</td><td>1</td></tr><tr><td>Right turning point</td><td class="wrong">0</td><td class="pass">1</td><td>1</td></tr></tbody></table></div>
+<p>The erroneous zero predicts no sheet exchange. The correct odd winding exchanges the two square-root sheets.</p>
+</div>
+<p><strong>Reproduce it:</strong> <a href="physics-sympy-reproduce.py">complete executable Python comparison</a> (all tests, including independent checks). In a Python environment with SymPy 1.14.0 and mpmath 1.3.0 installed, run <code>python physics-sympy-reproduce.py</code>. No Numerion installation is required for the SymPy-side test.</p>
+
+<section><h2>1. Einstein: the supplied Schwarzschild metric</h2>
+<p>SymPy passes. Its built-in <code>metric_to_Riemann_components</code> constructs the full four-dimensional Riemann tensor from the supplied ingoing Schwarzschild metric. We contracted it explicitly using the metric and its inverse, without supplying the Schwarzschild curvature formula or the warped-product identity.</p>
+<div class="equations"><math display="block"><mrow><mi>d</mi><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mo>−</mo><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mn>2</mn><mi>m</mi></mrow><mi>r</mi></mfrac><mo>)</mo><mi>d</mi><msup><mi>v</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>d</mi><mi>v</mi><mi>d</mi><mi>r</mi><mo>+</mo><msup><mi>r</mi><mn>2</mn></msup><mi>d</mi><msup><mi>Ω</mi><mn>2</mn></msup></mrow></math><math display="block"><mrow><msub><mi>R</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msub><mo>=</mo><mn>0</mn><mo>,</mo><mi>K</mi><mo>=</mo><mfrac><mrow><mn>48</mn><msup><mi>m</mi><mn>2</mn></msup></mrow><msup><mi>r</mi><mn>6</mn></msup></mfrac></mrow></math></div>
+<h3>Actual SymPy output</h3><pre><code>Ricci: Matrix([[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]])
+metric determinant: -sin(theta)**2*r**4
+K: 48*m**2/r**6
+K horizon/center (m=1): 3/4 zoo</code></pre>
+<p>At <em>m</em>=1 and <em>r</em>=2, the curvature is finite (3/4); at <em>r</em>=0, SymPy reports <code>zoo</code> (complex infinity). The full determinant also records the spherical-coordinate degeneracy at the polar axis. Numerion's independent demonstration derives the same vacuum Ricci conditions and curvature with a supplied general warped-product identity. Neither experiment solves the unrestricted Einstein field equations for an unknown metric.</p>
+<details><summary>View the full four-dimensional SymPy calculation</summary><pre><code>import sympy as s
+from itertools import product
+from sympy.diffgeom import Manifold, Patch, CoordSystem, TensorProduct, metric_to_Riemann_components
+m = s.Symbol(&quot;m&quot;, real=True)
+
+# 3. Full 4D Riemann tensor and contraction from the supplied ingoing metric.
+M = Manifold(&quot;M&quot;, 4)
+P = Patch(&quot;P&quot;, M)
+co = CoordSystem(&quot;EF&quot;, P, s.symbols(&quot;v r theta phi&quot;, real=True))
+V,R,T,Ph = co.base_scalars()
+dv,dr,dt,dp = co.base_oneforms()
+tp = TensorProduct
+metric = (-(1-2*m/R)*tp(dv,dv)+tp(dv,dr)+tp(dr,dv)
+          +R**2*tp(dt,dt)+R**2*s.sin(T)**2*tp(dp,dp))
+upper = metric_to_Riemann_components(metric)
+n = range(4)
+Ric = s.Matrix(4,4,lambda b,d: s.simplify(sum(upper[a,b,a,d] for a in n)))
+g = s.Matrix([[-1+2*m/R,1,0,0],[1,0,0,0],
+              [0,0,R**2,0],[0,0,0,R**2*s.sin(T)**2]])
+gi = g.inv().applyfunc(s.simplify)
+lower = {(a,b,c,d):s.simplify(sum(g[a,k]*upper[k,b,c,d] for k in n))
+         for a,b,c,d in product(n,repeat=4)}
+lower = {idx:val for idx,val in lower.items() if val != 0}
+K = s.simplify(sum(A*B*gi[a,e]*gi[b,f]*gi[c,h]*gi[d,i]
+                   for (a,b,c,d),A in lower.items()
+                   for (e,f,h,i),B in lower.items()
+                   if gi[a,e]!=0 and gi[b,f]!=0 and gi[c,h]!=0 and gi[d,i]!=0))
+print(&quot;Ricci:&quot;, Ric)
+print(&quot;metric determinant:&quot;, s.simplify(g.det()))
+print(&quot;K:&quot;, K)
+print(&quot;K horizon/center (m=1):&quot;, K.subs({R:2,m:1}), K.subs({R:0,m:1}))</code></pre></details>
+</section>
+
+<section><h2>2. Schwarzschild horizon: same formula, different domain</h2>
+<p>With <em>f</em>=1−2/<em>r</em>, the old coordinate transformation contains divisions by <em>f</em>; it is not defined at <em>r</em>=2. Algebraically canceling these divisions yields the expression for a regular ingoing metric, but does not extend the domain of the original coordinate transformation.</p>
+<div class="equations"><math display="block"><mrow><mo>−</mo><mi>f</mi><msup><mrow><mo>(</mo><mi>v</mi><mo>−</mo><mfrac><mi>w</mi><mi>f</mi></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mfrac><msup><mi>w</mi><mn>2</mn></msup><mi>f</mi></mfrac><mo>=</mo><mo>−</mo><mi>f</mi><msup><mi>v</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>v</mi><mi>w</mi><mspace width="1em"/><mo>(</mo><mi>r</mi><mo>≠</mo><mn>0</mn><mo>,</mo><mi>r</mi><mo>≠</mo><mn>2</mn><mo>)</mo></mrow></math></div>
+<h3>SymPy input</h3><pre><code>import sympy as s
+r,v,w = s.symbols(&quot;r v w&quot;, real=True)
+f = 1-2/r
+old = -f*(v-w/f)**2+w**2/f
+new = -f*v**2+2*v*w
+point = {r:2,v:1,w:1}
+print(old.subs(point), s.simplify(old).subs(point), new.subs(point))</code></pre>
+<h3>Actual output</h3><pre><code>old chart raw/simplified, independently supplied regular chart: zoo 2 2
+chart equality residual off the excluded points: 0
+reciprocal at r=0: 0
+null slopes: [-r/(r - 2), r/(r - 2)]
+leading terms at horizon (f, 1/f), at center (K for m=1): x/2 2/x 48/x**6</code></pre>
+<div class="table-wrap"><table><thead><tr><th>Operation at the horizon</th><th>SymPy</th><th>Numerion</th></tr></thead><tbody><tr><td>Original singular transformation</td><td><code>zoo</code> before simplification</td><td>Domain refusal (status 6)</td></tr><tr><td>Simplified original transformation</td><td><code>2</code>; exclusion lost</td><td>Domain refusal (status 6)</td></tr><tr><td>Independently supplied regular metric</td><td>2</td><td>2</td></tr></tbody></table></div>
+<p>Both systems perform the algebra correctly away from the excluded points. The distinction is semantic: Guardian retains the exclusion as part of the value. SymPy's ordinary expressions and simplification do not automatically retain that provenance. The new metric genuinely is regular on the horizon; the original transformation is not. A deliberate extension or explicit domain tracking can be implemented in SymPy by its caller.</p>
+<p>The simpler cancellation (e²−4p²)/(e−2p) illustrates the same distinction: SymPy returns <code>nan</code> before simplification and <code>4</code> afterward at (e,p)=(2,1), while Numerion retains the condition e−2p≠0. These are domain-retention tests, not claims that algebraic cancellation itself is wrong.</p>
+</section>
+
+<section><h2>3. Singular equations: finding actual analytic germs</h2>
+<p>In the massless example with c=2, the constraint is E(p)²=4p², with E(0)=0. The two analytic germs are E(p)=−2p and E(p)=2p. Testing the algebraic equation and its differentiated constraint gives:</p>
+<h3>SymPy input</h3><pre><code>import sympy as s
+t = s.Symbol(&quot;t&quot;, real=True)
+Y = s.Function(&quot;Y&quot;)(t)
+print(s.solve(Y**2-4*t**2,Y))
+print(s.dsolve(Y**2-4*t**2,Y,ics={Y.subs(t,0):0}))
+print(s.dsolve(Y*s.diff(Y,t)-4*t,Y,ics={Y.subs(t,0):0}))</code></pre>
+<h3>Actual output</h3><pre><code>algebraic solve: [-2*t, 2*t]
+direct dsolve: []
+differentiated dsolve: [Eq(Y(t), -2*Abs(t)), Eq(Y(t), 2*Abs(t))]
+analytic germ residuals: [0, 0]</code></pre>
+<p>Algebraic <code>solve</code> succeeds. The direct <code>dsolve</code> call is not a general algebraic/differential-algebraic solver and returns an empty list here. The differentiated equation produces the two absolute-value branches, which satisfy the equation away from zero but are not differentiable at zero. An initial value alone does not certify an analytic germ there. A caller can recover the correct germs by solving the original algebraic constraint and proving they extend analytically.</p>
+<p>In the native transcript, <code>consistentinit</code> determines consistent jets; <code>autogerm</code> discovers two analytic germs and <code>verifyautogerm</code> accepts their certificates. This is a comparison of the tested operations, not a claim that SymPy cannot represent or verify either analytic solution.</p>
+</section>
+
+<section><h2>4. Algebraic turning points: SymPy passes</h2>
+<p>For p²=4, p²=0 and p²=−4, SymPy gives the roots and their multiplicities exactly. It also finds the collision at (x,p)=(0,0) on p²=x, the square-root sheet sign change after a supplied polar rotation, and the four roots of the double-barrier polynomial.</p>
+<h3>Actual output</h3><pre><code>mass-shell roots: [-c*sqrt(c**2*m**2 + p**2), c*sqrt(c**2*m**2 + p**2)]
+real square root: Abs(e)
+momentum roots with multiplicities: [{-2: 1, 2: 1}, {0: 2}, {-2*I: 1, 2*I: 1}]
+simple branch point: [(0, 0)]
+simple loop endpoint sheet: -1
+quartic roots: [-sqrt(2)/2, sqrt(2)/2, -sqrt(6)/2, sqrt(6)/2]</code></pre>
+<p>These are mathematical branches and algebraic turning points; they do not by themselves compute quantum-mechanical transmission or scattering coefficients. The single-loop test supplies the polar rotation rather than discovering an arbitrary path certificate.</p>
+</section>
+
+<section><h2>5. Double barrier: the symbolic contour error</h2>
+<p>We used the exact same polynomial and counterclockwise rational polygonal contours as Sections 5–6 of the native physics transcript. They start and end at z=1.</p>
+<div class="equations"><math display="block"><mrow><mi>P</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>−</mo><msup><mrow><mo>(</mo><msup><mi>z</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup></mrow></math><math display="block"><mrow><mi>w</mi><mo>(</mo><mi>γ</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><mi>i</mi></mrow></mfrac><msubsup><mo>∮</mo><mi>γ</mi><mrow></mrow></msubsup><mfrac><mrow><msup><mi>P</mi><mo>′</mo></msup><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><mi>z</mi><mo>)</mo></mrow></mfrac><mi>d</mi><mi>z</mi></mrow></math></div>
+<h3>Minimal SymPy reproducer</h3><pre><code>import sympy as s
+z = s.Symbol(&quot;z&quot;)
+t = s.Symbol(&quot;t&quot;, real=True)
+Q, I = s.Rational, s.I
+P = Q(1,4)-(z*z-1)**2
+loops = [
+    [1,Q(3,4)+I/4,Q(1,2),Q(3,4)-I/4,1],
+    [1,Q(5,4)-I/4,Q(3,2),Q(5,4)+I/4,1],
+]
+for L in loops:
+    total = 0
+    for a,b in zip(L,L[1:]):
+        integrand = s.cancel((b-a)*(s.diff(P,z)/P).subs(z,a+t*(b-a)))
+        total += s.integrate(integrand,(t,0,1))
+    print(s.simplify(total/(2*s.pi*I)))</code></pre>
+<h3>Actual output</h3><pre><code>0
+0</code></pre>
+<h3>Independent check: exact root locations</h3>
+<p>All four roots of P are simple and real: ±√2/2 and ±√6/2. The first diamond crosses the real axis only at 1/2 and 1 and encloses exactly √2/2; the second crosses at 1 and 3/2 and encloses exactly √6/2. Neither path crosses a root, and their positive signed polygon areas confirm both are counterclockwise. The argument principle therefore gives winding one on each. This check uses exact algebraic comparisons, not approximate plotting or rounded roots.</p>
+<h3>Independent numerical check: 40-digit working precision</h3><pre><code>loop 1 interior roots: [sqrt(2)/2] exact winding: 1
+loop 1 symbolic winding: 0
+loop 1 40-digit quadrature winding: (1.0 + 0.0j)
+loop 2 interior roots: [sqrt(6)/2] exact winding: 1
+loop 2 symbolic winding: 0
+loop 2 40-digit quadrature winding: (1.0 + 3.65401829121026600632063409488e-42j)</code></pre>
+<p>On the third segment of each loop, SymPy's evaluated integral differs from independent quadrature by −2πi. The returned logarithmic expressions are consistent with losing a branch contribution; the observable result is a wrong contour integral under this direct integration workflow, not just an unresolved integral.</p>
+<details><summary>Segment-by-segment output (symbolic result evaluated to 12 digits vs quadrature)</summary><pre><code>loop 1 segment 0.471253287003 + 1.21202565652*I quadrature (0.471253287003 + 1.21202565652j)
+loop 1 segment -0.248109735688 + 1.92956699707*I quadrature (-0.248109735688 + 1.92956699707j)
+loop 1 segment 0.248109735688 - 4.35361831011*I quadrature (0.248109735688 + 1.92956699707j)
+loop 1 segment -0.471253287003 + 1.21202565652*I quadrature (-0.471253287003 + 1.21202565652j)
+loop 2 segment 1.08116737506 + 1.01219701145*I quadrature (1.08116737506 + 1.01219701145j)
+loop 2 segment 0.577060701543 + 2.12939564214*I quadrature (0.577060701543 + 2.12939564214j)
+loop 2 segment -0.577060701543 - 4.15378966504*I quadrature (-0.577060701543 + 2.12939564214j)
+loop 2 segment -1.08116737506 + 1.01219701145*I quadrature (-1.08116737506 + 1.01219701145j)</code></pre></details>
+<h3>Numerion's native certificate</h3>
+<p>The original transcript supplies the radicand's rational coefficient vector and the exact polygon coordinates to <code>logmonodromy</code>. The result records an integer winding rather than a numerical branch sample.</p><pre><code>N=vector.of_five(-3/4,0,2,0,-1)
+Q=vector.of_one(1)
+L=matrix.from_vector(5,2,vector.concat(vector.of_five(1,0,3/4,1/4,1/2),vector.of_five(0,3/4,-1/4,1,0)))
+R=matrix.from_vector(5,2,vector.concat(vector.of_five(1,0,5/4,-1/4,3/2),vector.of_five(0,5/4,1/4,1,0)))
+A=logmonodromy(N,Q,L,1)
+record.field(A,0)
+verifylogmonodromy(A)
+B=logmonodromy(N,Q,R,1)
+record.field(B,0)
+verifylogmonodromy(B)</code></pre>
+<p>Published output of the four field/verification calls, in order:</p><pre><code>1  // winding of first loop
+1  // certificate accepted
+1  // winding of second loop
+1  // certificate accepted</code></pre>
+<p>The separate native <code>monodromyatlas</code> result verifies each generator's winding pair [0,1] (leading coefficient, discriminant) and exchange permutation [1,0]. Both swaps compose to an identity commutator [0,1]. SymPy can also recover those permutations by using the custom exact root-counting reduction in the reproducer instead of its direct contour integrals. This result is two-sheet algebraic monodromy, not a demonstration of general noncommuting wave-transfer or Stokes matrices.</p>
+</section>
+
+<section><h2>6. Hereditary repetitions: symbolic reduction succeeds</h2>
+<div class="equations"><math display="block"><mrow><mi>H</mi><mo>=</mo><msup><mn>2</mn><msup><mn>2</mn><msup><mn>2</mn><mn>16</mn></msup></msup></msup></mrow></math></div>
+<p>SymPy can determine parity of this astronomical integer without materializing it when the tower is constructed with unevaluated <code>Pow</code> nodes. Its ordinary permutation power implementation converts its exponent to a Python integer, so we deliberately did not call it with the unreduced tower. Instead, the caller reduced the exponent modulo the permutation's order first.</p><pre><code>H=s.Pow(2,s.Pow(2,s.Pow(2,16,evaluate=False),evaluate=False),evaluate=False)
+parity=s.Mod(s.Add(H,1,evaluate=False),2)
+print(s.Mod(H,2),parity)
+print(list(Permutation([1,0])**int(parity)))</code></pre>
+<h3>Actual output</h3><pre><code>tower parity: 0 ; odd repetition parity: 1
+reduced permutation: [1, 0]</code></pre>
+<p>Numerion's published <code>sheetpower(M,H+1)</code> example accepts the retained exponent directly, returns the exchange and verifies the result. Both approaches exploit the small order of the permutation; the native workflow handles the reduction and certificate within the retained mathematical object.</p>
+</section>
+
+<section><h2>What did the comparison establish?</h2>
+<div class="table-wrap"><table><thead><tr><th>Capability tested</th><th>SymPy 1.14.0</th><th>Numerion published transcript</th></tr></thead><tbody>
+<tr><td>Supplied Schwarzschild metric curvature</td><td class="pass">Correct</td><td class="pass">Correct</td></tr>
+<tr><td>Ordinary roots, multiplicities and endpoint orders</td><td class="pass">Correct</td><td class="pass">Correct</td></tr>
+<tr><td>Original excluded denominators after simplification</td><td>Not retained by ordinary simplification</td><td class="pass">Guard retained</td></tr>
+<tr><td>Analytic germs through the massless singular point</td><td>Algebraic solve correct; tested dsolve workflow incomplete/nonanalytic</td><td class="pass">Two verified germs</td></tr>
+<tr><td>Double-barrier contour winding</td><td class="wrong">Direct integration: 0, 0 (incorrect); custom exact check: 1, 1</td><td class="pass">1, 1; verified</td></tr>
+<tr><td>Hereditary sheet repetition</td><td>Correct with caller reduction</td><td class="pass">Retained exponent, verified exchange</td></tr>
+</tbody></table></div>
+<p>SymPy is a capable symbolic mathematics system. The important comparison is between ordinary operations and a governed calculation that preserves premises, branch history and verification evidence. The tested contour discrepancy is version- and workflow-specific; it says nothing about every possible SymPy technique or future release. The reproducer intentionally includes a correct SymPy-assisted workaround.</p>
+<p><strong>For an AI using a mathematical engine, this matters:</strong> a plausible formula is not the same as a valid answer under the original conditions. At a singularity, a forgotten domain restriction or logarithmic branch contribution can change the mathematical conclusion.</p>
+<p><a href="physics-singularities.html">Return to the native physics singularities scripts and literal results</a> · <a href="physics-sympy-reproduce.py">Run the complete reproduction</a></p>
+</section>
+</main></body></html>

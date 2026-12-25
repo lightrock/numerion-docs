@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Numerion · Physics singularities: native transcripts</title><style>
+body{background:#f4efe3;color:#292722;font:1rem/1.6 system-ui,sans-serif;margin:0}main{max-width:65rem;margin:auto;padding:2rem 1rem}h1,h2,h3{font-family:Georgia,serif}h1{font-size:2.5rem}a{color:#315363}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fdfaf3;border:1px solid #d5cbb8;border-radius:.4rem;padding:1rem;font: .87rem/1.45 ui-monospace,monospace}small{color:#5e574d}
+</style></head><body><main><nav><a href="index.html">Numerion</a> · <a href="working-examples.html">Working examples</a></nav><h1>Physics singularities: native calculator transcripts</h1>
+<p><small>Executed against Numerion main checkpoint d1e55aab67eb62e1eabc3a7d8d61cbd243a5c48d. Commands and stdout below are the actual native calculator input and output, including refusals and retained records. No other CAS comparison is claimed.</small></p><section><h2>1. Energy–momentum relation</h2><h3>Inputs</h3><pre>F=simplify([e,p,m,c],e^2-p^2*c^2-m^2*c^4)
+subs(F,vector.of_four(5,3,4,1))
+subs(F,vector.of_four(-5,3,4,1))
+S=solve(e,e^2-25)
+record.field(S,2)
+A=simplify(e,sqrt(e^2))
+:guarded A
+subs(A,-5)
+C=simplify([e,p],(e^2-4*p^2)/(e-2*p))
+:guarded C
+subs(C,vector.of_two(2,1))
+subs(C,vector.of_two(-2,1))
+G=matrix.from_vector(2,5,vector.concat(vector.of_five(0,1,0,2,0),vector.of_five(0,-4,2,0,0)))
+I=consistentinit(G,matrix.from_vector(1,2,vector.of_two(0,0)),0,vector.of_three(1,2,100000))
+record.field(record.field(I,0),0)
+verifyconsistentinit(I)
+R=autogerm(G,0,matrix.from_vector(1,1,vector.of_one(0)),vector.of_five(1,3,1,100000,10000))
+record.field(record.field(R,0),0)
+verifyautogerm(R)
+:quit
+</pre><h3>Outputs</h3><pre>F = x1^(2) - x2^(2)*x4^(2) - x3^(2)*x4^(4) [real x1, x2, x3, x4]
+0
+0
+S = triple(0,pair([-25,0,1],[[-20493/4096,-10233/2048],[10233/2048,20493/4096]]),[0,1,0,1,0])
+[0,1,0,1,0]
+A = abs(x) [real x]
+abs(x) [real x]
+5
+C = x1 + 2*x2 [real x1, x2; x1 - 2*x2 != 0]
+x1 + 2*x2 [real x1, x2; x1 - 2*x2 != 0]
+refused: status=6
+0
+G = [[0,1,0,2,0],[0,-4,2,0,0]]
+I = pair(triple([[0,1,0,0,0,2],[1,2,0,0,1,1],[2,2,0,1,0,1],[2,2,0,0,2,0],[2,-8,0,0,0,0],[3,1,0,0,0,1]],triple(2,pair(0,pair([[0,1,0,0,2,0],[0,-4,0,0,0,0],[1,1,0,0,0,1]],[[0,-1/4,0,2,0,0],[1,-1/8,0,1,1,0],[2,1/8,0,1,0,1],[2,1/2,0,0,0,0],[7,1,0,0,0,0]])),triple(0,[[0,0,0],[1,0,0],[2,0,0],[3,0,0],[4,0,0]],[[0,0,0]])),pair([[0,1,1]],triple([0,0,0,1],[[0,1,1,0,0,0],[1,1,0,1,0,0],[2,1,0,0,1,0],[3,0,0,0,0,0]],[[0,1,0,0,2,0],[0,-4,0,0,0,0]]))),triple(pair([[0,1,0,2,0],[0,-4,2,0,0]],[[0,0]]),0,[1,2,100000]))
+[[0,1,0,0,0,2],[1,2,0,0,1,1],[2,2,0,1,0,1],[2,2,0,0,2,0],[2,-8,0,0,0,0],[3,1,0,0,0,1]]
+1
+R = pair(triple(2,pair(1,1),pair(1,triple([1],pair([[0,1,0,2,0],[0,-4,0,0,0]],[2]),triple(1,pair(triple(pair([[0,1,1,0],[0,-1/4,0,1],[1,1,0,2],[1,-4,0,0]],[[0,-1/4,1,0],[1,-1/4,0,1],[2,1,0,0],[3,0,0,0]]),[[0,1,2],[0,-4,0]],pair(triple(1,pair(0,pair([[0,1,2],[0,-4,0]],[[0,1,0]])),triple(0,[[0,1,2],[0,-4,0],[1,1,1]],[[0,1,1]])),triple([0],[[0,1,1]],[[0,1,2],[0,-4,0]]))),pair(0,0)),pair(2,pair(triple(1,pair([5],[[0,-2,0,0,0]]),pair(triple(1,[[-2,0,0,0]],triple([[-4]],[[0]],pair(0,1))),triple([[0,2,0,1,1]],[0,-2,0],pair(0,[1,3])))),triple(1,pair([5],[[0,2,0,0,0]]),pair(triple(1,[[2,0,0,0]],triple([[4]],[[0]],pair(0,1))),triple([[0,2,0,1,1]],[0,2,0],pair(0,[1,3])))))))))),triple([[0,1,0,2,0],[0,-4,2,0,0]],0,pair([[0]],[1,3,1,100000,10000])))
+2
+1
+</pre></section><section><h2>2. Schwarzschild horizon and curvature</h2><h3>Inputs</h3><pre>F=simplify([r,s],1-s/r)
+:guarded F
+G=simplify(r,1-2/r)
+B=simplify(r,1/(1-2/r))
+:guarded G
+:guarded B
+subs(G,2)
+subs(B,2)
+subs(G,0)
+subs(B,0)
+P=matrix.from_vector(1,3,vector.of_three(0,1,1))
+Q=matrix.from_vector(2,3,vector.concat(vector.of_three(0,2,0),vector.of_three(0,1,1)))
+U=calculus.integral.sparse_rational_power_endpoint(P,Q,0,0)
+V=calculus.integral.sparse_rational_power_endpoint(Q,P,0,0)
+record.field(U,2)
+record.field(V,2)
+calculus.integral.verify_sparse_rational_power_endpoint(P,Q,0,0,U)
+calculus.integral.verify_sparse_rational_power_endpoint(Q,P,0,0,V)
+N=matrix.from_vector(2,3,vector.concat(vector.of_three(0,-2,0),vector.of_three(0,1,1)))
+Z=calculus.integral.sparse_rational_power_endpoint(P,N,0,0)
+record.field(Z,2)
+calculus.integral.verify_sparse_rational_power_endpoint(P,N,0,0,Z)
+T=simplify([r,v],(1-2/r)^2*v^2-1)
+:guarded T
+subs(T,vector.of_two(3,3))
+subs(T,vector.of_two(3,-3))
+subs(T,vector.of_two(1,1))
+subs(T,vector.of_two(1,-1))
+subs(T,vector.of_two(2,0))
+S=factor([r,v],((r-2)*v-r)*((r-2)*v+r))
+S
+A=simplify(r,r/(r-2))
+:guarded A
+subs(A,3)
+subs(A,1)
+subs(A,2)
+E=simplify([r,v,w],-(1-2/r)*(v-w/(1-2/r))^2+w^2/(1-2/r))
+:guarded E
+subs(E,vector.of_three(2,1,1))
+R=simplify([r,v,w],-(1-2/r)*v^2+2*v*w)
+:guarded R
+subs(R,vector.of_three(2,1,1))
+D=simplify(r,-1+0*(1-2/r))
+:guarded D
+subs(D,2)
+K=simplify(r,48/r^6)
+:guarded K
+subs(K,2)
+subs(K,0)
+N=matrix.from_vector(1,3,vector.of_three(0,48,0))
+P=matrix.from_vector(1,3,vector.of_three(0,1,6))
+L=calculus.integral.sparse_rational_power_endpoint(N,P,0,0)
+record.field(L,2)
+calculus.integral.verify_sparse_rational_power_endpoint(N,P,0,0,L)
+:quit
+</pre><h3>Outputs</h3><pre>F = (x1 - x2)/(x1) [real x1, x2; x1 != 0]
+(x1 - x2)/(x1) [real x1, x2; x1 != 0]
+G = (x - 2)/(x) [real x; x != 0]
+B = (x)/(x - 2) [real x; x != 0; x - 2 != 0]
+(x - 2)/(x) [real x; x != 0]
+(x)/(x - 2) [real x; x != 0; x - 2 != 0]
+0
+refused: status=6
+refused: status=6
+refused: status=6
+P = [[0,1,1]]
+Q = [[0,2,0],[0,1,1]]
+U = triple(pair(0,0),1,pair(1,1/2))
+V = triple(pair(1,0),0,pair(-1,2))
+pair(1,1/2)
+pair(-1,2)
+1
+1
+N = [[0,-2,0],[0,1,1]]
+Z = triple(pair(0,0),1,pair(1,-1/2))
+pair(1,-1/2)
+1
+T = (x1^(2)*x2^(2) - x1^(2) - 4*x1*x2^(2) + 4*x2^(2))/(x1^(2)) [real x1, x2; x1 != 0]
+(x1^(2)*x2^(2) - x1^(2) - 4*x1*x2^(2) + 4*x2^(2))/(x1^(2)) [real x1, x2; x1 != 0]
+0
+0
+0
+0
+-1
+S = pair(pair(pair(2,[[0,1,1,1],[0,-1,1,0],[0,-2,0,1],[1,1,1,1],[1,1,1,0],[1,-2,0,1]]),pair(1,[[0,1,0,0]])),[[0,1,0,0]])
+pair(pair(pair(2,[[0,1,1,1],[0,-1,1,0],[0,-2,0,1],[1,1,1,1],[1,1,1,0],[1,-2,0,1]]),pair(1,[[0,1,0,0]])),[[0,1,0,0]])
+A = (x)/(x - 2) [real x; x - 2 != 0]
+(x)/(x - 2) [real x; x - 2 != 0]
+3
+-1
+refused: status=6
+E = ( - x1*x2^(2) + 2*x1*x2*x3 + 2*x2^(2))/(x1) [real x1, x2, x3; x1 != 0; x1 - 2 != 0]
+( - x1*x2^(2) + 2*x1*x2*x3 + 2*x2^(2))/(x1) [real x1, x2, x3; x1 != 0; x1 - 2 != 0]
+refused: status=6
+R = ( - x1*x2^(2) + 2*x1*x2*x3 + 2*x2^(2))/(x1) [real x1, x2, x3; x1 != 0]
+( - x1*x2^(2) + 2*x1*x2*x3 + 2*x2^(2))/(x1) [real x1, x2, x3; x1 != 0]
+2
+D =  - 1 [real x; x != 0]
+ - 1 [real x; x != 0]
+-1
+K = (48)/(x^(6)) [real x; x != 0]
+(48)/(x^(6)) [real x; x != 0]
+3/4
+refused: status=6
+N = [[0,48,0]]
+P = [[0,1,6]]
+L = triple(pair(1,0),0,pair(-6,48))
+pair(-6,48)
+1
+</pre></section><section><h2>3. Tunneling and a simple turning point</h2><h3>Inputs</h3><pre>F=simplify([p,e,v,m],p^2-2*m*(e-v))
+subs(F,vector.of_four(2,6,4,1))
+subs(F,vector.of_four(-2,6,4,1))
+A=solve(p,p^2-4)
+record.field(A,2)
+B=solve(p,p^2)
+record.field(B,2)
+C=solve(p,p^2+4)
+record.field(C,2)
+D=complex.exact.sqrt(-4)
+D
+D^2+4
+(-D)^2+4
+Q=matrix.from_vector(2,4,vector.concat(vector.of_four(0,1,0,2),vector.of_four(0,-1,1,0)))
+E=newtonsingularcandidates(Q,10000)
+E
+L=matrix.from_vector(5,2,vector.concat(vector.of_five(1,0,0,1,-1),vector.of_five(0,0,-1,1,0)))
+S=matrix.from_vector(2,2,vector.of_four(1,0,-1,0))
+M=sheetloop(Q,L,S,vector.of_two(12,128))
+record.field(M,0)
+verifysheetloop(M)
+H=2^(2^(2^16))
+K=sheetpower(M,H+1)
+record.field(K,0)
+verifysheetpower(K)
+:quit
+</pre><h3>Outputs</h3><pre>F = x1^(2) - 2*x2*x4 + 2*x3*x4 [real x1, x2, x3, x4]
+0
+0
+A = triple(0,pair([-4,0,1],[[-2049/1024,-4095/2048],[4095/2048,2049/1024]]),[0,1,0,1,0])
+[0,1,0,1,0]
+B = triple(0,pair([0,1],[[0,0]]),[0,1,0])
+[0,1,0]
+C = triple(0,pair([4,0,1],0),[0])
+[0]
+D = (0+2*i)
+(0+2*i)
+0
+0
+Q = [[0,1,0,2],[0,-1,1,0]]
+E = [[1,2,2,-1,1],[1,2,2,1,1]]
+[[1,2,2,-1,1],[1,2,2,1,1]]
+L = [[1,0],[0,1],[-1,0],[0,-1],[1,0]]
+S = [[1,0],[-1,0]]
+M = [retained structured record; binding value id=20]
+[1,0]
+1
+H = [retained rational; binding value id=23]
+K = [retained structured record; binding value id=24]
+[1,0]
+1
+</pre></section><section><h2>4. Double barrier: direct sheet atlas attempt</h2><h3>Inputs</h3><pre>F=simplify([x,p],p^2+(x^2-1)^2-1/4)
+:guarded F
+subs(F,vector.of_two(1,1/2))
+subs(F,vector.of_two(1,-1/2))
+S=solve(x,(x^2-1)^2-1/4)
+record.field(S,2)
+P=matrix.from_vector(4,4,vector.concat(vector.concat(vector.of_four(0,1,0,2),vector.of_four(0,1,4,0)),vector.concat(vector.of_four(0,-2,2,0),vector.of_four(0,3/4,0,0))))
+L=matrix.from_vector(5,2,vector.concat(vector.of_five(1,0,3/4,1/4,1/2),vector.of_five(0,3/4,-1/4,1,0)))
+R=matrix.from_vector(5,2,vector.concat(vector.of_five(1,0,5/4,-1/4,3/2),vector.of_five(0,5/4,1/4,1,0)))
+A=monodromyatlas(P,record.pair(L,record.pair(R,0)),vector.of_three(8,48,0),vector.of_two(11,256))
+verifymonodromyatlas(A)
+W=record.pair(record.pair(0,1),record.pair(record.pair(1,1),record.pair(record.pair(0,-1),record.pair(record.pair(1,-1),0))))
+C=monodromyword(A,W)
+record.field(C,0)
+verifymonodromyword(C)
+:quit
+</pre><h3>Outputs</h3><pre>F = x1^(4) - 2*x1^(2) + x2^(2) + 3/4 [real x1, x2]
+x1^(4) - 2*x1^(2) + x2^(2) + 3/4 [real x1, x2]
+0
+0
+S = triple(0,pair([3/4,0,-2,0,1],[[-5017/4096,-627/512],[-2897/4096,-181/256],[181/256,2897/4096],[627/512,5017/4096]]),[0,1,0,1,0,1,0,1,0])
+[0,1,0,1,0,1,0,1,0]
+P = [[0,1,0,2],[0,1,4,0],[0,-2,2,0],[0,3/4,0,0]]
+L = [[1,0],[3/4,1/4],[1/2,0],[3/4,-1/4],[1,0]]
+R = [[1,0],[5/4,-1/4],[3/2,0],[5/4,1/4],[1,0]]
+refused: status=9
+refused: status=1
+W = pair(pair(0,1),pair(pair(1,1),pair(pair(0,-1),pair(pair(1,-1),0))))
+refused: status=1
+refused: status=1
+refused: status=1
+</pre></section><section><h2>5. Double barrier: exact winding certificate</h2><h3>Inputs</h3><pre>F=simplify([x,p],p^2+(x^2-1)^2-1/4)
+:guarded F
+subs(F,vector.of_two(1,1/2))
+subs(F,vector.of_two(1,-1/2))
+S=solve(x,(x^2-1)^2-1/4)
+record.field(S,2)
+P=matrix.from_vector(4,4,vector.concat(vector.concat(vector.of_four(0,1,0,2),vector.of_four(0,1,4,0)),vector.concat(vector.of_four(0,-2,2,0),vector.of_four(0,3/4,0,0))))
+L=matrix.from_vector(5,2,vector.concat(vector.of_five(1,0,3/4,1/4,1/2),vector.of_five(0,3/4,-1/4,1,0)))
+R=matrix.from_vector(5,2,vector.concat(vector.of_five(1,0,5/4,-1/4,3/2),vector.of_five(0,5/4,1/4,1,0)))
+N=vector.of_five(-3/4,0,2,0,-1)
+Q=vector.of_one(1)
+A=logmonodromy(N,Q,L,1)
+record.field(A,0)
+verifylogmonodromy(A)
+B=logmonodromy(N,Q,R,1)
+record.field(B,0)
+verifylogmonodromy(B)
+C=record.field(A,0)+record.field(B,0)-record.field(A,0)-record.field(B,0)
+C
+:quit
+</pre><h3>Outputs</h3><pre>F = x1^(4) - 2*x1^(2) + x2^(2) + 3/4 [real x1, x2]
+x1^(4) - 2*x1^(2) + x2^(2) + 3/4 [real x1, x2]
+0
+0
+S = triple(0,pair([3/4,0,-2,0,1],[[-5017/4096,-627/512],[-2897/4096,-181/256],[181/256,2897/4096],[627/512,5017/4096]]),[0,1,0,1,0,1,0,1,0])
+[0,1,0,1,0,1,0,1,0]
+P = [[0,1,0,2],[0,1,4,0],[0,-2,2,0],[0,3/4,0,0]]
+L = [[1,0],[3/4,1/4],[1/2,0],[3/4,-1/4],[1,0]]
+R = [[1,0],[5/4,-1/4],[3/2,0],[5/4,1/4],[1,0]]
+N = [-3/4,0,2,0,-1]
+Q = [1]
+A = triple(1,1,triple(pair([-3/4,0,2,0,-1],[1]),[[1,0],[3/4,1/4],[1/2,0],[3/4,-1/4],[1,0]],1))
+1
+1
+B = triple(1,1,triple(pair([-3/4,0,2,0,-1],[1]),[[1,0],[5/4,-1/4],[3/2,0],[5/4,1/4],[1,0]],1))
+1
+1
+C = 0
+0
+</pre></section><section><h2>Interpretation and scope</h2>
+<ul><li>At c=1, p=3 and rest mass 4, both E=5 and E=-5 satisfy the supplied squared equation. Real sqrt(E²)=abs(E). Cancellation retains the original excluded denominator. With rest mass fixed to zero, c=2 and momentum as independent variable, the second jet and the analytic germ receipts admit both slopes ±2. These are mathematical branches, not evidence that negative physical energy is realized.</li>
+<li>In Schwarzschild units with horizon radius 2, the two radial metric factors have leading orders +1 and -1 at r=2. The singular coordinate transformation is not evaluable there. A separately supplied ingoing metric form is regular at the same radius, with radial-time determinant -1. The supplied Schwarzschild Kretschmann scalar 48/r⁶ is 3/4 at r=2 and has a sixth-order pole at r=0. This is not a curvature tensor computation from scratch; the formula was an input.</li>
+<li>The nonrelativistic momentum equation admits real branches at positive kinetic energy, a double root at a simple turning point, and imaginary momentum for negative kinetic energy. The verified two-sheet loop interchanges branches, including the odd hereditary repetition. This is a momentum branch calculation, not a full tunneling transmission solution.</li>
+<li>For the double barrier, the direct sheet atlas refused the provided path/budget. The exact rational logarithmic monodromy provider instead verifies one winding of the radicand around zero on each loop. Both loops therefore swap the two square-root sheets. Their commutator is trivial (the two-sheet permutation group is abelian); the winding sum is exactly zero. Noncommuting wave-transfer matrices or higher-sheet monodromy are different mathematical objects and are not established by this example.</li></ul>
+<p>These are tests of guarded symbolic mathematics and exact certificates on supplied physical models, not new physical laws. A certificate verifies its admitted mathematical statement; it does not validate the physical assumptions.</p></section></main></body></html>

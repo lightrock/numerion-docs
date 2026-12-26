@@ -1,0 +1,44 @@
+:comments on
+// Exact multivariate rational diagonal: trinomial coefficient mod 17.
+// Sparse rows are [coefficient, x degree, y degree, z degree].
+// Q(0)=1, p=17 prime; total state chart <=64.
+N=matrix.from_vector(1,4,vector.of_four(1,0,0,0))
+Q=matrix.from_vector(4,4,vector.concat(vector.concat(vector.of_four(1,0,0,0),vector.of_four(-1,1,0,0)),vector.concat(vector.of_four(-1,0,1,0),vector.of_four(-1,0,0,1))))
+R=cartierdiagonalkernel(N,Q,17,64)
+verifycartierdiagonalfor(N,Q,17,64,R)
+radixkernelat(record.field(R,0),18) // independent multinomial: 2
+// Ramified equation y^2=x(1+x), x=t^2, y=t(1+z), z(0)=0.
+P=matrix.from_vector(3,3,vector.concat(vector.of_five(1,0,2,-1,1),vector.of_four(0,-1,2,0)))
+C=record.triple(2,vector.of_two(0,1),1)
+R=cartierbranchkernel(P,C,5,64)
+verifycartierbranchfor(P,C,5,64,R)
+radixkernelat(record.field(R,0),3) // 1/2=3 in F_5
+// Addition over 2^H bytes. A is 1 at index 0 and zero elsewhere;
+// B is 255 at every index. The result is zero low bytes and carry 1.
+H=2^(2^(2^16))
+A=kernelwholefile(matrix.from_vector(2,3,vector.concat(vector.of_five(1,0,1,0,1),vector.of_one(1))),H)
+B=kernelwholefile(matrix.from_vector(1,3,vector.of_three(255,0,0)),H)
+R=kernelwholefilearithmetic(A,B,0,64)
+record.field(R,1) // 1, exact overflow coefficient
+verifykernelwholefilearithmeticfor(A,B,0,64,R)
+C=kernelwholefilecount(record.field(R,0),0)
+record.field(C,0) // kind 0: native retained scalar
+number.rational_compare(record.field(C,1),2^H) // 0: equal
+kernelwholefilecompare(A,B) // -1
+// Nonperiodic ternary parity with two hereditary patch coordinates.
+M=matrix.from_vector(2,4,vector.concat(vector.of_four(0,0,0,1),vector.of_four(1,1,1,0)))
+D=kernelwholefile(M,H+2)
+I=matrix.from_vector(1,2,vector.of_two(2,H)) // 3^H-1
+J=matrix.from_vector(2,2,vector.of_four(0,H,1,1)) // 3^H
+X=kernelwholefileoverlay(D,I,7)
+X=kernelwholefileoverlay(X,I,9) // latest replacement wins
+X=kernelwholefileoverlay(X,J,8)
+kernelwholefilewindow(X,I,5) // [9,8,0,1,0]
+kernelwholefilemod(X,15) // 6
+kernelwholefilecountmod(X,0,64) // 3
+C=kernelwholefilecount(X,0)
+record.field(C,0) // kind 1: exact non-dyadic formula
+record.field(record.field(C,1),0) // terms of (3^(H+2)+1)/2 - 2
+record.field(record.field(C,1),2) // correction -2
+verifykernelwholefilecountfor(X,0,C)
+:quit

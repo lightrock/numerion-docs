@@ -1,0 +1,92 @@
+// Exact multivariate rational diagonal: trinomial coefficient mod 17.
+// Sparse rows are [coefficient, x degree, y degree, z degree].
+// Q(0)=1, p=17 prime; total state chart <=64.
+// input: N=matrix.from_vector(1,4,vector.of_four(1,0,0,0))
+=> N = [[1,0,0,0]]
+// input: Q=matrix.from_vector(4,4,vector.concat(vector.concat(vector.of_four(1,0,0,0),vector.of_four(-1,1,0,0)),vector.concat(vector.of_four(-1,0,1,0),vector.of_four(-1,0,0,1))))
+=> Q = [[1,0,0,0],[-1,1,0,0],[-1,0,1,0],[-1,0,0,1]]
+// input: R=cartierdiagonalkernel(N,Q,17,64)
+=> R = pair([[1,0,1,2,3,4,0,5,5,5,5,5,5,5,5,5,5,5],[6,1,6,7,8,9,1,5,5,5,5,5,5,5,5,5,5,5],[5,2,7,10,6,11,2,5,5,5,5,5,5,5,5,5,5,5],[14,3,8,6,12,2,3,5,5,5,5,5,5,5,5,5,5,5],[4,4,9,11,2,8,4,5,5,5,5,5,5,5,5,5,5,5],[0,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],[2,6,13,14,15,10,6,5,5,5,5,5,5,5,5,5,5,5],[13,7,14,3,13,0,7,5,5,5,5,5,5,5,5,5,5,5],[16,8,15,13,11,7,8,5,5,5,5,5,5,5,5,5,5,5],[7,9,10,0,7,15,9,5,5,5,5,5,5,5,5,5,5,5],[8,10,3,1,14,16,10,5,5,5,5,5,5,5,5,5,5,5],[3,11,0,16,10,13,11,5,5,5,5,5,5,5,5,5,5,5],[9,12,11,15,9,6,12,5,5,5,5,5,5,5,5,5,5,5],[12,13,4,12,16,3,13,5,5,5,5,5,5,5,5,5,5,5],[10,14,12,8,4,1,14,5,5,5,5,5,5,5,5,5,5,5],[11,15,16,4,0,14,15,5,5,5,5,5,5,5,5,5,5,5],[15,16,2,9,1,12,16,5,5,5,5,5,5,5,5,5,5,5]],triple(pair([[1,0,0,0]],[[1,0,0,0],[-1,1,0,0],[-1,0,1,0],[-1,0,0,1]]),17,64))
+// input: verifycartierdiagonalfor(N,Q,17,64,R)
+=> 1
+// independent multinomial: 2
+// input: radixkernelat(record.field(R,0),18)
+=> 2
+// Ramified equation y^2=x(1+x), x=t^2, y=t(1+z), z(0)=0.
+// input: P=matrix.from_vector(3,3,vector.concat(vector.of_five(1,0,2,-1,1),vector.of_four(0,-1,2,0)))
+=> P = [[1,0,2],[-1,1,0],[-1,2,0]]
+// input: C=record.triple(2,vector.of_two(0,1),1)
+=> C = triple(2,[0,1],1)
+// input: R=cartierbranchkernel(P,C,5,64)
+=> R = pair([[0,1,2,3,4,5],[0,1,4,5,2,5],[1,2,5,6,5,2],[0,3,2,5,6,5],[3,4,5,2,5,4],[0,5,5,5,5,5],[2,6,5,7,5,6],[4,7,5,4,5,7]],triple(pair([[1,0,2],[-1,1,0],[-1,2,0]],triple(2,[0,1],1)),5,64))
+// input: verifycartierbranchfor(P,C,5,64,R)
+=> 1
+// 1/2=3 in F_5
+// input: radixkernelat(record.field(R,0),3)
+=> 3
+// Addition over 2^H bytes. A is 1 at index 0 and zero elsewhere;
+// B is 255 at every index. The result is zero low bytes and carry 1.
+// input: H=2^(2^(2^16))
+=> H = [retained rational; binding value id=12]
+// input: A=kernelwholefile(matrix.from_vector(2,3,vector.concat(vector.of_five(1,0,1,0,1),vector.of_one(1))),H)
+=> A = [retained structured record; binding value id=13]
+// input: B=kernelwholefile(matrix.from_vector(1,3,vector.of_three(255,0,0)),H)
+=> B = [retained structured record; binding value id=14]
+// input: R=kernelwholefilearithmetic(A,B,0,64)
+=> R = [retained structured record; binding value id=15]
+// 1, exact overflow coefficient
+// input: record.field(R,1)
+=> 1
+// input: verifykernelwholefilearithmeticfor(A,B,0,64,R)
+=> 1
+// input: C=kernelwholefilecount(record.field(R,0),0)
+=> C = [retained structured record; binding value id=18]
+// kind 0: native retained scalar
+// input: record.field(C,0)
+=> 0
+// 0: equal
+// input: number.rational_compare(record.field(C,1),2^H)
+=> 0
+// -1
+// input: kernelwholefilecompare(A,B)
+=> -1
+// Nonperiodic ternary parity with two hereditary patch coordinates.
+// input: M=matrix.from_vector(2,4,vector.concat(vector.of_four(0,0,0,1),vector.of_four(1,1,1,0)))
+=> M = [[0,0,0,1],[1,1,1,0]]
+// input: D=kernelwholefile(M,H+2)
+=> D = [retained structured record; binding value id=23]
+// 3^H-1
+// input: I=matrix.from_vector(1,2,vector.of_two(2,H))
+=> I = [retained structured record; binding value id=24]
+// 3^H
+// input: J=matrix.from_vector(2,2,vector.of_four(0,H,1,1))
+=> J = [retained structured record; binding value id=25]
+// input: X=kernelwholefileoverlay(D,I,7)
+=> X = [retained structured record; binding value id=26]
+// latest replacement wins
+// input: X=kernelwholefileoverlay(X,I,9)
+=> X = [retained structured record; binding value id=27]
+// input: X=kernelwholefileoverlay(X,J,8)
+=> X = [retained structured record; binding value id=28]
+// [9,8,0,1,0]
+// input: kernelwholefilewindow(X,I,5)
+=> [9,8,0,1,0]
+// 6
+// input: kernelwholefilemod(X,15)
+=> 6
+// 3
+// input: kernelwholefilecountmod(X,0,64)
+=> 3
+// input: C=kernelwholefilecount(X,0)
+=> C = [retained structured record; binding value id=32]
+// kind 1: exact non-dyadic formula
+// input: record.field(C,0)
+=> 1
+// terms of (3^(H+2)+1)/2 - 2
+// input: record.field(record.field(C,1),0)
+=> [[1/2,1,0],[1/2,3,0]]
+// correction -2
+// input: record.field(record.field(C,1),2)
+=> -2
+// input: verifykernelwholefilecountfor(X,0,C)
+=> 1

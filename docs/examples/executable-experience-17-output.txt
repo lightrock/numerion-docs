@@ -1,0 +1,54 @@
+// Four independently repeated hereditary pieces; all formulae are exact.
+// input: H=2^(2^(2^16))
+=> H = [retained rational; binding value id=2]
+// input: B=2^(2*H)
+=> B = [retained rational; binding value id=3]
+// input: X=(B-1)/65535*(12345+54321*B+23456*B^2+45678*B^3)
+=> X = [retained rational; binding value id=4]
+// input: R=integerprogramfit(H,X,1)
+=> R = [retained structured record; binding value id=5]
+// input: record.field(record.field(R,0),1)
+=> [181,0,39,0,0,39,1]
+// input: D=integerprogramdecode(record.field(record.field(R,0),0))
+=> D = [retained structured record; binding value id=7]
+// input: number.rational_compare(record.field(D,0),H)
+=> 0
+// input: number.rational_compare(record.field(D,1),X)
+=> 0
+// input: verifyintegerprogramfor(H,X,1,R)
+=> 1
+// Four coupled hereditary axes: lattice-minor index without expansion.
+// input: H=2^(2^(2^16))
+=> H = [retained rational; binding value id=11]
+// input: E=vector.of_four(H,H+2,H+4,H+6)
+=> E = [retained vector; binding value id=12]
+// input: S=matrix.from_vector(4,4,vector.concat(vector.concat(vector.of_five(2,-2,0,0,0),vector.of_five(2,2,0,0,0)),vector.concat(vector.of_five(2,2,0,0,0),vector.of_one(2))))
+=> S = [[2,-2,0,0],[0,2,2,0],[0,0,2,2],[0,0,0,2]]
+// input: R=latticekoszul(E,S)
+=> R = [retained structured record; binding value id=14]
+// input: record.field(record.field(R,0),0)
+=> [16,64,96,64,16]
+// input: vector.entry(record.field(record.field(R,0),1),2)-3*(H*(H+2)*(H+4)*(H+6)-16)
+=> 0
+// input: verifylatticekoszul(R)
+=> 1
+// Autonomous polynomial diffusion: every noise column varies.
+// input: M=record.triple(vector.of_four(2,4,0,0),matrix.from_vector(18,4,vector.concat(vector.concat(vector.concat(vector.concat(vector.of_five(0,-4/5,5,0,0),vector.of_five(-8/5,3,2,0,-48/5)),vector.concat(vector.of_five(3,0,0,-4/25,2),vector.of_five(1,0,-4/5,1,4))),vector.concat(vector.concat(vector.of_five(0,-48/5,1,2,0),vector.of_five(-10,1,0,0,-4/25)),vector.concat(vector.of_five(0,3,0,-8/5,0),vector.of_five(1,1,-4/5,4,1)))),vector.concat(vector.concat(vector.concat(vector.of_five(1,4/25,3,0,1),vector.of_five(-8/5,2,3,1,-48/5)),vector.concat(vector.of_five(2,1,1,4/25,1),vector.of_five(2,1,8/5,1,0))),vector.concat(vector.concat(vector.of_five(1,-4/5,0,5,1),vector.of_five(-48/5,0,3,1,-10)),vector.of_two(0,1))))),matrix.from_vector(12,4,vector.concat(vector.concat(vector.concat(vector.concat(vector.of_five(0,1,1,0,0),vector.of_five(2,0,0,1,-1)),vector.concat(vector.of_five(1,0,1,2,0),vector.of_five(0,2,1,1,0))),vector.concat(vector.concat(vector.of_five(3,-1,1,0,4),vector.of_five(1,0,1,5,-1)),vector.concat(vector.of_five(0,1,6,1,0),vector.of_five(1,6,2,0,0)))),vector.concat(vector.of_five(7,-1,0,1,7),vector.of_three(2,0,0)))))
+=> M = triple([2,4,0,0],[[0,-4/5,5,0],[0,-8/5,3,2],[0,-48/5,3,0],[0,-4/25,2,1],[0,-4/5,1,4],[0,-48/5,1,2],[0,-10,1,0],[0,-4/25,0,3],[0,-8/5,0,1],[1,-4/5,4,1],[1,4/25,3,0],[1,-8/5,2,3],[1,-48/5,2,1],[1,4/25,1,2],[1,8/5,1,0],[1,-4/5,0,5],[1,-48/5,0,3],[1,-10,0,1]],[[0,1,1,0],[0,2,0,0],[1,-1,1,0],[1,2,0,0],[2,1,1,0],[3,-1,1,0],[4,1,0,1],[5,-1,0,1],[6,1,0,1],[6,2,0,0],[7,-1,0,1],[7,2,0,0]])
+// input: P=vector.of_three(2,2,8)
+=> P = [2,2,8]
+// input: R=subspaceinvariant(M,P)
+=> R = pair(triple([[0,1/10,4,0],[0,1/5,2,2],[0,2,2,0],[0,1/10,0,4],[0,2,0,2]],pair([[0,2,2,0],[0,4,0,0],[1,2,1,1],[2,2,1,1],[3,2,0,2],[3,4,0,0]],[[0,-4/25,2,1],[0,-4/25,0,3],[0,-8/5,0,1],[1,4/25,3,0],[1,4/25,1,2],[1,8/5,1,0]]),triple([[4,0],[0,4]],triple(pair([[1,0],[0,1]],[[2,0],[0,2]]),pair([[2,0],[1,1],[0,2]],[[1/10,0,0],[0,1/5,0],[0,0,1/10]]),pair([[3,0],[2,1],[1,2],[0,3]],[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]])),pair(pair(triple([16,-16,16,1,16,2,-16,-16],triple([1,1],[1,1],1),pair([[0,1,2,0],[0,1,0,2],[0,1,0,0]],[[0,-8/5,6,0],[0,-24/5,4,2],[0,-96/5,4,0],[0,-24/5,2,4],[0,-192/5,2,2],[0,-16,2,0],[0,-8/5,0,6],[0,-96/5,0,4],[0,-16,0,2],[0,16,0,0]])),[[1,1,1,1,16,-16],[2,2,-1,-1,-1,-1],[2,1,-1,-1,-1,-1],[1,2,-1,-1,-1,-1],[1,2,-1,-1,-1,-1],[2,1,-1,-1,-1,-1]]),pair(triple([2,4,0,0],[[0,-4/5,5,0],[0,-8/5,3,2],[0,-48/5,3,0],[0,-4/25,2,1],[0,-4/5,1,4],[0,-48/5,1,2],[0,-10,1,0],[0,-4/25,0,3],[0,-8/5,0,1],[1,-4/5,4,1],[1,4/25,3,0],[1,-8/5,2,3],[1,-48/5,2,1],[1,4/25,1,2],[1,8/5,1,0],[1,-4/5,0,5],[1,-48/5,0,3],[1,-10,0,1]],[[0,1,1,0],[0,2,0,0],[1,-1,1,0],[1,2,0,0],[2,1,1,0],[3,-1,1,0],[4,1,0,1],[5,-1,0,1],[6,1,0,1],[6,2,0,0],[7,-1,0,1],[7,2,0,0]]),[2,2,8])))),pair(triple([2,4,0,0],[[0,-4/5,5,0],[0,-8/5,3,2],[0,-48/5,3,0],[0,-4/25,2,1],[0,-4/5,1,4],[0,-48/5,1,2],[0,-10,1,0],[0,-4/25,0,3],[0,-8/5,0,1],[1,-4/5,4,1],[1,4/25,3,0],[1,-8/5,2,3],[1,-48/5,2,1],[1,4/25,1,2],[1,8/5,1,0],[1,-4/5,0,5],[1,-48/5,0,3],[1,-10,0,1]],[[0,1,1,0],[0,2,0,0],[1,-1,1,0],[1,2,0,0],[2,1,1,0],[3,-1,1,0],[4,1,0,1],[5,-1,0,1],[6,1,0,1],[6,2,0,0],[7,-1,0,1],[7,2,0,0]]),[2,2,8]))
+// input: record.field(record.field(R,0),0)
+=> [[0,1/10,4,0],[0,1/5,2,2],[0,2,2,0],[0,1/10,0,4],[0,2,0,2]]
+// input: record.field(record.field(record.field(R,0),1),0)
+=> [[0,2,2,0],[0,4,0,0],[1,2,1,1],[2,2,1,1],[3,2,0,2],[3,4,0,0]]
+// input: record.field(record.field(record.field(R,0),1),1)
+=> [[0,-4/25,2,1],[0,-4/25,0,3],[0,-8/5,0,1],[1,4/25,3,0],[1,4/25,1,2],[1,8/5,1,0]]
+// input: record.field(record.field(record.field(R,0),2),0)
+=> [[4,0],[0,4]]
+// input: verifysubspaceinvariantfor(M,P,R)
+=> 1
+// Durable signed head commands require an independently signed checkpoint and a configured store.
+// :experience.cas main Parent C K 9010
+// :experience.load main K Recovered Pin

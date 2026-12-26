@@ -1,0 +1,50 @@
+:comments on
+// H is a retained tower; the ternary file contains 3^(H+2) bytes.
+// A byte at 3^H is replaced before Euclidean division by 3.
+H=2^(2^(2^16))
+A=kernelwholefile(matrix.from_vector(2,4,vector.concat(vector.of_five(0,0,0,1,255),vector.of_three(1,1,0))),H+2)
+I=matrix.from_vector(1,2,vector.of_two(2,H))
+J=matrix.from_vector(2,2,vector.of_four(0,H,1,1))
+A=kernelwholefileoverlay(A,J,254)
+R=kernelwholefilescalararithmetic(A,3,1)
+// Exact remainder (the complete width is retained).
+record.field(R,1)
+// Four quotient bytes straddling the changed position.
+kernelwholefilewindow(record.field(R,0),I,4)
+verifykernelwholefilescalarfor(A,3,1,R)
+kernelwholefilemod(record.field(R,0),5)
+// Multiply two sparse whole-file integers expressed with independent index radices.
+// T=256^(2^H-1), A=7T and B=3T; expect product 21T^2.
+H=2^(2^(2^16))
+A=kernelwholefile(matrix.from_vector(1,3,vector.of_three(0,0,0)),H+1)
+B=kernelwholefile(matrix.from_vector(1,5,vector.of_five(0,0,0,0,0)),H)
+I=matrix.from_vector(1,2,vector.of_two(1,H))
+J=matrix.from_vector(1,2,vector.of_two(3,H/2))
+A=kernelwholefileoverlay(A,I,7)
+B=kernelwholefileoverlay(B,J,3)
+T=2^(8*(2^H-1))
+R=kernelwholefileintegerarithmetic(A,B,2)
+number.rational_compare(record.field(R,0),21*T^2)
+verifykernelwholefileintegerfor(A,B,2,R)
+// The exact quotient is 2 and remainder T, not a modular quotient.
+R=kernelwholefileintegerarithmetic(A,B,3)
+record.field(record.field(R,0),0)
+number.rational_compare(record.field(record.field(R,0),1),T)
+verifykernelwholefileintegerfor(A,B,3,R)
+// Automatically discover a ramified branch y^2=x+x^2 over F_5.
+P=matrix.from_vector(3,3,vector.concat(vector.of_five(1,0,2,-1,1),vector.of_four(0,-1,2,0)))
+S=record.pair(0,0)
+R=cartierbranchdiscover(P,5,64,S)
+record.field(record.field(record.field(R,0),0),0)
+K=record.field(record.field(record.field(R,0),1),0)
+verifycartierbranchdiscoveryfor(P,5,64,S,R)
+radixkernelat(K,0)
+radixkernelat(K,1)
+radixkernelat(K,2)
+radixkernelat(K,3)
+radixkernelat(K,5)
+radixkernelat(K,11)
+radixkernelat(K,21)
+radixkernelat(K,66)
+radixkernelat(K,151)
+:quit

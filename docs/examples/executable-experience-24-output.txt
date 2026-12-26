@@ -1,0 +1,88 @@
+// H is a retained tower; the ternary file contains 3^(H+2) bytes.
+// A byte at 3^H is replaced before Euclidean division by 3.
+// input: H=2^(2^(2^16))
+=> H = [retained rational; binding value id=2]
+// input: A=kernelwholefile(matrix.from_vector(2,4,vector.concat(vector.of_five(0,0,0,1,255),vector.of_three(1,1,0))),H+2)
+=> A = [retained structured record; binding value id=3]
+// input: I=matrix.from_vector(1,2,vector.of_two(2,H))
+=> I = [retained structured record; binding value id=4]
+// input: J=matrix.from_vector(2,2,vector.of_four(0,H,1,1))
+=> J = [retained structured record; binding value id=5]
+// input: A=kernelwholefileoverlay(A,J,254)
+=> A = [retained structured record; binding value id=6]
+// input: R=kernelwholefilescalararithmetic(A,3,1)
+=> R = [retained structured record; binding value id=7]
+// Exact remainder (the complete width is retained).
+// input: record.field(R,1)
+=> 2
+// Four quotient bytes straddling the changed position.
+// input: kernelwholefilewindow(record.field(R,0),I,4)
+=> [170,84,0,85]
+// input: verifykernelwholefilescalarfor(A,3,1,R)
+=> 1
+// input: kernelwholefilemod(record.field(R,0),5)
+=> 4
+// Multiply two sparse whole-file integers expressed with independent index radices.
+// T=256^(2^H-1), A=7T and B=3T; expect product 21T^2.
+// input: H=2^(2^(2^16))
+=> H = [retained rational; binding value id=12]
+// input: A=kernelwholefile(matrix.from_vector(1,3,vector.of_three(0,0,0)),H+1)
+=> A = [retained structured record; binding value id=13]
+// input: B=kernelwholefile(matrix.from_vector(1,5,vector.of_five(0,0,0,0,0)),H)
+=> B = [retained structured record; binding value id=14]
+// input: I=matrix.from_vector(1,2,vector.of_two(1,H))
+=> I = [retained structured record; binding value id=15]
+// input: J=matrix.from_vector(1,2,vector.of_two(3,H/2))
+=> J = [retained structured record; binding value id=16]
+// input: A=kernelwholefileoverlay(A,I,7)
+=> A = [retained structured record; binding value id=17]
+// input: B=kernelwholefileoverlay(B,J,3)
+=> B = [retained structured record; binding value id=18]
+// input: T=2^(8*(2^H-1))
+=> T = [retained rational; binding value id=19]
+// input: R=kernelwholefileintegerarithmetic(A,B,2)
+=> R = [retained structured record; binding value id=20]
+// input: number.rational_compare(record.field(R,0),21*T^2)
+=> 0
+// input: verifykernelwholefileintegerfor(A,B,2,R)
+=> 1
+// The exact quotient is 2 and remainder T, not a modular quotient.
+// input: R=kernelwholefileintegerarithmetic(A,B,3)
+=> R = [retained structured record; binding value id=23]
+// input: record.field(record.field(R,0),0)
+=> 2
+// input: number.rational_compare(record.field(record.field(R,0),1),T)
+=> 0
+// input: verifykernelwholefileintegerfor(A,B,3,R)
+=> 1
+// Automatically discover a ramified branch y^2=x+x^2 over F_5.
+// input: P=matrix.from_vector(3,3,vector.concat(vector.of_five(1,0,2,-1,1),vector.of_four(0,-1,2,0)))
+=> P = [[1,0,2],[-1,1,0],[-1,2,0]]
+// input: S=record.pair(0,0)
+=> S = pair(0,0)
+// input: R=cartierbranchdiscover(P,5,64,S)
+=> R = pair(pair(triple(2,[0,1],1),pair([[0,1,2,3,4,5],[0,1,4,5,2,5],[1,2,5,6,5,2],[0,3,2,5,6,5],[3,4,5,2,5,4],[0,5,5,5,5,5],[2,6,5,7,5,6],[4,7,5,4,5,7]],triple(pair([[1,0,2],[-1,1,0],[-1,2,0]],triple(2,[0,1],1)),5,64))),triple(pair([[1,0,2],[-1,1,0],[-1,2,0]],pair(0,0)),5,64))
+// input: record.field(record.field(record.field(R,0),0),0)
+=> 2
+// input: K=record.field(record.field(record.field(R,0),1),0)
+=> K = [[0,1,2,3,4,5],[0,1,4,5,2,5],[1,2,5,6,5,2],[0,3,2,5,6,5],[3,4,5,2,5,4],[0,5,5,5,5,5],[2,6,5,7,5,6],[4,7,5,4,5,7]]
+// input: verifycartierbranchdiscoveryfor(P,5,64,S,R)
+=> 1
+// input: radixkernelat(K,0)
+=> 0
+// input: radixkernelat(K,1)
+=> 1
+// input: radixkernelat(K,2)
+=> 0
+// input: radixkernelat(K,3)
+=> 3
+// input: radixkernelat(K,5)
+=> 3
+// input: radixkernelat(K,11)
+=> 2
+// input: radixkernelat(K,21)
+=> 1
+// input: radixkernelat(K,66)
+=> 0
+// input: radixkernelat(K,151)
+=> 0

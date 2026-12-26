@@ -11,7 +11,7 @@
 </style>
 </head>
 <body>
-<nav><a href="index.html">Numerion</a> · <a href="kv-operability.html">Previous paper: Working Memory That Can Calculate</a> · <a href="working-examples.html">Working examples</a></nav>
+<nav><a href="index.html">Numerion</a> · <a href="kv-operability.html">Previous paper: Working Memory That Can Calculate</a> · <a href="working-examples.html">Working examples</a> · <a href="a-new-kind-of-llm.html">A new kind of LLM</a></nav>
 <main>
 <div class="eyebrow">Living research paper · stochastic information geometry</div>
 <h1>Executable experience and hereditary predictive mathematics</h1>
@@ -309,8 +309,26 @@ verifypackedtensordotfor(A,B,65521,D)
 <tr><td>Mixed motif/radix</td><td>6,463 B</td><td>41,863 B</td><td>41,863 B</td></tr><tr><td>Grammar-heavy</td><td>3,981 B</td><td>4,143 B</td><td>4,202 B</td></tr></tbody></table>
 <p>Two pricing profiles reuse one recursive cut graph. All 16 complete selections in each fixture were evaluated and every retained chart independently inverse-decoded. The fourth profile duplicated a prior candidate in both fixtures. The incumbent wins; there is no extra compression gain. This negative result motivates a shift toward real held-out tensor workloads rather than further synthetic profile variants.</p>
 <p>14 new native cases, 17 affected prior regressions, 276/276 header/client checks and compiled knowledge. All 14 new and 17 affected regression cases also passed ASan/UBSan (leak detection disabled). <a href="https://github.com/lightrock/numerion/tree/cce2e2a446513ee3633e9a7956e84b37e919382b/evidence/stochastic-information-geometry-27">Source-bound evidence, examples and conditions</a> · <a href="working-examples.html#executable-experience-27">Actual annotated examples</a>.</p></section>
+<section id="qwen-atg-01">
+<h2>QWEN-ATG-01 — from executable experience to executable model weights</h2>
+<p class="date">December 26, 2026 · <a href="a-new-kind-of-llm.html">Companion living paper: A new kind of LLM</a></p>
+<p>The preceding hereditary tensor contractions suggested an actual model workload. We have now run the official pinned Qwen2.5-0.5B-Instruct on a CPU from native directly executable compressed weight operators. The research format is a finite physical tensor provider, not yet hereditary ATG serialization. This experiment tests the principle of executable representations, rather than assuming all model weights admit hereditary structure.</p>
+<p>For a BF16 block, choose a maximal 15-exponent interval and store the 7-bit fraction and sign independently; use a four-bit local exponent offset and explicit exceptions. If all exponents fit a 16-value interval no escapes are needed. The raw block competes against the actual framed alternative:</p>
+<div class="formula">b* ∈ arg max<sub>0≤b≤241</sub> Σ<sub>e=b</sub><sup>b+14</sup> H(e), &nbsp; C = min(129, 98+64−Σ<sub>e=b*</sub><sup>b*+14</sup> H(e)).</div>
+<p>In the complete 16-value no-escape case the frame costs 98 bytes. The coefficient reconstruction is exact and the same-order contraction uses the original BF16 values without a decompressed matrix. Across 494,032,768 coefficients the exact replay found zero bit mismatches; four prompts produced identical first-step binary32 logit arrays and identical eight-token continuations.</p>
+<p>The approximate alternative jointly chooses bounded integer codes q and scale s by alternating the nearest lattice projection with the least-squares identity s=(Σwᵢqᵢ)/(Σqᵢ²). Select the cheapest admitted local frame under the actual measured relative squared-error bound ε. The Cauchy–Schwarz bound gives |(w−sq)·x| ≤ √ε ‖w‖₂ ‖x‖₂, in real arithmetic. Approximate the activation with its own scale t and codes r, and directly contract:</p>
+<div class="formula">w·x ≈ st Σ qᵢrᵢ.</div>
+<p>The activation lattice is shared across all corresponding weight rows. The integer sum is bounded for the 64-code geometry. This is an example of representation affecting executable cost, not just bytes. Local error estimates do not certify end-to-end language output.</p>
+<table><thead><tr><th>Weight path</th><th>Complete model weight bytes</th><th>1-thread decode tokens/s</th><th>8-thread decode tokens/s</th></tr></thead><tbody>
+<tr><td>Native raw BF16</td><td>988,097,824</td><td>3.083</td><td>12.304</td></tr>
+<tr><td>Exact exponent/residual</td><td>758,408,235</td><td>1.425</td><td>4.814</td></tr>
+<tr><td>Adaptive ε=0.005, approximate integer contraction</td><td>534,080,836</td><td>11.392</td><td>23.946</td></tr>
+<tr><td>Q4, approximate integer contraction</td><td>287,576,548</td><td>5.704</td><td>17.337</td></tr>
+</tbody></table>
+<p>Measured three-run medians on Xeon Platinum 8573C, GCC -O3, same native C graph, five prompt tokens and seven measured subsequent decode evaluations. Exact was smaller but slower; adaptive 0.005 was 45.95% smaller and 3.70× faster on one thread, but matched only two of four complete continuations. Unconditional Q8 matched three; Q4 zero. No full quality benchmark or comparison with an external optimized engine was conducted. The <a href="a-new-kind-of-llm.html">new living LLM paper</a> gives the broader table, mathematical derivation, domain limits and proposed global operator/error-aware search. <a href="https://github.com/lightrock/numerion/tree/475ff9f944cab30843cb7779ac531a0aeae49403/evidence/qwen-atg-01">Source-bound evidence and reproduction</a>.</p>
+</section>
 <h2>Related Numerion papers</h2>
-<ul><li><a href="importance-weighted-lattices.html">Importance-weighted lattices</a> — the Josh Varn compression investigation.</li><li><a href="kv-mathematical-recipes.html">Mathematical recipes for KV compression</a>.</li><li><a href="kv-operability.html">Working Memory That Can Calculate</a> — operating directly on compressed mathematical representations.</li></ul>
+<ul><li><a href="a-new-kind-of-llm.html">A new kind of LLM</a> — directly executable real language-model weights and joint mathematical operator discovery.</li><li><a href="importance-weighted-lattices.html">Importance-weighted lattices</a> — the Josh Varn compression investigation.</li><li><a href="kv-mathematical-recipes.html">Mathematical recipes for KV compression</a>.</li><li><a href="kv-operability.html">Working Memory That Can Calculate</a> — operating directly on compressed mathematical representations.</li></ul>
 </main>
 <footer>Numerion · <a href="index.html">Home</a> · <a href="reference.html">Reference</a> · <a href="working-examples.html">Working examples</a></footer>
 </body>

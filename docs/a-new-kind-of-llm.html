@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A new kind of LLM — Numerion</title>
+<meta name="description" content="Living mathematical research on executable compressed weight operators, measured native CPU inference, and automatic mathematical model discovery.">
+<style>
+:root{color-scheme:light;--ink:#29251d;--muted:#645b47;--paper:#f8f4e8;--rule:#c8b99a;--accent:#755226;--panel:#eee6d2}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 Georgia,serif}main,nav,footer{max-width:970px;margin:auto;padding:24px 34px}nav,footer{font:14px/1.55 system-ui,sans-serif}nav{border-bottom:1px solid var(--rule)}a{color:#704326;text-decoration-thickness:1px;text-underline-offset:3px}h1,h2,h3{line-height:1.2;font-weight:normal}h1{font-size:clamp(2.2rem,5.5vw,3.65rem);margin:.65em 0 .3em}h2{font-size:1.8rem;margin:1.75em 0 .6em;border-top:1px solid var(--rule);padding-top:.6em}h3{font-size:1.3rem}p{margin:.7em 0}.eyebrow,.date,.caption{font:14px/1.5 system-ui,sans-serif;color:var(--muted)}.eyebrow{letter-spacing:.07em;text-transform:uppercase}.lead{font-size:1.19em}.panel{margin:1.5em 0;background:var(--panel);padding:22px 26px;border:1px solid var(--rule);border-left:5px solid var(--accent)}.panel h2{border:0;margin:0 0 .6em;padding:0}.metric{font-size:2.6rem;line-height:1.15;color:var(--accent)}.formula{overflow-x:auto;background:#f1ebde;border:1px solid var(--rule);padding:12px 16px;font-family:Georgia,serif;white-space:nowrap;text-align:center}pre{overflow:auto;background:#f1ebde;padding:15px;font:13px/1.6 ui-monospace,monospace;border:1px solid var(--rule)}code{font-size:.85em}table{border-collapse:collapse;width:100%;font-size:.94em}th,td{border-bottom:1px solid var(--rule);padding:12px 10px;text-align:left;vertical-align:top}th{font-family:system-ui,sans-serif;font-size:.83em}footer{border-top:1px solid var(--rule)}@media(max-width:650px){main,nav,footer{padding:20px}td,th{padding:8px 5px}.panel{padding:15px}.formula{text-align:left}}
+</style>
+</head>
+<body>
+<nav><a href="index.html">Numerion</a> · <a href="executable-experience.html">Executable experience</a> · <a href="kv-operability.html">Working Memory That Can Calculate</a></nav>
+<main>
+<div class="eyebrow">Living research paper · mathematical intelligence</div>
+<h1>A new kind of LLM</h1>
+<p class="lead">What if a language model could be stored as the mathematics it performs, rather than billions of individually stored numbers? Could the mathematical description itself be the executable model?</p>
+<p>We begin with a deliberately practical test: take a small, real language model, convert its weights to multiple mathematical representations, and run the same model directly from those representations on an ordinary CPU. We do not assume that arbitrary learned weights have a simple mathematical description. We search for structure and retain the cost of representing exceptions.</p>
+<div class="panel"><h2>First evidence: a real model running on a CPU</h2><p class="metric">46% smaller · 3.70× faster</p><p>For one explicitly approximate adaptive integer representation of Qwen2.5-0.5B-Instruct, compared with the same native BF16 CPU graph on one thread. On eight threads the measured decode speed-up was 1.95×. The exact representation was 23.25% smaller but slower. Approximate answers sometimes changed; these are engineering results, not a claim that a new trained language model or a generally superior inference system already exists.</p></div>
+
+<h2>1. The mathematical model is the representation</h2>
+<p>Write a layer as an operator W acting on an activation x. A dense weight matrix is one description of W, but not the only one. An admissible executable representation R defines a map F<sub>R</sub>(x). An exact representation satisfies F<sub>R</sub>(x)=Wx as mathematical operators in the declared domain. An approximate representation trades controlled error against resource cost. Floating-point evaluation introduces a separate numerical contract.</p>
+<div class="formula">R* ∈ arg min<sub>R∈𝓡</sub> [ B(R) + λ T(R) + μ E(R) ]</div>
+<p>B denotes complete stored bytes, T measured contraction cost, and E an explicitly specified error. The candidate family 𝓡, weights λ and μ, and validation workload must be stated. The present prototype minimizes local frame bytes within a small enumerated family under a local error condition; the global functional objective above is the research program, not a solved optimization theorem.</p>
+<p>For example a low-rank identity W=UV yields W x=U(Vx). For an m×n matrix and inner dimension r, the arithmetic cost falls from order mn to order r(m+n) if the identity is valid and r is small. Exact residuals W=UV+Δ preserve the original operator if Δ has an executable representation. Dense unstructured residuals can erase the advantage. The same principle motivates automatic tensor/radix grammar, recurrence and subspace discovery rather than hard-coding a single compression codec.</p>
+
+<h2>2. Exact coefficient operators</h2>
+<p>A BF16 field has one sign bit σ, eight exponent bits e, and seven fraction bits f. For a finite normal coefficient its real value is:</p>
+<div class="formula">w = (−1)<sup>σ</sup> · (1 + f/128) · 2<sup>e−127</sup></div>
+<p>Subnormal and signed-zero fields are preserved as bits as well. In each 64-coefficient block, keep the sign/fraction byte and a four-bit exponent offset from common base b. A complete 16-value exponent interval gives a 98-byte frame (tag, base, 64 sign/fraction bytes, 32 packed offsets). If an escape is needed, reserve nibble 15 and store the full exponent on the escape lane. Let H(e) count exponents in the block:</p>
+<div class="formula">b* ∈ arg max<sub>0≤b≤241</sub> Σ<sub>e=b</sub><sup>b+14</sup> H(e)</div>
+<div class="formula">C = min(129, 98 + 64 − Σ<sub>e=b*</sub><sup>b*+14</sup> H(e))</div>
+<p>The 129-byte raw frame is a fallback; the separate no-escape 16-value case costs 98 bytes. Complete tensor framing also includes row indices and a raw whole-tensor alternative. Reconstruct each coefficient only when needed for its contraction, never expand the entire matrix. Exact weight replay is not an assertion of exact real-valued inference: our same binary32 accumulation order yields identical logits in the tested path.</p>
+
+<h2>3. Approximate integer lattices and shared activation contraction</h2>
+<p>Coefficient blocks can instead be projected onto a bounded integer lattice q, with a common scale s. For fixed s choose nearest bounded codes; for fixed nonzero q the least-squares scale has the closed form:</p>
+<div class="formula">qᵢ = clip(round(wᵢ/s), −M, M), &nbsp; s* = (Σ wᵢqᵢ)/(Σ qᵢ²)</div>
+<p>Alternating these updates gives a finite candidate search retaining the best observed iterate. It is not a global optimum certificate. For four-bit and eight-bit blocks M=7 and 127 respectively. The adaptive policy tests Q4 then Q8 then raw, choosing the smallest admitted frame subject to the measured local relative squared-error bound ε:</p>
+<div class="formula">Σ(wᵢ−s qᵢ)² ≤ ε Σwᵢ².</div>
+<p>Cauchy–Schwarz gives a mathematical interpretation for any activation x in that block: |(w−ŝ)·x| ≤ √ε ‖w‖₂ ‖x‖₂, where ŝ=sq. This is a local real-arithmetic inequality, not an end-to-end bound on generated language. If we also approximate x≈t r with an integer activation lattice, the whole block dot product is evaluable via shared factors:</p>
+<div class="formula">w·x ≈ s t Σ qᵢ rᵢ.</div>
+<p>One activation lattice is shared across all rows of the operator. The integer sum is safely within signed 32-bit range for 64 codes of magnitude at most 127. Neither a fully decoded matrix nor a decompressed row is required for the contraction. Coefficients and activation approximations are both accounted for separately. Because each layer contains normalization, softmax, nonlinear gates, residuals and many repeated contractions, local error alone cannot establish global equivalence. A subsequent program must discover which errors matter at the model boundary.</p>
+
+<h2>4. Native CPU experiment: QWEN-ATG-01</h2>
+<p class="date">December 26, 2026 · <a href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775">Pinned official Qwen2.5-0.5B-Instruct checkpoint</a></p>
+<p>494,032,768 BF16 coefficients in 290 tensors; 24 transformer layers, grouped-query attention, rotary positions, RMS normalization, SwiGLU and tied embeddings. Same C graph for all formats, direct native CPU contractions, no GPU and no external inference library. The physical NTO1 research format is not yet a complete hereditary ATG/Value Object wire format. Measurements are three-run medians for greedily generating eight tokens after a five-token prompt, Xeon Platinum 8573C, GCC 14.2.0 -O3. Throughput excludes prefill and load; all complete archive framing is included in weight bytes. Peak RSS is Linux process high-water memory.</p>
+<table><thead><tr><th>Weight representation</th><th>Weight bytes</th><th>1-thread tokens/s</th><th>8-thread tokens/s</th><th>Matching 8-token continuations (4 prompts)</th></tr></thead><tbody>
+<tr><td>BF16 baseline</td><td>988,097,824</td><td>3.083</td><td>12.304</td><td>Reference</td></tr>
+<tr><td>Exact exponent/residual</td><td>758,408,235</td><td>1.425</td><td>4.814</td><td>4/4</td></tr>
+<tr><td>Adaptive ε=0.005, float activation</td><td>534,080,836</td><td>4.185</td><td>11.548</td><td>Primary only tested</td></tr>
+<tr><td>Adaptive ε=0.005, integer activation</td><td>534,080,836</td><td>11.392</td><td>23.946</td><td>2/4</td></tr>
+<tr><td>Q8, integer activation</td><td>534,557,156</td><td>11.322</td><td>20.740</td><td>3/4</td></tr>
+<tr><td>Adaptive ε=0.02, integer activation</td><td>301,373,508</td><td>6.674</td><td>13.310</td><td>1/4</td></tr>
+<tr><td>Q4, integer activation</td><td>287,576,548</td><td>5.704</td><td>17.337</td><td>0/4</td></tr>
+</tbody></table>
+<p>Eight-thread peak RSS: original 952.83 MiB, exact 734.02 MiB, adaptive 0.005 integer 520.02 MiB, Q4 integer 285.00 MiB. The exact lane checked every original BF16 field (zero mismatches) and all four first-logit arrays and continuations were identical. Independent NumPy evaluation of the original checkpoint matched the native original model's top five tokens, maximum first-step logit difference 0.0000973. Independent coefficient replay observed maximum relative block SSE 0.0049999881 and 0.0199999993 for the two adaptive budgets.</p>
+<h3>Actual generation</h3>
+<pre>Prompt: The capital of France is
+Original BF16:       Paris. It is the largest city in
+Exact representation: Paris. It is the largest city in
+Adaptive 0.005 int:  Paris. It is the largest city in
+Adaptive 0.02 int:   Paris. Paris is located on the left
+Q4 integer:         Paris. Paris is located on the left</pre>
+<p>Input is explicit official tokenizer IDs and output decoded by the native byte-level vocabulary reader; full text-to-token chat preprocessing remains open. These are short continuations, not an instruction-following or semantic accuracy benchmark. Pure Q8 matched more complete continuations than the strict adaptive lane, despite a similar storage cost. Exact compression reduced file size but increased per-token arithmetic time. These negative findings guide the next experiments.</p>
+<p><a href="https://github.com/lightrock/numerion/tree/475ff9f944cab30843cb7779ac531a0aeae49403/evidence/qwen-atg-01">Source-bound reproducibility, raw measurements and limitations</a>. Four native provider acceptance groups and four sanitizer groups passed, plus a sanitized actual model run, independent inference oracle, compiled mathematical KB and 278/278 header checks. LeakSanitizer was unavailable under the host tracer. Model weights are not redistributed.</p>
+
+<h2>5. Toward a new kind of LLM</h2>
+<p>We have established a practical experiment, not yet a replacement architecture. The next goal is to discover the mathematical operator program itself, not merely quantize existing tensors. Treat the training and inference graph as a joint representation problem:</p>
+<ul>
+<li><strong>Exact structure first:</strong> search shared subspaces, small operator grammars, recursive tensor factors, reusable symmetries and sparse residuals. Compare actual executable size and contraction cost.</li>
+<li><strong>Activation-driven discovery:</strong> use measured activation distributions and downstream sensitivities, not weight error alone; distinguish local Cauchy–Schwarz bounds from task-level validation. Search layer choices jointly and validate on held-out tasks.</li>
+<li><strong>Executable working memory:</strong> discover KV-cache operators that support attention directly, with position and error semantics, rather than merely storing a smaller byte string.</li>
+<li><strong>Training research:</strong> allow mathematical operator descriptions to become learned objects. Seek shared executable recipes rather than requiring a fixed dense architecture; benchmark perplexity, tasks, memory, energy, and speed against optimized external engines.</li>
+</ul>
+<p>Mathematical computation at hereditary scale is relevant wherever a discovered program remains operable without expansion. This model experiment is a physically bounded first step; unrestricted hereditary model arithmetic, exact learned factorizations, and a new training architecture are open.</p>
+
+<h2>Checkpoint history</h2>
+<p><strong>QWEN-ATG-01 — December 26, 2026:</strong> First complete real native CPU inference from exact and approximate directly executable weight formats. Exact 23.25% smaller, slower. Adaptive 0.005 45.95% smaller, 3.70× one-thread and 1.95× eight-thread decode throughput versus the same native raw graph. Four-prompt smoke test identifies approximation divergence. Future checkpoints will extend this history with measured, independently replayable results.</p>
+<p>Companion research: <a href="executable-experience.html">Executable Experience and Hereditary Predictive Mathematics</a> · <a href="kv-operability.html">Working Memory That Can Calculate</a> · <a href="kv-mathematical-recipes.html">Mathematical recipes for KV compression</a>.</p>
+</main>
+<footer>Numerion · <a href="index.html">Home</a> · <a href="reference.html">Reference</a></footer>
+</body>
+</html>

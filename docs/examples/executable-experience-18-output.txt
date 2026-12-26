@@ -1,0 +1,83 @@
+// Unequal hereditary geometric programs: H is never materialized.
+// input: H=2^(2^(2^16))
+=> H = [retained rational; binding value id=2]
+// input: N=6*H
+=> N = [retained rational; binding value id=3]
+// input: A=2^(8*H)
+=> A = [retained rational; binding value id=4]
+// input: X=17*(A-1)/255+33*A*(A^2-1)/255+51*A^3*(A^3-1)/255
+=> X = [retained rational; binding value id=5]
+// input: R=integerrecursivefit(N,X,1)
+=> R = [retained structured record; binding value id=6]
+// input: record.field(record.field(R,0),1)
+=> [126,36,0,0,3,0,0,0,36,0]
+// input: F=record.field(record.field(R,0),0)
+=> F = pair(36,5905854392277710578490232466446065551710908854654117449223186844402886413189867)
+// input: D=integerrecursivedecode(F)
+=> D = [retained structured record; binding value id=9]
+// input: number.rational_compare(record.field(D,0),N)
+=> 0
+// input: number.rational_compare(record.field(D,1),X)
+=> 0
+// input: verifyintegerrecursivefor(N,X,1,R)
+=> 1
+// Rank-deficient two-shift Koszul geometry on three hereditary axes.
+// input: H=2^(2^(2^16))
+=> H = [retained rational; binding value id=13]
+// input: C=vector.of_three(2,3,4)
+=> C = [2,3,4]
+// input: S=matrix.from_vector(3,2,vector.concat(vector.of_five(2,4,2,4,0),vector.of_one(0)))
+=> S = [[2,4],[2,4],[0,0]]
+// input: R=scaledlatticekoszul(H,C,S)
+=> R = [retained structured record; binding value id=16]
+// input: vector.entry(record.field(record.field(R,0),2),0)
+=> 2
+// input: vector.entry(record.field(record.field(R,0),2),2)-8*H^2
+=> 0
+// input: vector.entry(record.field(record.field(R,0),1),0)-(24*H^3-8*H^2)
+=> 0
+// input: verifyscaledlatticefor(H,C,S,R)
+=> 1
+// Ordinary finite coordinates and exact harmonic kernel.
+// input: C=vector.of_three(2,3,4)
+=> C = [2,3,4]
+// input: S=matrix.from_vector(3,2,vector.concat(vector.of_five(2,4,2,4,0),vector.of_one(0)))
+=> S = [[2,4],[2,4],[0,0]]
+// input: H=3
+=> H = 3
+// input: R=scaledlatticekoszul(H,C,S)
+=> R = pair(triple([72,144,72],[576,576],[2,8,72,648]),triple(3,[2,3,4],[[2,4],[2,4],[0,0]]))
+// input: record.field(record.field(R,0),0)
+=> [72,144,72]
+// input: record.field(record.field(R,0),1)
+=> [576,576]
+// input: K=scaledlatticekernel(H,C,S,matrix.from_vector(4,3,vector.concat(vector.concat(vector.of_five(0,0,0,2,2),vector.of_five(0,1,1,0,0)),vector.of_two(0,12))))
+=> K = pair([[1/9,1/9,0,1/9],[1/9,1/9,0,1/9],[0,0,1/9,0],[1/9,1/9,0,1/9]],pair(triple(3,[2,3,4],[[2,4],[2,4],[0,0]]),[[0,0,0],[2,2,0],[1,1,0],[0,0,12]]))
+// input: record.field(K,0)
+=> [[1/9,1/9,0,1/9],[1/9,1/9,0,1/9],[0,0,1/9,0],[1/9,1/9,0,1/9]]
+// input: verifyscaledlatticefor(H,C,S,R)
+=> 1
+// Uniform ellipticity without any constant noise column or combination.
+// input: M=record.triple(vector.of_four(2,2,0,0),matrix.from_vector(6,4,vector.concat(vector.concat(vector.concat(vector.of_five(0,-4,5,0,0),vector.of_five(-6,3,0,0,-2)),vector.concat(vector.of_five(1,0,1,-4,0),vector.of_five(5,1,-6,0,3))),vector.of_four(1,-2,0,1))),matrix.from_vector(4,4,vector.concat(vector.concat(vector.of_five(0,1,2,0,0),vector.of_five(1,0,0,3,1)),vector.concat(vector.of_five(0,2,3,1,0),vector.of_one(0)))))
+=> M = triple([2,2,0,0],[[0,-4,5,0],[0,-6,3,0],[0,-2,1,0],[1,-4,0,5],[1,-6,0,3],[1,-2,0,1]],[[0,1,2,0],[0,1,0,0],[3,1,0,2],[3,1,0,0]])
+// input: P=vector.of_three(2,2,8)
+=> P = [2,2,8]
+// input: R=graminvariant(M,P)
+=> R = pair(triple([[0,4,2,0],[0,4,0,2]],pair([[0,1/2,4,0],[0,1,2,0],[0,1/2,0,0],[1,0,0,0],[2,0,0,0],[3,1/2,0,4],[3,1,0,2],[3,1/2,0,0]],[[0,0,0,0],[1,0,0,0]]),triple(pair([[1/2,0],[0,1/2]],triple(pair([[1,0],[0,1]],[[1,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,1]]),pair([[2,0],[1,1],[0,2]],[[1/2,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,1/2]]),pair([[3,0],[2,1],[1,2],[0,3]],[[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0]]))),triple(pair([[1,0],[0,1]],[[4,0],[0,4]]),pair([[2,0],[1,1],[0,2]],[[0,0,0],[0,0,0],[0,0,0]]),pair([[3,0],[2,1],[1,2],[0,3]],[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]])),pair(pair(triple([2,-2,2,1,2,2,-2,-2],triple([1,1],[1,1],1),pair([[0,1,2,0],[0,1,0,2],[0,1,0,0]],[[0,-8,6,0],[0,-11,4,0],[0,-2,2,0],[0,-8,0,6],[0,-11,0,4],[0,-2,0,2],[0,2,0,0]])),[[1,1,1,1,2,-2],[2,2,1,0,6,7],[2,1,1,0,4,7],[1,2,1,0,4,7],[1,2,1,0,4,7],[2,1,1,0,4,7]]),pair(triple([2,2,0,0],[[0,-4,5,0],[0,-6,3,0],[0,-2,1,0],[1,-4,0,5],[1,-6,0,3],[1,-2,0,1]],[[0,1,2,0],[0,1,0,0],[3,1,0,2],[3,1,0,0]]),[2,2,8])))),pair(triple([2,2,0,0],[[0,-4,5,0],[0,-6,3,0],[0,-2,1,0],[1,-4,0,5],[1,-6,0,3],[1,-2,0,1]],[[0,1,2,0],[0,1,0,0],[3,1,0,2],[3,1,0,0]]),[2,2,8]))
+// input: record.field(record.field(R,0),0)
+=> [[0,4,2,0],[0,4,0,2]]
+// input: record.field(record.field(record.field(R,0),1),0)
+=> [[0,1/2,4,0],[0,1,2,0],[0,1/2,0,0],[1,0,0,0],[2,0,0,0],[3,1/2,0,4],[3,1,0,2],[3,1/2,0,0]]
+// input: record.field(record.field(record.field(R,0),1),1)
+=> [[0,0,0,0],[1,0,0,0]]
+// input: record.field(record.field(record.field(record.field(R,0),2),0),0)
+=> [[1/2,0],[0,1/2]]
+// input: verifygraminvariantfor(M,P,R)
+=> 1
+// Physical archive: :file.load X /path/to/source followed by
+// R=integerrecursivefit(declared_byte_length,X,9)
+// F=record.field(record.field(R,0),0)
+// :file.window F0 0 declared_frame_length /path/to/archive
+// F0=record.field(F,1) before file.window; decode with integerrecursivedecode(F).
+// Root-only signing: rootexperienceprepare(Prior,Update,Proofs)
+// rootexperiencecommit(Prior,Update,Proofs,PublicKey,DetachedSignature)

@@ -1,0 +1,49 @@
+:comments on
+// Unequal hereditary geometric programs: H is never materialized.
+H=2^(2^(2^16))
+N=6*H
+A=2^(8*H)
+X=17*(A-1)/255+33*A*(A^2-1)/255+51*A^3*(A^3-1)/255
+R=integerrecursivefit(N,X,1)
+record.field(record.field(R,0),1)
+F=record.field(record.field(R,0),0)
+D=integerrecursivedecode(F)
+number.rational_compare(record.field(D,0),N)
+number.rational_compare(record.field(D,1),X)
+verifyintegerrecursivefor(N,X,1,R)
+// Rank-deficient two-shift Koszul geometry on three hereditary axes.
+H=2^(2^(2^16))
+C=vector.of_three(2,3,4)
+S=matrix.from_vector(3,2,vector.concat(vector.of_five(2,4,2,4,0),vector.of_one(0)))
+R=scaledlatticekoszul(H,C,S)
+vector.entry(record.field(record.field(R,0),2),0)
+vector.entry(record.field(record.field(R,0),2),2)-8*H^2
+vector.entry(record.field(record.field(R,0),1),0)-(24*H^3-8*H^2)
+verifyscaledlatticefor(H,C,S,R)
+// Ordinary finite coordinates and exact harmonic kernel.
+C=vector.of_three(2,3,4)
+S=matrix.from_vector(3,2,vector.concat(vector.of_five(2,4,2,4,0),vector.of_one(0)))
+H=3
+R=scaledlatticekoszul(H,C,S)
+record.field(record.field(R,0),0)
+record.field(record.field(R,0),1)
+K=scaledlatticekernel(H,C,S,matrix.from_vector(4,3,vector.concat(vector.concat(vector.of_five(0,0,0,2,2),vector.of_five(0,1,1,0,0)),vector.of_two(0,12))))
+record.field(K,0)
+verifyscaledlatticefor(H,C,S,R)
+// Uniform ellipticity without any constant noise column or combination.
+M=record.triple(vector.of_four(2,2,0,0),matrix.from_vector(6,4,vector.concat(vector.concat(vector.concat(vector.of_five(0,-4,5,0,0),vector.of_five(-6,3,0,0,-2)),vector.concat(vector.of_five(1,0,1,-4,0),vector.of_five(5,1,-6,0,3))),vector.of_four(1,-2,0,1))),matrix.from_vector(4,4,vector.concat(vector.concat(vector.of_five(0,1,2,0,0),vector.of_five(1,0,0,3,1)),vector.concat(vector.of_five(0,2,3,1,0),vector.of_one(0)))))
+P=vector.of_three(2,2,8)
+R=graminvariant(M,P)
+record.field(record.field(R,0),0)
+record.field(record.field(record.field(R,0),1),0)
+record.field(record.field(record.field(R,0),1),1)
+record.field(record.field(record.field(record.field(R,0),2),0),0)
+verifygraminvariantfor(M,P,R)
+// Physical archive: :file.load X /path/to/source followed by
+// R=integerrecursivefit(declared_byte_length,X,9)
+// F=record.field(record.field(R,0),0)
+// :file.window F0 0 declared_frame_length /path/to/archive
+// F0=record.field(F,1) before file.window; decode with integerrecursivedecode(F).
+// Root-only signing: rootexperienceprepare(Prior,Update,Proofs)
+// rootexperiencecommit(Prior,Update,Proofs,PublicKey,DetachedSignature)
+:quit

@@ -8,3 +8,6 @@ Keep the human-facing HTML concise, and preserve independently measured evidence
 * Do not publish confidential or unpublished research. Keep old measured evidence intact and annotate later comparisons separately.
 
 * For new native mathematical selectors, KB/admission paths and compression policies, keep the public [working examples](docs/working-examples.html) and linked reference current. Ship tested calculator scripts or native C clients with exact expected outputs, parameter/budget semantics, independent verification and clearly stated limits. Distinguish release-verified linked carriers (no runtime proof replay), resident proof reuse, and cold external archive admission; never imply arbitrary imported data is already trusted. Preserve earlier measurements separately.
+
+
+* Maintain the owner-requested living paper [Executable Experience and Hereditary Predictive Mathematics](docs/executable-experience.html) after each verified stochastic information geometry checkpoint. Keep the plain-English overview first; append the actual checkpoint, precise mathematics, verified main-calculator examples, independently checked results, limitations and scope. Distinguish exact behavior equivalence, empirical returns, cryptographic provenance and action authority. Never publish private keys or confidential unpublished evidence.

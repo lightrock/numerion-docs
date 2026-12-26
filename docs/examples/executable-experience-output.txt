@@ -1,0 +1,60 @@
+// Hereditary time H is retained; we never enumerate H steps.
+// input: H=2^(2^(2^16))
+=> H = [retained rational; binding value id=2]
+// input: P=matrix.from_vector(3,3,vector.concat(vector.of_five(1/6,2/3,1/6,1/6,1/6),vector.of_four(2/3,2/3,1/6,1/6)))
+=> P = [[1/6,2/3,1/6],[1/6,1/6,2/3],[2/3,1/6,1/6]]
+// Irreducible quadratic eigenvalue pair. Exact selected coordinates.
+// input: R=markovcrtpower(P,H)
+=> R = [retained structured record; binding value id=4]
+// input: number.rational_compare(matrix.entry(R,0,1),1/3+2*2^(-H)/3)
+=> 0
+// input: number.rational_compare(matrix.entry(R,0,0),1/3-2^(-H)/3)
+=> 0
+// General nonsplit prime-power ring, not real probability coordinates.
+// input: Q=matrix.from_vector(3,3,vector.concat(vector.of_five(1/2,1/2,0,0,1/4),vector.of_four(3/4,1/2,0,1/2)))
+=> Q = [[1/2,1/2,0],[0,1/4,3/4],[1/2,0,1/2]]
+// input: markovpowerring(Q,H,vector.of_two(3,3))
+=> [[25,0,3],[3,25,0],[19,11,25]]
+// Three hidden states, but a two-dimensional observable span.
+// input: T=matrix.from_vector(3,6,vector.concat(vector.concat(vector.of_five(1/12,1/12,1/12,1/4,1/4),vector.of_five(1/4,1/6,1/6,1/6,1/6)),vector.concat(vector.of_five(1/6,1/6,1/4,1/4,1/4),vector.of_three(1/12,1/12,1/12))))
+=> T = [[1/12,1/12,1/12,1/4,1/4,1/4],[1/6,1/6,1/6,1/6,1/6,1/6],[1/4,1/4,1/4,1/12,1/12,1/12]]
+// input: Pi=vector.of_three(1/6,1/3,1/2)
+=> Pi = [1/6,1/3,1/2]
+// input: L=latentrealization(T,Pi)
+=> L = pair(triple([[1,1/4],[1,1/2],[1,3/4]],[[0,0],[1,1/2],[1,1/2],[-1,-1/2]],[1,7/12]),pair([[1/12,1/12,1/12,1/4,1/4,1/4],[1/6,1/6,1/6,1/6,1/6,1/6],[1/4,1/4,1/4,1/12,1/12,1/12]],[1/6,1/3,1/2]))
+// input: record.field(record.field(L,0),0)
+=> [[1,1/4],[1,1/2],[1,3/4]]
+// input: verifylatentrealization(L)
+=> 1
+// input: G=grammardiscover(vector.concat(vector.of_five(0,1,0,0,1),vector.of_two(1,0)),2,256)
+=> G = [[0,0,0],[0,1,0],[1,0,1],[1,2,0],[1,2,1],[1,3,4],[1,5,0]]
+// input: latentrealizationmass(L,G)
+=> 7/768
+// Experience index: empirical counts and returns, not proof or permission.
+// input: M=matrix.from_vector(1,3,vector.of_three(0,0,0))
+=> M = [[0,0,0]]
+// input: W=matrix.from_vector(1,2,vector.of_two(3,-1))
+=> W = [[3,-1]]
+// input: E=experiencecompile(G,M,W,0)
+=> E = pair(triple([[0,0,0]],pair([[4,3]],[[12,-3]]),[0,0,7]),triple([[0,0,0],[0,1,0],[1,0,1],[1,2,0],[1,2,1],[1,3,4],[1,5,0]],[[0,0,0]],pair([[3,-1]],0)))
+// input: I=experienceindex(record.field(E,0),42)
+=> I = pair(pair(pair(42,2),[[1129896808452,4,3,12,-3]]),pair(triple([[0,0,0]],pair([[4,3]],[[12,-3]]),[0,0,7]),42))
+// input: R=experienceindexlookup(record.field(I,0),M,0,42)
+=> R = triple(1,1129896808452,[[4,3],[12,-3]])
+// input: record.field(R,2)
+=> [[4,3],[12,-3]]
+// Authentication additionally requires a pinned public key and detached
+// ML-DSA-44 signature from the authorized signer (see paper).
+// Diffusion dX=(-4X-2X^3/25)dt+2dW, U=X^2+X^4/100.
+// input: D=record.triple(vector.of_four(1,1,0,0),matrix.from_vector(2,3,vector.concat(vector.of_five(0,-2/25,3,0,-4),vector.of_one(1))),matrix.from_vector(1,3,vector.of_three(0,2,0)))
+=> D = triple([1,1,0,0],[[0,-2/25,3],[0,-4,1]],[[0,2,0]])
+// input: Inv=gradientinvariant(D)
+=> Inv = pair(triple([[0,1/100,4],[0,1,2]],triple(pair([[1]],[[1]]),pair([[2]],[[1/100]]),pair([[3]],[[0]])),pair([[1/2]],[2,8,5/4])),triple([1,1,0,0],[[0,-2/25,3],[0,-4,1]],[[0,2,0]]))
+// input: B=invariantmomentbounds(Inv,vector.of_one(2),4)
+=> B = pair(triple([25415707/25600000,8133053267/8192000000],[3953054560/8133053267,7906568579/16266052480],pair([[1/2]],[[0,1,1/2,1,1/2],[1,3/400,3/160,397/400,77/160],[2,21/32000,189/64000,63541/64000,61789/128000],[3,2079/12800000,27027/25600000,25415707/25600000,24706591/51200000],[4,81081/1024000000,1378377/2048000000,8133053267/8192000000,7906568579/16384000000]])),triple(pair(triple([[0,1/100,4],[0,1,2]],triple(pair([[1]],[[1]]),pair([[2]],[[1/100]]),pair([[3]],[[0]])),pair([[1/2]],[2,8,5/4])),triple([1,1,0,0],[[0,-2/25,3],[0,-4,1]],[[0,2,0]])),[2],4))
+// input: record.field(record.field(B,0),0)
+=> [25415707/25600000,8133053267/8192000000]
+// input: record.field(record.field(B,0),1)
+=> [3953054560/8133053267,7906568579/16266052480]
+// input: verifyinvariantmomentbounds(B)
+=> 1

@@ -1,0 +1,98 @@
+// H is a hereditary digit depth. Both dense nonperiodic sources contain 2^H bytes.
+// input: H=2^(2^(2^16))
+=> H = [retained rational; binding value id=2]
+// input: A=kernelwholefile(matrix.from_vector(2,3,vector.concat(vector.of_five(17,0,1,51,1),vector.of_one(0))),H)
+=> A = [retained structured record; binding value id=3]
+// input: B=kernelwholefile(matrix.from_vector(2,3,vector.concat(vector.of_five(31,0,1,75,1),vector.of_one(0))),H)
+=> B = [retained structured record; binding value id=4]
+// input: K=matrix.from_vector(1,2,vector.of_two(1,H))
+=> K = [retained structured record; binding value id=5]
+// input: A=kernelwholefileoverlay(A,matrix.from_vector(1,2,vector.of_two(0,0)),19)
+=> A = [retained structured record; binding value id=6]
+// input: B=kernelwholefileoverlay(B,K,33)
+=> B = [retained structured record; binding value id=7]
+// input: packedconvolutionmod(A,B,K,15)
+=> 11
+// input: T=matrix.from_vector(2,2,vector.of_four(0,1,1,H))
+=> T = [retained structured record; binding value id=9]
+// input: packedconvolutionmod(A,B,T,15)
+=> 6
+// input: packedconvolutionmod(A,B,matrix.from_vector(1,2,vector.of_two(0,0)),15)
+=> 4
+// Convolution coefficients are unnormalized. The residues at W-1, 2W-2 and 0 are exact.
+// Next: exact normalized middle product bytes across W=2^H with a proved three-byte support bound.
+// input: H=2^(2^(2^16))
+=> H = [retained rational; binding value id=12]
+// input: A=kernelwholefile(matrix.from_vector(2,3,vector.concat(vector.of_five(17,0,1,51,1),vector.of_one(0))),H)
+=> A = [retained structured record; binding value id=13]
+// input: A=kernelwholefileoverlay(A,matrix.from_vector(1,2,vector.of_two(0,0)),19)
+=> A = [retained structured record; binding value id=14]
+// input: B=kernelwholefile(matrix.from_vector(2,3,vector.concat(vector.of_five(37,0,1,0,1),vector.of_one(1))),H)
+=> B = [retained structured record; binding value id=15]
+// input: J=matrix.from_vector(2,2,vector.of_four(0,H-1,1,1))
+=> J = [retained structured record; binding value id=16]
+// input: B=kernelwholefileoverlay(B,J,83)
+=> B = [retained structured record; binding value id=17]
+// input: T=matrix.from_vector(1,2,vector.of_two(1,H))
+=> T = [retained structured record; binding value id=18]
+// input: B=kernelwholefileoverlay(B,T,173)
+=> B = [retained structured record; binding value id=19]
+// input: K=matrix.from_vector(2,2,vector.of_four(0,2,1,H-2))
+=> K = [retained structured record; binding value id=20]
+// input: S=record.pair(8,12)
+=> S = pair(8,12)
+// input: R=packedproductmiddle(A,B,K,S)
+=> R = [10,245,238,225,31,45,40,17]
+// input: verifypackedproductmiddlefor(A,B,K,S,R)
+=> 1
+// Expected [10,245,238,225,31,45,40,17], verifier 1. No full file is expanded.
+// Independently supplied dense nonperiodic dividend and divisor: automatic q=4608.
+// input: H=2^(2^(2^16))
+=> H = [retained rational; binding value id=24]
+// input: A=kernelwholefile(matrix.from_vector(2,3,vector.concat(vector.of_five(180,0,1,182,1),vector.of_one(0))),H)
+=> A = [retained structured record; binding value id=25]
+// input: B=kernelwholefile(matrix.from_vector(2,3,vector.concat(vector.of_five(9,0,1,10,1),vector.of_one(0))),H)
+=> B = [retained structured record; binding value id=26]
+// input: T=matrix.from_vector(1,2,vector.of_two(1,H))
+=> T = [retained structured record; binding value id=27]
+// input: B=kernelwholefileoverlay(B,T,0)
+=> B = [retained structured record; binding value id=28]
+// input: D=packedfiledivmod(A,B)
+=> D = [retained structured record; binding value id=29]
+// input: record.field(record.field(D,0),0)
+=> 4608
+// input: K=matrix.from_vector(2,2,vector.of_four(0,2,1,H-2))
+=> K = [retained structured record; binding value id=31]
+// input: packedaffinewindow(A,B,4608,K,4)
+=> [0,20,2,0]
+// input: verifypackedfiledivmodfor(A,B,D)
+=> 1
+// Top four remainder bytes [0,20,2,0] (little-endian), verified.
+// Unrelated index radices, scaled leading quotient integer (not whole quotient).
+// input: H=2^(2^(2^16))
+=> H = [retained rational; binding value id=34]
+// input: A=kernelwholefile(matrix.from_vector(2,4,vector.concat(vector.of_five(23,0,0,1,93),vector.of_three(1,1,0))),H)
+=> A = [retained structured record; binding value id=35]
+// input: B=kernelwholefile(matrix.from_vector(2,3,vector.concat(vector.of_five(17,0,1,51,1),vector.of_one(0))),H)
+=> B = [retained structured record; binding value id=36]
+// input: packedquotientleading(A,B,8,32)
+=> 25058302340134750727
+// The hereditary Frobenius square in F4: t^2 = 1+t encodes as 3, odd coefficient 0.
+// input: H=2^(2^(2^16))
+=> H = [retained rational; binding value id=38]
+// input: A=matrix.from_vector(2,3,vector.concat(vector.of_five(1,0,1,2,1),vector.of_one(0)))
+=> A = [[1,0,1],[2,1,0]]
+// input: S=record.pair(vector.of_three(1,1,1),64)
+=> S = pair([1,1,1],64)
+// input: R=cartierfieldproduct(A,A,2,S)
+=> R = pair([[1,1,2],[1,1,3],[0,2,2],[3,3,1]],pair(pair([[1,0,1],[2,1,0]],[[1,0,1],[2,1,0]]),triple(2,[1,1,1],64)))
+// input: K=record.field(R,0)
+=> K = [[1,1,2],[1,1,3],[0,2,2],[3,3,1]]
+// input: I=matrix.from_vector(2,2,vector.of_four(0,H+1,1,1))
+=> I = [retained structured record; binding value id=43]
+// input: radixkernelruns(K,I)
+=> 3
+// input: J=matrix.from_vector(3,2,vector.concat(vector.of_five(1,1,0,H,1),vector.of_one(1)))
+=> J = [retained structured record; binding value id=45]
+// input: radixkernelruns(K,J)
+=> 0

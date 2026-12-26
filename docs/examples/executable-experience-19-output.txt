@@ -1,0 +1,78 @@
+// Exact finite composite radix training, held-out validation and hereditary lookup.
+// input: X=vector.concat(vector.concat(vector.concat(vector.of_five(7,5,6,3,6),vector.of_five(3,0,3,6,3)),vector.concat(vector.of_five(0,3,6,3,0),vector.of_five(3,6,3,0,3))),vector.concat(vector.concat(vector.of_five(6,3,0,3,6),vector.of_five(3,0,3,6,3)),vector.of_two(0,3)))
+=> X = [7,5,6,3,6,3,0,3,6,3,0,3,6,3,0,3,6,3,0,3,6,3,0,3,6,3,0,3,6,3,0,3]
+// input: Y=vector.concat(vector.concat(vector.concat(vector.concat(vector.of_five(7,5,6,3,6),vector.of_five(3,0,3,6,3)),vector.concat(vector.of_five(0,3,6,3,0),vector.of_five(3,6,3,0,3))),vector.concat(vector.concat(vector.of_five(6,3,0,3,6),vector.of_five(3,0,3,6,3)),vector.concat(vector.of_five(0,3,6,3,0),vector.of_five(3,6,3,0,3)))),vector.concat(vector.concat(vector.concat(vector.of_five(6,3,0,3,6),vector.of_five(3,0,3,6,3)),vector.concat(vector.of_five(0,3,6,3,0),vector.of_five(3,6,3,0,3))),vector.concat(vector.of_five(6,3,0,3,6),vector.of_three(3,0,3))))
+=> Y = [7,5,6,3,6,3,0,3,6,3,0,3,6,3,0,3,6,3,0,3,6,3,0,3,6,3,0,3,6,3,0,3,6,3,0,3,6,3,0,3,6,3,0,3,6,3,0,3,6,3,0,3,6,3,0,3,6,3,0,3,6,3,0,3,6,3,0,3]
+// input: R=radixholonomicdiscover(X,12)
+=> R = pair(triple(12,[7],[[3,0],[1,1]]),pair([7,5,6,3,6,3,0,3,6,3,0,3,6,3,0,3,6,3,0,3,6,3,0,3,6,3,0,3,6,3,0,3],12))
+// input: M=record.field(R,0)
+=> M = triple(12,[7],[[3,0],[1,1]])
+// input: verifyradixholonomicfor(Y,12,R)
+=> 1
+// input: radixholonomicat(M,67,10000)
+=> pair(3,pair(0,0))
+// input: record.field(radixholonomicat(M,67,10000),0)
+=> 3
+// input: H=2^(2^(2^16))
+=> H = [retained rational; binding value id=9]
+// input: Z=radixholonomicat(M,H,100000)
+=> Z = pair(6,pair(3,12))
+// input: record.field(Z,0)
+=> 6
+// input: record.field(Z,1)
+=> pair(3,12)
+// Three independent hereditary axis periods; exact rank and index.
+// input: H=2^(2^(2^16))
+=> H = [retained rational; binding value id=13]
+// input: E=vector.of_three(H,H+1,2*H)
+=> E = [retained vector; binding value id=14]
+// input: C=vector.of_three(3,5,7)
+=> C = [3,5,7]
+// input: S=matrix.from_vector(3,1,vector.of_three(1,1,0))
+=> S = [[1],[1],[0]]
+// input: R=independentlatticekoszul(E,C,S)
+=> R = [retained structured record; binding value id=17]
+// input: vector.entry(record.field(record.field(R,0),2),0)-3*H
+=> 0
+// input: vector.entry(record.field(record.field(R,0),2),2)-7*2^(3*H)
+=> 0
+// input: vector.entry(record.field(record.field(R,0),1),0)-(105*2^(4*H+1)-7*2^(3*H))
+=> 0
+// input: verifyindependentlatticefor(E,C,S,R)
+=> 1
+// Mixed-degree mobility, exact Gibbs potential, Gram and Lyapunov proof.
+// input: M=record.triple(vector.of_four(2,2,0,0),matrix.from_vector(12,4,vector.concat(vector.concat(vector.concat(vector.concat(vector.of_five(0,-16,5,0,0),vector.of_five(-32,4,0,0,-46)),vector.concat(vector.of_five(3,0,0,-29,2),vector.of_five(0,0,-13,1,0))),vector.concat(vector.concat(vector.of_five(0,1,0,0,1),vector.of_five(-16,0,5,1,-32)),vector.concat(vector.of_five(0,4,1,-46,0),vector.of_five(3,1,-29,0,2)))),vector.concat(vector.of_five(1,-13,0,1,1),vector.of_three(1,0,0)))),matrix.from_vector(6,4,vector.concat(vector.concat(vector.concat(vector.of_five(0,1,2,0,0),vector.of_five(1,1,0,0,1)),vector.concat(vector.of_five(0,0,3,1,0),vector.of_five(2,3,1,0,1))),vector.of_four(3,1,0,0))))
+=> M = triple([2,2,0,0],[[0,-16,5,0],[0,-32,4,0],[0,-46,3,0],[0,-29,2,0],[0,-13,1,0],[0,1,0,0],[1,-16,0,5],[1,-32,0,4],[1,-46,0,3],[1,-29,0,2],[1,-13,0,1],[1,1,0,0]],[[0,1,2,0],[0,1,1,0],[0,1,0,0],[3,1,0,2],[3,1,0,1],[3,1,0,0]])
+// input: P=vector.of_three(2,2,8)
+=> P = [2,2,8]
+// input: R=mixedgraminvariant(M,P)
+=> R = pair(triple([[0,16,2,0],[0,16,0,2]],pair([[0,1/2,4,0],[0,1,3,0],[0,3/2,2,0],[0,1,1,0],[0,1/2,0,0],[1,0,0,0],[2,0,0,0],[3,1/2,0,4],[3,1,0,3],[3,3/2,0,2],[3,1,0,1],[3,1/2,0,0]],[[0,0,0,0],[1,0,0,0]]),triple(pair([[1/4,0],[0,1/4]],pair([[0,0],[0,1],[0,2],[1,0],[1,1],[2,0]],[[1/4,0,0,1/2,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[1/2,0,0,3/2,0,1/2,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,1/2,0,1/2,0,0,0,0,0,0],[0,0,0,0,0,0,1/4,1/2,0,0,0,0],[0,0,0,0,0,0,1/2,3/2,1/2,0,0,0],[0,0,0,0,0,0,0,1/2,1/2,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0]])),triple(pair([[1,0],[0,1]],[[16,0],[0,16]]),pair([[2,0],[1,1],[0,2]],[[0,0,0],[0,0,0],[0,0,0]]),pair([[3,0],[2,1],[1,2],[0,3]],[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]])),pair(pair(triple([184850,-45/2,184850,1,45/2,73949/9,-45/2,-45/2],triple([1,1],[1,1],4),pair([[0,1,2,0],[0,1,0,2],[0,1,0,0]],[[0,-32,6,0],[0,-64,5,0],[0,-91,4,0],[0,-56,3,0],[0,-23,2,0],[0,4,1,0],[0,-32,0,6],[0,-64,0,5],[0,-91,0,4],[0,-56,0,3],[0,-23,0,2],[0,4,0,1],[0,2,0,0]])),[[1,1,4,1,184850,-45/2],[2,2,4,1,5866080,-493/16],[2,1,4,1,3025489,-183/8],[1,2,4,1,3025489,-183/8],[1,2,4,1,3025489,-183/8],[2,1,4,1,3025489,-183/8]]),pair(triple([2,2,0,0],[[0,-16,5,0],[0,-32,4,0],[0,-46,3,0],[0,-29,2,0],[0,-13,1,0],[0,1,0,0],[1,-16,0,5],[1,-32,0,4],[1,-46,0,3],[1,-29,0,2],[1,-13,0,1],[1,1,0,0]],[[0,1,2,0],[0,1,1,0],[0,1,0,0],[3,1,0,2],[3,1,0,1],[3,1,0,0]]),[2,2,8])))),pair(triple([2,2,0,0],[[0,-16,5,0],[0,-32,4,0],[0,-46,3,0],[0,-29,2,0],[0,-13,1,0],[0,1,0,0],[1,-16,0,5],[1,-32,0,4],[1,-46,0,3],[1,-29,0,2],[1,-13,0,1],[1,1,0,0]],[[0,1,2,0],[0,1,1,0],[0,1,0,0],[3,1,0,2],[3,1,0,1],[3,1,0,0]]),[2,2,8]))
+// input: record.field(record.field(R,0),0)
+=> [[0,16,2,0],[0,16,0,2]]
+// input: record.field(record.field(record.field(R,0),1),0)
+=> [[0,1/2,4,0],[0,1,3,0],[0,3/2,2,0],[0,1,1,0],[0,1/2,0,0],[1,0,0,0],[2,0,0,0],[3,1/2,0,4],[3,1,0,3],[3,3/2,0,2],[3,1,0,1],[3,1/2,0,0]]
+// input: record.field(record.field(record.field(R,0),1),1)
+=> [[0,0,0,0],[1,0,0,0]]
+// input: record.field(record.field(record.field(record.field(R,0),2),0),0)
+=> [[1/4,0],[0,1/4]]
+// input: record.field(record.field(record.field(record.field(record.field(R,0),2),0),1),0)
+=> [[0,0],[0,1],[0,2],[1,0],[1,1],[2,0]]
+// input: record.field(record.field(record.field(record.field(record.field(R,0),2),0),1),1)
+=> [[1/4,0,0,1/2,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[1/2,0,0,3/2,0,1/2,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,1/2,0,1/2,0,0,0,0,0,0],[0,0,0,0,0,0,1/4,1/2,0,0,0,0],[0,0,0,0,0,0,1/2,3/2,1/2,0,0,0],[0,0,0,0,0,0,0,1/2,1/2,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0]]
+// input: record.field(record.field(record.field(record.field(record.field(record.field(R,0),2),2),0),0),0)
+=> [184850,-45/2,184850,1,45/2,73949/9,-45/2,-45/2]
+// input: record.field(record.field(record.field(record.field(record.field(record.field(record.field(R,0),2),2),0),0),2),0)
+=> [[0,1,2,0],[0,1,0,2],[0,1,0,0]]
+// input: record.field(record.field(record.field(record.field(record.field(record.field(record.field(R,0),2),2),0),0),2),1)
+=> [[0,-32,6,0],[0,-64,5,0],[0,-91,4,0],[0,-56,3,0],[0,-23,2,0],[0,4,1,0],[0,-32,0,6],[0,-64,0,5],[0,-91,0,4],[0,-56,0,3],[0,-23,0,2],[0,4,0,1],[0,2,0,0]]
+// input: verifymixedgraminvariantfor(M,P,R)
+=> 1
+// Physical archive: bind N to exact file byte length; X to source using :file.load.
+// R=holonomicintegerfit(N,X,9)
+// verifyholonomicintegerfor(N,X,9,R)
+// Root-only CAS needs a pinned root triple, authorized external signature and original Patricia witnesses.
+// Pin=rootexperiencepin(Prior)
+// R=rootexperiencecommit(Prior,Update,Proof,K,Sig)
+// Head=record.pair(R,Proof)
+// :rootexperience.cas MyHead Pin Head K 5000
+// :rootexperience.load MyHead K Cold NewPin

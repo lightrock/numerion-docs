@@ -1,0 +1,47 @@
+:comments on
+// Exact finite composite radix training, held-out validation and hereditary lookup.
+X=vector.concat(vector.concat(vector.concat(vector.of_five(7,5,6,3,6),vector.of_five(3,0,3,6,3)),vector.concat(vector.of_five(0,3,6,3,0),vector.of_five(3,6,3,0,3))),vector.concat(vector.concat(vector.of_five(6,3,0,3,6),vector.of_five(3,0,3,6,3)),vector.of_two(0,3)))
+Y=vector.concat(vector.concat(vector.concat(vector.concat(vector.of_five(7,5,6,3,6),vector.of_five(3,0,3,6,3)),vector.concat(vector.of_five(0,3,6,3,0),vector.of_five(3,6,3,0,3))),vector.concat(vector.concat(vector.of_five(6,3,0,3,6),vector.of_five(3,0,3,6,3)),vector.concat(vector.of_five(0,3,6,3,0),vector.of_five(3,6,3,0,3)))),vector.concat(vector.concat(vector.concat(vector.of_five(6,3,0,3,6),vector.of_five(3,0,3,6,3)),vector.concat(vector.of_five(0,3,6,3,0),vector.of_five(3,6,3,0,3))),vector.concat(vector.of_five(6,3,0,3,6),vector.of_three(3,0,3))))
+R=radixholonomicdiscover(X,12)
+M=record.field(R,0)
+verifyradixholonomicfor(Y,12,R)
+radixholonomicat(M,67,10000)
+record.field(radixholonomicat(M,67,10000),0)
+H=2^(2^(2^16))
+Z=radixholonomicat(M,H,100000)
+record.field(Z,0)
+record.field(Z,1)
+// Three independent hereditary axis periods; exact rank and index.
+H=2^(2^(2^16))
+E=vector.of_three(H,H+1,2*H)
+C=vector.of_three(3,5,7)
+S=matrix.from_vector(3,1,vector.of_three(1,1,0))
+R=independentlatticekoszul(E,C,S)
+vector.entry(record.field(record.field(R,0),2),0)-3*H
+vector.entry(record.field(record.field(R,0),2),2)-7*2^(3*H)
+vector.entry(record.field(record.field(R,0),1),0)-(105*2^(4*H+1)-7*2^(3*H))
+verifyindependentlatticefor(E,C,S,R)
+// Mixed-degree mobility, exact Gibbs potential, Gram and Lyapunov proof.
+M=record.triple(vector.of_four(2,2,0,0),matrix.from_vector(12,4,vector.concat(vector.concat(vector.concat(vector.concat(vector.of_five(0,-16,5,0,0),vector.of_five(-32,4,0,0,-46)),vector.concat(vector.of_five(3,0,0,-29,2),vector.of_five(0,0,-13,1,0))),vector.concat(vector.concat(vector.of_five(0,1,0,0,1),vector.of_five(-16,0,5,1,-32)),vector.concat(vector.of_five(0,4,1,-46,0),vector.of_five(3,1,-29,0,2)))),vector.concat(vector.of_five(1,-13,0,1,1),vector.of_three(1,0,0)))),matrix.from_vector(6,4,vector.concat(vector.concat(vector.concat(vector.of_five(0,1,2,0,0),vector.of_five(1,1,0,0,1)),vector.concat(vector.of_five(0,0,3,1,0),vector.of_five(2,3,1,0,1))),vector.of_four(3,1,0,0))))
+P=vector.of_three(2,2,8)
+R=mixedgraminvariant(M,P)
+record.field(record.field(R,0),0)
+record.field(record.field(record.field(R,0),1),0)
+record.field(record.field(record.field(R,0),1),1)
+record.field(record.field(record.field(record.field(R,0),2),0),0)
+record.field(record.field(record.field(record.field(record.field(R,0),2),0),1),0)
+record.field(record.field(record.field(record.field(record.field(R,0),2),0),1),1)
+record.field(record.field(record.field(record.field(record.field(record.field(R,0),2),2),0),0),0)
+record.field(record.field(record.field(record.field(record.field(record.field(record.field(R,0),2),2),0),0),2),0)
+record.field(record.field(record.field(record.field(record.field(record.field(record.field(R,0),2),2),0),0),2),1)
+verifymixedgraminvariantfor(M,P,R)
+// Physical archive: bind N to exact file byte length; X to source using :file.load.
+// R=holonomicintegerfit(N,X,9)
+// verifyholonomicintegerfor(N,X,9,R)
+// Root-only CAS needs a pinned root triple, authorized external signature and original Patricia witnesses.
+// Pin=rootexperiencepin(Prior)
+// R=rootexperiencecommit(Prior,Update,Proof,K,Sig)
+// Head=record.pair(R,Proof)
+// :rootexperience.cas MyHead Pin Head K 5000
+// :rootexperience.load MyHead K Cold NewPin
+:quit

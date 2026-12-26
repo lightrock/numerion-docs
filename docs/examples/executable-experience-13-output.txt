@@ -1,0 +1,183 @@
+// operator-hereditary-periodic: exact native mathematics; see SIG13 receipt and domain limits
+// input: H=2^(2^(2^16))
+=> H = [retained rational; binding value id=2]
+// input: A=matrix.from_vector(3,3,vector.concat(vector.of_five(-1,0,0,0,0),vector.of_four(1/3,0,1/4,1/5)))
+=> A = [[-1,0,0],[0,0,1/3],[0,1/4,1/5]]
+// input: R=operatorstablechart(A,H,4)
+=> R = [retained structured record; binding value id=4]
+// input: record.field(record.field(R,0),0)
+=> [[1,0,0],[0,0,0],[0,0,0]]
+// input: number.rational_compare(record.field(record.field(R,0),1),2^(-H))
+=> 0
+// input: verifyoperatorstablechart(R)
+=> 1
+// sparse-filled-plus-loop: exact native mathematics; see SIG13 receipt and domain limits
+// input: S=vector.of_three(3,4,1)
+=> S = [3,4,1]
+// input: B=matrix.from_vector(6,3,vector.concat(vector.concat(vector.of_five(0,0,-1,1,0),vector.of_five(1,1,1,-1,2)),vector.concat(vector.of_five(1,1,2,2,-1),vector.of_three(0,2,1))))
+=> B = [[0,0,-1],[1,0,1],[1,1,-1],[2,1,1],[2,2,-1],[0,2,1]]
+// input: C=matrix.from_vector(3,3,vector.concat(vector.of_five(0,0,1,1,0),vector.of_four(1,2,0,1)))
+=> C = [[0,0,1],[1,0,1],[2,0,1]]
+// input: V=matrix.from_vector(4,2,vector.concat(vector.of_five(0,2,1,3,2),vector.of_three(7,3,11)))
+=> V = [[0,2],[1,3],[2,7],[3,11]]
+// input: R=sparsehodge(S,B,C,V)
+=> R = pair(triple(pair([0,1,2,3],triple([-2,-1,3,0],[4,4,4,0],[0,0,0,11])),[1,1,0],[2,1,1,14,48,121]),triple([3,4,1],pair([[0,0,-1],[1,0,1],[1,1,-1],[2,1,1],[2,2,-1],[0,2,1]],[[0,0,1],[1,0,1],[2,0,1]]),[[0,2],[1,3],[2,7],[3,11]]))
+// input: record.field(record.field(record.field(R,0),0),0)
+=> [0,1,2,3]
+// input: record.field(record.field(record.field(record.field(R,0),0),1),0)
+=> [-2,-1,3,0]
+// input: record.field(record.field(record.field(record.field(R,0),0),1),1)
+=> [4,4,4,0]
+// input: record.field(record.field(record.field(record.field(R,0),0),1),2)
+=> [0,0,0,11]
+// input: record.field(record.field(R,0),1)
+=> [1,1,0]
+// input: verifysparsehodgefor(S,B,C,V,R)
+=> 1
+// sparse-hereditary-logical-shape: exact native mathematics; see SIG13 receipt and domain limits
+// input: H=2^(2^(2^16))
+=> H = [retained rational; binding value id=19]
+// input: S=vector.of_three(H,H,H)
+=> S = [retained vector; binding value id=20]
+// input: B=matrix.from_vector(4,3,vector.concat(vector.concat(vector.of_five(0,0,-1,H-1,0),vector.of_five(1,H-1,H-2,-1,0)),vector.of_two(H-2,1)))
+=> B = [retained structured record; binding value id=21]
+// input: C=matrix.from_vector(1,3,vector.of_three(0,0,0))
+=> C = [[0,0,0]]
+// input: V=matrix.from_vector(3,2,vector.concat(vector.of_five(0,2,H-2,3,H-1),vector.of_one(H/3)))
+=> V = [retained structured record; binding value id=23]
+// input: R=sparsehodge(S,B,C,V)
+=> R = [retained structured record; binding value id=24]
+// input: vector.entry(record.field(record.field(R,0),1),0)-(H-1)
+=> 0
+// input: vector.entry(record.field(record.field(R,0),1),1)-(H-1)
+=> 0
+// input: vector.entry(record.field(record.field(R,0),1),2)-H
+=> 0
+// input: vector.entry(record.field(record.field(record.field(record.field(R,0),0),1),2),2)-H/3
+=> 0
+// input: verifysparsehodge(R)
+=> 1
+// tensor-kunneth-hereditary: exact native mathematics; see SIG13 receipt and domain limits
+// input: H=2^(2^(2^16))
+=> H = [retained rational; binding value id=30]
+// input: S=vector.of_three(3,4,1)
+=> S = [3,4,1]
+// input: B=matrix.from_vector(6,3,vector.concat(vector.concat(vector.of_five(0,0,-1,1,0),vector.of_five(1,1,1,-1,2)),vector.concat(vector.of_five(1,1,2,2,-1),vector.of_three(0,2,1))))
+=> B = [[0,0,-1],[1,0,1],[1,1,-1],[2,1,1],[2,2,-1],[0,2,1]]
+// input: C=matrix.from_vector(1,3,vector.of_three(0,0,0))
+=> C = [[0,0,0]]
+// input: V=matrix.from_vector(1,2,vector.of_two(0,0))
+=> V = [[0,0]]
+// input: R=sparsehodge(S,B,C,V)
+=> R = pair(triple(pair([0,1,2],triple([0,0,0],[0,0,0],[0,0,0])),[1,2,1],[2,0,1,0,0,0]),triple([3,4,1],pair([[0,0,-1],[1,0,1],[1,1,-1],[2,1,1],[2,2,-1],[0,2,1]],[[0,0,0]]),[[0,0]]))
+// input: K=tensorbetti(R,H,3)
+=> K = [retained rational; binding value id=36]
+// input: number.rational_compare(K,(2*H)*(2*H-1)*(2*H-2)/6)
+=> 0
+// tensor-kunneth-shifted: exact native mathematics; see SIG13 receipt and domain limits
+// input: H=2^(2^(2^16))
+=> H = [retained rational; binding value id=38]
+// input: S=vector.of_three(1,2,1)
+=> S = [1,2,1]
+// input: B=matrix.from_vector(1,3,vector.of_three(0,0,1))
+=> B = [[0,0,1]]
+// input: C=matrix.from_vector(1,3,vector.of_three(0,0,0))
+=> C = [[0,0,0]]
+// input: V=matrix.from_vector(1,2,vector.of_two(0,0))
+=> V = [[0,0]]
+// input: R=sparsehodge(S,B,C,V)
+=> R = pair(triple(pair([0],triple([0],[0],[0])),[0,1,1],[1,0,0,0,0,0]),triple([1,2,1],pair([[0,0,1]],[[0,0,0]]),[[0,0]]))
+// input: record.field(record.field(R,0),1)
+=> [0,1,1]
+// input: tensorbetti(R,H,H-1)
+=> 0
+// input: K=tensorbetti(R,H,H+2)
+=> K = [retained rational; binding value id=46]
+// input: number.rational_compare(K,H*(H-1)/2)
+=> 0
+// predictive-hodge-posterior: exact native mathematics; see SIG13 receipt and domain limits
+// input: T=matrix.from_vector(3,6,vector.concat(vector.concat(vector.of_five(1/9,2/9,1/9,1/9,1/9),vector.of_five(1/3,1/9,1/9,2/9,2/9)),vector.concat(vector.of_five(2/9,1/9,2/9,1/9,2/9),vector.of_three(1/9,2/9,1/9))))
+=> T = [[1/9,2/9,1/9,1/9,1/9,1/3],[1/9,1/9,2/9,2/9,2/9,1/9],[2/9,1/9,2/9,1/9,2/9,1/9]]
+// input: Pi=vector.of_three(1/4,1/2,1/4)
+=> Pi = [1/4,1/2,1/4]
+// input: X=vector.concat(vector.of_five(0,1,1,0,1),vector.of_two(0,0))
+=> X = [0,1,1,0,1,0,0]
+// input: G=grammardiscover(X,2,256)
+=> G = [[0,0,0],[0,1,0],[1,0,1],[1,2,1],[1,2,0],[1,3,4],[1,5,0]]
+// input: P=record.pair(2,2)
+=> P = pair(2,2)
+// input: R=predictivehodge(G,T,Pi,P)
+=> R = pair(triple(pair([3,1],[[0,1],[0,2],[1,2]]),pair(pair(triple([-217219223/2753727650,20476157/2753727650,117676692/1376863825],[31896499/1376863825,-31896499/1376863825,31896499/1376863825],[0,0,0]),[2,1,0,1142604550492639/83500608867675750,1017386648457001/626254566507568125,0]),triple(pair([[-1,-1,0],[1,0,-1],[0,1,1]],[[1],[-1],[1]]),[6571/6561,6647/6561,6643/6561],[-309/5546,-2181/138650,7531/69325])),pair(pair(triple([[1663/6561,553/2187,20/81],[553/2187,185/729,541/2187],[20/81,541/2187,1663/6561]],[[0,10/6561,86/6561],[10/6561,0,82/6561],[86/6561,82/6561,0]],13177/52488),triple([[1/9,2/9,1/9,1/9,1/9,1/3],[1/9,1/9,2/9,2/9,2/9,1/9],[2/9,1/9,2/9,1/9,2/9,1/9]],[1/4,1/2,1/4],2)),triple(triple(1,295/344,[[5/9,4],[5/9,3],[23/25,2],[106/115,1],[101/115,1],[9197/10706,1],[8084/9197,1]]),pair([682/2773,6413/13865,86/295],[22003/69325,41343/138650,53301/138650]),[[37133/138650,1483/2773,7053/27730,2634/13865,12763/69325,41832/69325],[50191/138650,10159/27730,9422/13865,5721/13865,27657/69325,15333/69325],[43311/69325,21559/69325,41553/69325,17244/69325,33353/69325,18018/69325]]))),triple([[0,0,0],[0,1,0],[1,0,1],[1,2,1],[1,2,0],[1,3,4],[1,5,0]],pair([[1/9,2/9,1/9,1/9,1/9,1/3],[1/9,1/9,2/9,2/9,2/9,1/9],[2/9,1/9,2/9,1/9,2/9,1/9]],[1/4,1/2,1/4]),pair(2,2)))
+// input: record.field(record.field(record.field(R,0),0),0)
+=> [3,1]
+// input: record.field(record.field(record.field(record.field(R,0),1),1),2)
+=> [-309/5546,-2181/138650,7531/69325]
+// input: record.field(record.field(record.field(record.field(record.field(R,0),2),0),0),0)
+=> [[1663/6561,553/2187,20/81],[553/2187,185/729,541/2187],[20/81,541/2187,1663/6561]]
+// input: record.field(record.field(record.field(record.field(R,0),1),0),1)
+=> [2,1,0,1142604550492639/83500608867675750,1017386648457001/626254566507568125,0]
+// input: verifypredictivehodgefor(G,T,Pi,P,R)
+=> 1
+// predictive-hereditary-cycle: exact native mathematics; see SIG13 receipt and domain limits
+// input: H=2^(2^(2^16))
+=> H = [retained rational; binding value id=59]
+// input: T=matrix.from_vector(4,8,vector.concat(vector.concat(vector.concat(vector.of_five(0,1,0,0,0),vector.of_five(0,0,0,0,0)),vector.concat(vector.of_five(1,0,0,0,0),vector.of_five(0,0,0,0,1))),vector.concat(vector.concat(vector.of_five(0,0,0,0,1),vector.of_five(0,0,0,0,0)),vector.of_two(0,0))))
+=> T = [[0,1,0,0,0,0,0,0],[0,0,1,0,0,0,0,0],[0,0,0,1,0,0,0,0],[1,0,0,0,0,0,0,0]]
+// input: Pi=vector.of_four(1,0,0,0)
+=> Pi = [1,0,0,0]
+// input: G=matrix.from_vector(2,3,vector.concat(vector.of_five(0,0,0,2,0),vector.of_one(H)))
+=> G = [retained structured record; binding value id=62]
+// input: R=predictivehodge(G,T,Pi,record.pair(1,0))
+=> R = [retained structured record; binding value id=63]
+// input: record.field(record.field(record.field(R,0),0),0)
+=> [4,0]
+// input: number.rational_compare(vector.entry(record.field(record.field(record.field(record.field(record.field(R,0),1),0),0),2),0),H/4)
+=> 0
+// input: number.rational_compare(vector.entry(record.field(record.field(record.field(record.field(record.field(R,0),1),0),0),2),1),-H/4)
+=> 0
+// input: record.field(record.field(record.field(record.field(R,0),1),0),1)
+=> [vector outside bounded display; assign a name to retain]
+// input: verifypredictivehodge(R)
+=> 1
+// joint-predictive-fit: exact native mathematics; see SIG13 receipt and domain limits
+// input: T=matrix.from_vector(3,6,vector.concat(vector.concat(vector.of_five(1/9,2/9,1/9,1/9,1/9),vector.of_five(1/3,1/9,1/9,2/9,2/9)),vector.concat(vector.of_five(2/9,1/9,2/9,1/9,2/9),vector.of_three(1/9,2/9,1/9))))
+=> T = [[1/9,2/9,1/9,1/9,1/9,1/3],[1/9,1/9,2/9,2/9,2/9,1/9],[2/9,1/9,2/9,1/9,2/9,1/9]]
+// input: Pi=vector.of_three(1/4,1/2,1/4)
+=> Pi = [1/4,1/2,1/4]
+// input: X=vector.concat(vector.of_five(0,1,1,0,1),vector.of_two(0,0))
+=> X = [0,1,1,0,1,0,0]
+// input: G=grammardiscover(X,2,256)
+=> G = [[0,0,0],[0,1,0],[1,0,1],[1,2,1],[1,2,0],[1,3,4],[1,5,0]]
+// input: P=record.pair(2,2)
+=> P = pair(2,2)
+// input: Pol=vector.of_three(2,1,16)
+=> Pol = [2,1,16]
+// input: R=latentgeometryfit(G,2,Pol,P)
+=> R = pair(pair(pair(triple(pair(34,3928099219),pair([[5/8,3/8]],[1]),[[1,0,0,8,34],[1,0,1,8,37],[1,1,0,8,34],[1,1,1,8,37],[2,0,0,7,53],[2,0,1,7,62],[2,1,0,8,63],[2,1,1,7,62]]),triple([[0,0,0],[0,1,0],[1,0,1],[1,2,1],[1,2,0],[1,3,4],[1,5,0]],2,[2,1,16])),pair(triple(pair([0,0],0),0,pair(pair(triple([[289/1024]],[[0]],289/1024),triple([[5/8,3/8]],[1],2)),triple(triple(1,1,[[5/8,4],[3/8,3],[1,2],[1,1],[1,1],[1,1],[1,1]]),pair([1],[1]),[[4,3]]))),triple([[0,0,0],[0,1,0],[1,0,1],[1,2,1],[1,2,0],[1,3,4],[1,5,0]],pair([[5/8,3/8]],[1]),pair(2,2)))),triple([[0,0,0],[0,1,0],[1,0,1],[1,2,1],[1,2,0],[1,3,4],[1,5,0]],pair(2,[2,1,16]),pair(2,2)))
+// input: Old=latentarchive(G,2,Pol)
+=> Old = pair(triple(pair(37,31415634323),pair([[5/8,3/8]],[1]),[[1,0,0,8,37],[1,0,1,8,37],[1,1,0,8,37],[1,1,1,8,37],[2,0,0,7,62],[2,0,1,7,62],[2,1,0,8,63],[2,1,1,7,62]]),triple([[0,0,0],[0,1,0],[1,0,1],[1,2,1],[1,2,0],[1,3,4],[1,5,0]],2,[2,1,16]))
+// input: record.field(record.field(record.field(record.field(record.field(R,0),0),0),0),0)
+=> 34
+// input: record.field(record.field(record.field(Old,0),0),0)
+=> 37
+// input: latentarchivedecode(record.field(record.field(record.field(record.field(R,0),0),0),0))
+=> [0,1,1,0,1,0,0]
+// input: verifylatentgeometryfit(R)
+=> 1
+// input: verifylatentgeometryfitfor(G,2,Pol,P,R)
+=> 1
+// weighted-nonradial-invariant: exact native mathematics; see SIG13 receipt and domain limits
+// input: D=record.triple(vector.of_four(2,2,0,0),matrix.from_vector(4,4,vector.concat(vector.concat(vector.of_five(0,-8,1,0,0),vector.of_five(-2,0,1,1,4)),vector.concat(vector.of_five(1,0,1,-4,0),vector.of_one(1)))),matrix.from_vector(2,4,vector.concat(vector.of_five(0,2,0,0,3),vector.of_three(2,0,0))))
+=> D = triple([2,2,0,0],[[0,-8,1,0],[0,-2,0,1],[1,4,1,0],[1,-4,0,1]],[[0,2,0,0],[3,2,0,0]])
+// input: U=matrix.from_vector(2,4,vector.concat(vector.of_five(0,2,2,0,0),vector.of_three(1,0,2)))
+=> U = [[0,2,2,0],[0,1,0,2]]
+// input: P=vector.of_three(2,2,8)
+=> P = [2,2,8]
+// input: R=weightedinvariant(D,U,P)
+=> R = pair(triple([[0,2,2,0],[0,1,0,2]],triple(pair([[1,0],[0,1]],[[2,0],[0,1]]),pair([[2,0],[1,1],[0,2]],[[0,0,0],[0,0,0],[0,0,0]]),pair([[3,0],[2,1],[1,2],[0,3]],[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]])),pair(pair(triple([8,-6,8,1,6,7/3,-14,-6],triple([1,1],[1,1],1),pair([[0,1,2,0],[0,1,0,2],[0,1,0,0]],[[0,-16,2,0],[0,4,1,1],[0,-8,0,2],[0,8,0,0]])),[[1,1,1,1,8,-6],[2,2,4,1,384,-5/4],[2,1,-1,-1,-1,-1],[1,2,-1,-1,-1,-1],[1,2,-1,-1,-1,-1],[2,1,-1,-1,-1,-1]]),pair(triple([2,2,0,0],[[0,-8,1,0],[0,-2,0,1],[1,4,1,0],[1,-4,0,1]],[[0,2,0,0],[3,2,0,0]]),[2,2,8]))),triple(triple([2,2,0,0],[[0,-8,1,0],[0,-2,0,1],[1,4,1,0],[1,-4,0,1]],[[0,2,0,0],[3,2,0,0]]),[[0,2,2,0],[0,1,0,2]],[2,2,8]))
+// input: record.field(record.field(record.field(record.field(record.field(R,0),2),0),0),0)
+=> [8,-6,8,1,6,7/3,-14,-6]
+// input: verifyweightedinvariant(R)
+=> 1
+// input: verifyweightedinvariantfor(D,U,P,R)
+=> 1

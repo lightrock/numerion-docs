@@ -1,0 +1,52 @@
+:comments on
+// Entire file represented by a nonnegative little-endian integer.
+// Byte width is independent of the integer's highest nonzero bit.
+X=40387557201532239973636665613170062612639027981796994067884574931955864365568136962971542248562410423475985825709375756
+N=52
+R=integerdagfit(N,X,7)
+// Ledger: old complete bytes, new identity/difference/XOR, retained patch, winner, strictly smaller.
+record.field(record.field(R,0),1)
+Dec=integerdagdecode(record.field(record.field(R,0),0))
+// Width and whole-integer comparison: the two zeros mean exact equality.
+number.rational_compare(record.field(Dec,0),N)
+number.rational_compare(record.field(Dec,1),X)
+verifyintegerdagfor(N,X,7,R)
+// A logical hereditary file with a repeat quotient and two signed corrections.
+H=2^(2^(2^16))
+X=(2^(8*H)-1)*12345/65535+2^(4*H)+7
+R=integerdagfit(H,X,7)
+record.field(record.field(R,0),1)
+D=integerdagdecode(record.field(record.field(R,0),0))
+number.rational_compare(record.field(D,0),H)
+number.rational_compare(record.field(D,1),X)
+verifyintegerdagfor(H,X,7,R)
+verifyintegerdagfor(H,X+1,7,R)
+// Three cyclic axes: H enormous, two finite transverse periods of 2. Betti (2,4,2), rank 4H-2.
+H=2^(2^(2^16))
+S=vector.of_three(1,2,1)
+B=matrix.from_vector(4,6,vector.concat(vector.concat(vector.concat(vector.of_five(0,0,1,1,1),vector.of_five(1,0,0,0,0)),vector.concat(vector.of_five(0,-1,0,1,0),vector.of_five(1,0,1,0,1))),vector.of_four(0,0,1,-1)))
+C=matrix.from_vector(4,6,vector.concat(vector.concat(vector.concat(vector.of_five(0,0,0,1,0),vector.of_five(-1,0,0,0,0)),vector.concat(vector.of_five(1,1,1,0,1),vector.of_five(1,1,1,1,0))),vector.of_four(0,0,0,-1)))
+E=record.pair(H,vector.of_two(2,2))
+R=toruschain(S,E,B,C)
+record.field(record.field(R,0),0)
+vector.entry(record.field(record.field(R,0),1),0)-(4*H-2)
+verifytoruschain(R)
+// Full variable covariance: D=2I+(x,y)(x,y)^T/2; recover U=x^2+y^2+(x^2+y^2)^2/10 and nonzero J. Verify exact existence certificate.
+M=record.triple(vector.of_four(2,3,0,0),matrix.from_vector(18,4,vector.concat(vector.concat(vector.concat(vector.concat(vector.of_five(0,-1/5,5,0,0),vector.of_five(-2/5,3,2,0,-9/5)),vector.concat(vector.of_five(3,0,0,-2/25,2),vector.of_five(1,0,-1/5,1,4))),vector.concat(vector.concat(vector.of_five(0,-9/5,1,2,0),vector.of_five(-5/2,1,0,0,-2/25)),vector.concat(vector.of_five(0,3,0,-2/5,0),vector.of_five(1,1,-1/5,4,1)))),vector.concat(vector.concat(vector.concat(vector.of_five(1,2/25,3,0,1),vector.of_five(-2/5,2,3,1,-9/5)),vector.concat(vector.of_five(2,1,1,2/25,1),vector.of_five(2,1,2/5,1,0))),vector.concat(vector.concat(vector.of_five(1,-1/5,0,5,1),vector.of_five(-9/5,0,3,1,-5/2)),vector.of_two(0,1))))),matrix.from_vector(4,4,vector.concat(vector.concat(vector.of_five(0,2,0,0,2),vector.of_five(1,1,0,4,2)),vector.concat(vector.of_five(0,0,5,1,0),vector.of_one(1)))))
+P=vector.of_three(2,2,8)
+R=variablemobilityinvariant(M,P)
+record.field(record.field(R,0),0)
+record.field(record.field(record.field(R,0),1),0)
+record.field(record.field(record.field(R,0),1),1)
+record.field(record.field(record.field(R,0),2),0)
+verifyvariablemobilityfor(M,P,R)
+// Authenticate absence, insert new semantic key 13 with count/return increments, compare complete rebuilt root; member bit changes from 0 to 1.
+I=record.pair(record.pair(42,2),matrix.from_vector(4,5,vector.concat(vector.concat(vector.of_five(2,1,0,3,0),vector.of_five(7,2,2,-1,4)),vector.concat(vector.of_five(19,0,1,0,5),vector.of_five(31,3,1,-4,0)))))
+Root=dynamicsemanticroot(I)
+P=dynamicsemanticproof(I,13)
+verifydynamicsemanticproof(Root,13,P)
+R=dynamicsemanticupdate(Root,13,P,vector.of_four(4,2,-3,7))
+I2=record.pair(record.pair(42,2),matrix.from_vector(5,5,vector.concat(vector.concat(vector.concat(vector.of_five(2,1,0,3,0),vector.of_five(7,2,2,-1,4)),vector.concat(vector.of_five(13,4,2,-3,7),vector.of_five(19,0,1,0,5))),vector.of_five(31,3,1,-4,0))))
+number.rational_compare(record.field(R,0),dynamicsemanticroot(I2))
+verifydynamicsemanticproof(record.field(R,0),13,record.field(R,1))
+:quit

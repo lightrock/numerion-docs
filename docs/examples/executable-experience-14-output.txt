@@ -1,0 +1,78 @@
+// Exact rank and Betti numbers of cyclically repeated boundary operators
+// input: H=2^(2^(2^16))
+=> H = [retained rational; binding value id=2]
+// input: S=vector.of_three(2,2,1)
+=> S = [2,2,1]
+// input: B=matrix.from_vector(4,4,vector.concat(vector.concat(vector.of_five(0,0,0,-1,0),vector.of_five(0,2,1,1,1)),vector.concat(vector.of_five(0,-1,1,1,3),vector.of_one(1))))
+=> B = [[0,0,0,-1],[0,0,2,1],[1,1,0,-1],[1,1,3,1]]
+// input: C=matrix.from_vector(1,4,vector.of_four(0,0,0,0))
+=> C = [[0,0,0,0]]
+// input: R=cyclicchain(S,H,B,C)
+=> R = [retained structured record; binding value id=6]
+// input: vector.entry(record.field(record.field(R,0),0),0)
+=> 3
+// input: vector.entry(record.field(record.field(R,0),0),1)
+=> 3
+// input: vector.entry(record.field(record.field(R,0),1),0)-(2*H-3)
+=> 0
+// input: verifycyclicchain(R)
+=> 1
+// Period-two Hodge components and exact hereditary energy comparisons
+// input: H=2^(2^(2^16))
+=> H = [retained rational; binding value id=11]
+// input: S=vector.of_three(1,1,1)
+=> S = [1,1,1]
+// input: B=matrix.from_vector(2,4,vector.concat(vector.of_five(0,0,0,-1,0),vector.of_three(0,1,1)))
+=> B = [[0,0,0,-1],[0,0,1,1]]
+// input: C=matrix.from_vector(1,4,vector.of_four(0,0,0,0))
+=> C = [[0,0,0,0]]
+// input: R=cyclicchain(S,H,B,C)
+=> R = [retained structured record; binding value id=15]
+// input: W=vector.of_two(1,1)
+=> W = [1,1]
+// input: V=vector.of_two(2,6)
+=> V = [2,6]
+// input: Z=cyclichodge(R,2,W,V)
+=> Z = [retained structured record; binding value id=18]
+// input: record.field(record.field(record.field(Z,0),0),0)
+=> [-2,2]
+// input: record.field(record.field(record.field(Z,0),0),1)
+=> [0,0]
+// input: record.field(record.field(record.field(Z,0),0),2)
+=> [4,4]
+// input: vector.entry(record.field(record.field(Z,0),1),0)-4*H
+=> 0
+// input: vector.entry(record.field(record.field(Z,0),1),2)-16*H
+=> 0
+// input: verifycyclichodgefor(R,2,W,V,Z)
+=> 1
+// Total raw, model and residual bit cost; selected reversible modular difference
+// input: X=vector.concat(vector.concat(vector.concat(vector.concat(vector.of_five(0,1,2,3,0),vector.of_five(1,2,3,0,1)),vector.concat(vector.of_five(2,3,0,1,2),vector.of_five(3,0,1,2,3))),vector.concat(vector.concat(vector.of_five(0,1,2,3,0),vector.of_five(1,2,3,0,1)),vector.concat(vector.of_five(2,3,0,1,2),vector.of_five(3,0,1,2,3)))),vector.concat(vector.of_five(0,1,2,3,0),vector.of_three(1,2,3)))
+=> X = [0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3]
+// input: G=grammardiscover(X,4,256)
+=> G = [[0,0,0],[0,1,0],[0,2,0],[0,3,0],[1,0,1],[1,2,3],[1,4,5],[2,6,12]]
+// input: P=vector.of_three(2,0,16)
+=> P = [2,0,16]
+// input: C=vector.of_three(1,0,1)
+=> C = [1,0,1]
+// input: R=topologyresidualfit(G,4,P,C)
+=> R = pair(triple(pair(69,151042885490131883349),[69,114,152,1,0,69,27,8,8,1/8],pair(pair([[1/16,13/16,1/16,1/16]],[1]),pair(triple(pair([0,0],0),0,pair(pair(triple([[43/64]],[[0]],43/64),triple([[1/16,13/16,1/16,1/16]],[1],1)),triple(triple(1,1,[[1/16,1],[13/16,47],[1,23],[1,11],[1,5],[1,2],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1]]),pair([1],[1]),[[1,47,0,0]]))),triple([[0,0,0],[0,1,0],[1,1,1],[1,2,2],[1,3,3],[1,4,4],[1,0,5],[1,5,4],[1,3,2],[1,6,7],[1,8,1],[1,9,10]],pair([[1/16,13/16,1/16,1/16]],[1]),pair(1,1))))),triple([[0,0,0],[0,1,0],[0,2,0],[0,3,0],[1,0,1],[1,2,3],[1,4,5],[2,6,12]],4,pair([2,0,16],[1,0,1])))
+// input: record.field(record.field(R,0),0)
+=> pair(69,151042885490131883349)
+// input: record.field(record.field(R,0),1)
+=> [69,114,152,1,0,69,27,8,8,1/8]
+// input: topologyresidualdecode(record.field(record.field(R,0),0))
+=> [0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3]
+// Recover nonlinear invariant potential and constant skew mobility from drift
+// input: D=record.triple(vector.of_four(2,2,0,0),matrix.from_vector(12,4,vector.concat(vector.concat(vector.concat(vector.concat(vector.of_five(0,-2/25,3,0,0),vector.of_five(-1/25,2,1,0,-2/25)),vector.concat(vector.of_five(1,2,0,-8,1),vector.of_five(0,0,-1/25,0,3))),vector.concat(vector.concat(vector.of_five(0,-2,0,1,1),vector.of_five(1/25,3,0,1,-2/25)),vector.concat(vector.of_five(2,1,1,1/25,1),vector.of_five(2,1,4,1,0)))),vector.concat(vector.of_five(1,-2/25,0,3,1),vector.of_three(-4,0,1)))),matrix.from_vector(2,4,vector.concat(vector.of_five(0,2,0,0,3),vector.of_three(2,0,0))))
+=> D = triple([2,2,0,0],[[0,-2/25,3,0],[0,-1/25,2,1],[0,-2/25,1,2],[0,-8,1,0],[0,-1/25,0,3],[0,-2,0,1],[1,1/25,3,0],[1,-2/25,2,1],[1,1/25,1,2],[1,4,1,0],[1,-2/25,0,3],[1,-4,0,1]],[[0,2,0,0],[3,2,0,0]])
+// input: P=vector.of_three(2,2,8)
+=> P = [2,2,8]
+// input: R=mobilityinvariant(D,P)
+=> R = pair(triple([[0,1/100,4,0],[0,1/50,2,2],[0,2,2,0],[0,1/100,0,4],[0,1,0,2]],[[2,1],[-1,2]],pair(pair(triple([[3/40,1/40],[1/40,9/80]],[[1/4,0],[0,1/2]],pair([[4,0],[0,4]],[3/16,3/4,16/3,73/64])),pair([[-8,-2],[4,-4]],[[2,0],[0,2]])),pair(triple([[0,1/100,4,0],[0,1/50,2,2],[0,2,2,0],[0,1/100,0,4],[0,1,0,2]],triple(pair([[1,0],[0,1]],[[2,0],[0,1]]),pair([[2,0],[1,1],[0,2]],[[1/100,0,0],[0,1/50,0],[0,0,1/100]]),pair([[3,0],[2,1],[1,2],[0,3]],[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]])),pair(pair(triple([8,-6,8,1,6,7/3,-14,-6],triple([1,1],[1,1],1),pair([[0,1,2,0],[0,1,0,2],[0,1,0,0]],[[0,-4/25,4,0],[0,-8/25,2,2],[0,-16,2,0],[0,4,1,1],[0,-4/25,0,4],[0,-8,0,2],[0,8,0,0]])),[[1,1,1,1,8,-6],[2,2,-1,-1,-1,-1],[2,1,-1,-1,-1,-1],[1,2,-1,-1,-1,-1],[1,2,-1,-1,-1,-1],[2,1,-1,-1,-1,-1]]),pair(triple([2,2,0,0],[[0,-2/25,3,0],[0,-1/25,2,1],[0,-2/25,1,2],[0,-8,1,0],[0,-1/25,0,3],[0,-2,0,1],[1,1/25,3,0],[1,-2/25,2,1],[1,1/25,1,2],[1,4,1,0],[1,-2/25,0,3],[1,-4,0,1]],[[0,2,0,0],[3,2,0,0]]),[2,2,8]))),triple(triple([2,2,0,0],[[0,-2/25,3,0],[0,-1/25,2,1],[0,-2/25,1,2],[0,-8,1,0],[0,-1/25,0,3],[0,-2,0,1],[1,1/25,3,0],[1,-2/25,2,1],[1,1/25,1,2],[1,4,1,0],[1,-2/25,0,3],[1,-4,0,1]],[[0,2,0,0],[3,2,0,0]]),[[0,1/100,4,0],[0,1/50,2,2],[0,2,2,0],[0,1/100,0,4],[0,1,0,2]],[2,2,8])))),pair(triple([2,2,0,0],[[0,-2/25,3,0],[0,-1/25,2,1],[0,-2/25,1,2],[0,-8,1,0],[0,-1/25,0,3],[0,-2,0,1],[1,1/25,3,0],[1,-2/25,2,1],[1,1/25,1,2],[1,4,1,0],[1,-2/25,0,3],[1,-4,0,1]],[[0,2,0,0],[3,2,0,0]]),[2,2,8]))
+// input: record.field(record.field(R,0),0)
+=> [[0,1/100,4,0],[0,1/50,2,2],[0,2,2,0],[0,1/100,0,4],[0,1,0,2]]
+// input: record.field(record.field(R,0),1)
+=> [[2,1],[-1,2]]
+// input: verifymobilityinvariantfor(D,P,R)
+=> 1

@@ -1,0 +1,147 @@
+// operator-nonsplit-hereditary: exact native mathematics and independent source-bound checks
+// input: H=2^(2^(2^16))
+=> H = [retained rational; binding value id=2]
+// input: A=matrix.from_vector(4,4,vector.concat(vector.concat(vector.of_five(2,-1,3,-5,1),vector.of_five(-1,1,-1,0,0)),vector.concat(vector.of_five(2,-1,0,0,1),vector.of_one(-1))))
+=> A = [[2,-1,3,-5],[1,-1,1,-1],[0,0,2,-1],[0,0,1,-1]]
+// input: R=operatorpowerplan(A,H)
+=> R = [retained structured record; binding value id=4]
+// input: record.field(record.field(record.field(R,0),0),0)
+=> [[2,-1,2,-5],[1,-1,1,-2],[0,0,2,-1],[0,0,1,-1]]
+// input: record.field(record.field(record.field(R,0),0),1)
+=> [[0,0,1,0],[0,0,0,1],[0,0,0,0],[0,0,0,0]]
+// input: record.field(record.field(record.field(R,0),1),0)
+=> [1,2,-1,-2,1]
+// input: record.field(record.field(record.field(R,0),1),1)
+=> [-1,-1,1]
+// input: number.rational_compare(matrix.entry(record.field(record.field(R,0),2),1,1),H)
+=> 0
+// input: verifyoperatorpowerplan(R)
+=> 1
+// general-operator-certified-chart: exact native mathematics and independent source-bound checks
+// input: H=2^(2^(2^16))
+=> H = [retained rational; binding value id=11]
+// input: P=matrix.from_vector(3,3,vector.concat(vector.of_five(1/2,1/3,1/6,1/6,1/3),vector.of_four(1/2,1/3,1/2,1/6)))
+=> P = [[1/2,1/3,1/6],[1/6,1/3,1/2],[1/3,1/2,1/6]]
+// input: Pi=stationarylaw(P)
+=> Pi = [11/34,13/34,5/17]
+// input: B=markovpowerbounds(P,H,Pi,4)
+=> B = [retained structured record; binding value id=14]
+// input: Pi
+=> [11/34,13/34,5/17]
+// input: verifymarkovpowerbounds(B)
+=> 1
+// hodge-unfilled: exact native mathematics and independent source-bound checks
+// input: B=matrix.from_vector(3,3,vector.concat(vector.of_five(-1,0,1,1,-1),vector.of_four(0,0,1,-1)))
+=> B = [[-1,0,1],[1,-1,0],[0,1,-1]]
+// input: C=matrix.from_vector(3,1,vector.of_three(0,0,0))
+=> C = [[0],[0],[0]]
+// input: W=vector.of_three(1,1,1)
+=> W = [1,1,1]
+// input: V=vector.of_three(2,3,7)
+=> V = [2,3,7]
+// input: R=hodge(B,C,W,V)
+=> R = pair(pair(triple([-2,-1,3],[0,0,0],[4,4,4]),[2,0,1,14,0,48]),triple(pair([[-1,0,1],[1,-1,0],[0,1,-1]],[[0],[0],[0]]),[1,1,1],[2,3,7]))
+// input: record.field(record.field(record.field(R,0),0),0)
+=> [-2,-1,3]
+// input: record.field(record.field(record.field(R,0),0),1)
+=> [0,0,0]
+// input: record.field(record.field(record.field(R,0),0),2)
+=> [4,4,4]
+// input: record.field(record.field(R,0),1)
+=> [2,0,1,14,0,48]
+// input: verifyhodge(R)
+=> 1
+// input: verifyhodgefor(B,C,W,V,R)
+=> 1
+// hodge-filled: exact native mathematics and independent source-bound checks
+// input: B=matrix.from_vector(3,3,vector.concat(vector.of_five(-1,0,1,1,-1),vector.of_four(0,0,1,-1)))
+=> B = [[-1,0,1],[1,-1,0],[0,1,-1]]
+// input: C=matrix.from_vector(3,1,vector.of_three(1,1,1))
+=> C = [[1],[1],[1]]
+// input: W=vector.of_three(1,2,3)
+=> W = [1,2,3]
+// input: V=vector.of_three(2,3,7)
+=> V = [2,3,7]
+// input: R=hodge(B,C,W,V)
+=> R = pair(pair(triple([-17/6,-11/6,13/6],[29/6,29/6,29/6],[0,0,0]),[2,1,0,173/6,841/6,0]),triple(pair([[-1,0,1],[1,-1,0],[0,1,-1]],[[1],[1],[1]]),[1,2,3],[2,3,7]))
+// input: record.field(record.field(record.field(R,0),0),0)
+=> [-17/6,-11/6,13/6]
+// input: record.field(record.field(record.field(R,0),0),1)
+=> [29/6,29/6,29/6]
+// input: record.field(record.field(record.field(R,0),0),2)
+=> [0,0,0]
+// input: record.field(record.field(R,0),1)
+=> [2,1,0,173/6,841/6,0]
+// input: verifyhodge(R)
+=> 1
+// input: verifyhodgefor(B,C,W,V,R)
+=> 1
+// hodge-hereditary-flow: exact native mathematics and independent source-bound checks
+// input: H=2^(2^(2^16))
+=> H = [retained rational; binding value id=39]
+// input: B=matrix.from_vector(3,3,vector.concat(vector.of_five(-1,0,1,1,-1),vector.of_four(0,0,1,-1)))
+=> B = [[-1,0,1],[1,-1,0],[0,1,-1]]
+// input: C=matrix.from_vector(3,1,vector.of_three(0,0,0))
+=> C = [[0],[0],[0]]
+// input: R=hodge(B,C,vector.of_three(1,1,1),vector.of_three(H,0,0))
+=> R = [retained structured record; binding value id=42]
+// input: number.rational_compare(vector.entry(record.field(record.field(record.field(R,0),0),0),0),2*H/3)
+=> 0
+// input: number.rational_compare(vector.entry(record.field(record.field(record.field(R,0),0),2),1),H/3)
+=> 0
+// input: verifyhodge(R)
+=> 1
+// tree-rank-5: exact native mathematics and independent source-bound checks
+// input: E=matrix.from_vector(4,2,vector.concat(vector.of_five(0,2,1,3,2),vector.of_three(4,3,0)))
+=> E = [[0,2],[1,3],[2,4],[3,0]]
+// input: R=treerank(5,E)
+=> R = pair(77,[3,0,2])
+// input: record.field(R,0)
+=> 77
+// input: record.field(R,1)
+=> [3,0,2]
+// input: treeunrank(5,record.field(R,0))
+=> [[1,3],[3,0],[0,2],[2,4]]
+// tree-cayley-hereditary: exact native mathematics and independent source-bound checks
+// input: H=2^(2^(2^16))
+=> H = [retained rational; binding value id=51]
+// input: R=treecount(H)
+=> R = [retained rational; binding value id=52]
+// input: number.rational_compare(R,2^((H-2)*2^(2^16)))
+=> 0
+// convex-complete-archive: exact native mathematics and independent source-bound checks
+// input: T=matrix.from_vector(3,6,vector.concat(vector.concat(vector.of_five(1/12,1/12,1/12,1/4,1/4),vector.of_five(1/4,1/6,1/6,1/6,1/6)),vector.concat(vector.of_five(1/6,1/6,1/4,1/4,1/4),vector.of_three(1/12,1/12,1/12))))
+=> T = [[1/12,1/12,1/12,1/4,1/4,1/4],[1/6,1/6,1/6,1/6,1/6,1/6],[1/4,1/4,1/4,1/12,1/12,1/12]]
+// input: Pi=vector.of_three(1/6,1/3,1/2)
+=> Pi = [1/6,1/3,1/2]
+// input: X=vector.concat(vector.concat(vector.concat(vector.of_five(0,1,0,0,1),vector.of_five(1,0,1,1,0)),vector.concat(vector.of_five(0,1,0,1,0),vector.of_five(0,1,1,0,1))),vector.concat(vector.concat(vector.of_five(1,0,0,1,0),vector.of_five(1,0,0,1,1)),vector.concat(vector.of_five(0,1,1,0,0),vector.of_one(1))))
+=> X = [0,1,0,0,1,1,0,1,1,0,0,1,0,1,0,0,1,1,0,1,1,0,0,1,0,1,0,0,1,1,0,1,1,0,0,1]
+// input: G=grammardiscover(X,2,256)
+=> G = [[0,0,0],[0,1,0],[1,0,1],[1,0,2],[1,2,3],[1,1,2],[1,1,3],[1,4,5],[1,7,6],[2,8,3]]
+// input: R=latentconvexarchive(G,T,Pi,12)
+=> R = pair(triple(pair(109,11498219824429649791591271870629),[3,140,2,24,109,1],pair(triple([[1/8,1/8,3/8,3/8],[3/8,3/8,1/8,1/8]],[1/3,2/3],pair([[1,0],[1/2,1/2],[0,1]],[0,2])),pair([[1/12,1/12,1/12,1/4,1/4,1/4],[1/6,1/6,1/6,1/6,1/6,1/6],[1/4,1/4,1/4,1/12,1/12,1/12]],[1/6,1/3,1/2]))),triple([[0,0,0],[0,1,0],[1,0,1],[1,0,2],[1,2,3],[1,1,2],[1,1,3],[1,4,5],[1,7,6],[2,8,3]],[[1/12,1/12,1/12,1/4,1/4,1/4],[1/6,1/6,1/6,1/6,1/6,1/6],[1/4,1/4,1/4,1/12,1/12,1/12]],pair([1/6,1/3,1/2],12)))
+// input: record.field(record.field(R,0),1)
+=> [3,140,2,24,109,1]
+// input: latentarchivedecode(record.field(record.field(R,0),0))
+=> [0,1,0,0,1,1,0,1,1,0,0,1,0,1,0,0,1,1,0,1,1,0,0,1,0,1,0,0,1,1,0,1,1,0,0,1]
+// input: verifylatentconvexarchive(R)
+=> 1
+// input: verifylatentconvexarchivefor(G,T,Pi,12,R)
+=> 1
+// circulation-invariant: exact native mathematics and independent source-bound checks
+// input: D=record.triple(vector.of_four(2,2,0,0),matrix.from_vector(12,4,vector.concat(vector.concat(vector.concat(vector.concat(vector.of_five(0,-2/25,3,0,0),vector.of_five(-1,2,1,0,-2/25)),vector.concat(vector.of_five(1,2,0,-4,1),vector.of_five(0,0,-1,0,3))),vector.concat(vector.concat(vector.of_five(0,-1,0,1,1),vector.of_five(1,3,0,1,-2/25)),vector.concat(vector.of_five(2,1,1,1,1),vector.of_five(2,1,1,1,0)))),vector.concat(vector.of_five(1,-2/25,0,3,1),vector.of_three(-4,0,1)))),matrix.from_vector(2,4,vector.concat(vector.of_five(0,2,0,0,3),vector.of_three(2,0,0))))
+=> D = triple([2,2,0,0],[[0,-2/25,3,0],[0,-1,2,1],[0,-2/25,1,2],[0,-4,1,0],[0,-1,0,3],[0,-1,0,1],[1,1,3,0],[1,-2/25,2,1],[1,1,1,2],[1,1,1,0],[1,-2/25,0,3],[1,-4,0,1]],[[0,2,0,0],[3,2,0,0]])
+// input: R=circulationinvariant(D)
+=> R = pair(triple([[0,1/100,4,0],[0,1/50,2,2],[0,1,2,0],[0,1/100,0,4],[0,1,0,2]],triple(pair([[1,0],[0,1]],[[1,0],[0,1]]),pair([[2,0],[1,1],[0,2]],[[1/100,0,0],[0,1/50,0],[0,0,1/100]]),pair([[3,0],[2,1],[1,2],[0,3]],[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]])),pair([[1/2,0],[0,1/2]],[4,2,3])),triple([2,2,0,0],[[0,-2/25,3,0],[0,-1,2,1],[0,-2/25,1,2],[0,-4,1,0],[0,-1,0,3],[0,-1,0,1],[1,1,3,0],[1,-2/25,2,1],[1,1,1,2],[1,1,1,0],[1,-2/25,0,3],[1,-4,0,1]],[[0,2,0,0],[3,2,0,0]]))
+// input: record.field(record.field(R,0),0)
+=> [[0,1/100,4,0],[0,1/50,2,2],[0,1,2,0],[0,1/100,0,4],[0,1,0,2]]
+// input: verifycirculationinvariant(R)
+=> 1
+// input: verifycirculationinvariantfor(D,R)
+=> 1
+// input: B=invariantmomentbounds(R,vector.of_two(2,0),4)
+=> B = pair(triple([24527/25000,1226371/1250000],[590725/1226371,1181639/2452700],pair([[1/2,0],[0,1/2]],[[0,1,1/2,1,1/2],[1,1/50,3/100,49/50,47/100],[2,3/1250,3/500,2453/2500,473/1000],[3,9/12500,63/25000,24527/25000,23629/50000],[4,63/156250,567/312500,1226371/1250000,1181639/2500000]])),triple(pair(triple([[0,1/100,4,0],[0,1/50,2,2],[0,1,2,0],[0,1/100,0,4],[0,1,0,2]],triple(pair([[1,0],[0,1]],[[1,0],[0,1]]),pair([[2,0],[1,1],[0,2]],[[1/100,0,0],[0,1/50,0],[0,0,1/100]]),pair([[3,0],[2,1],[1,2],[0,3]],[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]])),pair([[1/2,0],[0,1/2]],[4,2,3])),triple([2,2,0,0],[[0,-2/25,3,0],[0,-1,2,1],[0,-2/25,1,2],[0,-4,1,0],[0,-1,0,3],[0,-1,0,1],[1,1,3,0],[1,-2/25,2,1],[1,1,1,2],[1,1,1,0],[1,-2/25,0,3],[1,-4,0,1]],[[0,2,0,0],[3,2,0,0]])),[2,0],4))
+// input: record.field(record.field(B,0),0)
+=> [24527/25000,1226371/1250000]
+// input: verifyinvariantmomentbounds(B)
+=> 1

@@ -693,6 +693,13 @@ h<sub>r</sub> = [g<sub>r</sub>/(1+exp(−g<sub>r</sub>))]u<sub>r</sub></div>
 <p><a href="a-new-kind-of-llm.html#qwen-atg-23">Model research and measurement</a> · <a href="https://github.com/lightrock/numerion/commit/a7b82b3459c9e9291eb47f4e93c7d68d55c4f6b1">Verified native checkpoint</a>.</p>
 </section>
 
+<section id="qwen-atg-24">
+<h2>QWEN-ATG-24 — Reversible executable contraction-axis permutation</h2>
+<p>A reusable finite affine tensor program permutes 16 output rows and 64-coordinate frames into four-coordinate stripes, lifting signed coefficients by 128 and applying an exact query-local correction. Each vector lane belongs to a distinct output row, so independent query packets reuse immutable weights without horizontal reductions. Within each integer frame partial sums can be regrouped; across frames preserve original ordered binary32 scale multiplication and addition. Independently replay every source code and scale bit, account for resident allocation, and use source rows for partial shards or narrow demand. Portable and VNNI implementations share the affine preparation, pack admission and lifetime. This is schedule optimization, not low-rank inference, scalar arithmetic elimination or general hereditary tensor support.</p>
+<p>Native 26,112 independent panel comparisons (13,056 in portable build) and real-model ASan/UBSan pass; three Qwen 48-token traces across four modes yielded 65,636,352 exact committed logit comparisons. Multi-query panel hybrid median repeated exact speculative generation 154.02 tok/s versus raw affine VNNI 121.02; panel median 72-token prefill 0.231 versus raw 0.370 s. Single-query speed inconclusive across two matched CPU charts, ~509 MB additional retained pack and startup cost. Explicitly opt-in, no conventional-engine/physical-GPU comparison.</p>
+<p><a href="a-new-kind-of-llm.html#qwen-atg-24">Model research and measurement</a> · <a href="https://github.com/lightrock/numerion/commit/1db8e7a23f96b6a2b8fcfb849f972503948ff726">Verified native checkpoint</a>.</p>
+</section>
+
 </main>
 <footer>Numerion · <a href="index.html">Home</a> · <a href="reference.html">Reference</a> · <a href="working-examples.html">Working examples</a></footer>
 </body>

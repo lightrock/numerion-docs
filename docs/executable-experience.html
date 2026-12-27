@@ -734,6 +734,14 @@ h<sub>r</sub> = [g<sub>r</sub>/(1+exp(−g<sub>r</sub>))]u<sub>r</sub></div>
 </section>
 
 
+
+<section id="newqwen-owner-pc-01">
+<h2>NewQwen: first owner-PC replay (2026-12-27)</h2>
+<p>The frozen 542,519,908-byte Qwen2.5-0.5B-Instruct archive was hash-verified on an Intel Core i7-4770K under Ubuntu/WSL. With eight logical CPU workers and no GPU, the owner obtained a correct natural-language distinction between prime and composite numbers: 128 output tokens at 9.35 decode tok/s, 1.561 s prefill and 13.581 s decode (the configured output cap truncated the reply). The official tokenizer and native C inference were used; the initial Windows-mounted virtual-environment creation failed and succeeded in Linux home instead.</p>
+<table><thead><tr><th>ATG-25 fixture</th><th>Serial aggregate tok/s</th><th>Joint aggregate tok/s</th><th>Ratio</th><th>Serial → joint prefill (s)</th></tr></thead><tbody><tr><td>16 independent</td><td>9.39</td><td>19.87</td><td>2.11×</td><td>4.099395 → 4.235573</td></tr><tr><td>8 shared history</td><td>9.44</td><td>18.77</td><td>1.99×</td><td>17.481192 → 3.476703</td></tr></tbody></table>
+<p>All generated token IDs matched the native serial control. Shared history inherited 350 of 436 positions, borrowed 8,601,600 KV bytes and reduced prefill time by a factor of 5.03. Independent requests inherited none. These are owner-reported single paired observations, not published cloud medians, external-engine comparisons, task-accuracy guarantees or aggregate rates for a single conversation. The native mathematics is unchanged; a launcher follow-up selects a Linux-home virtual environment and discovers a sibling asset directory. The revised Windows CMD invocation awaits an owner smoke test. <a href="https://github.com/lightrock/numerion/commit/7d520ed98b9b88ce2fc65dc0fe530028e65fd960">Source checkpoint</a>.</p>
+</section>
+
 </main>
 <footer>Numerion · <a href="index.html">Home</a> · <a href="reference.html">Reference</a> · <a href="working-examples.html">Working examples</a></footer>
 </body>

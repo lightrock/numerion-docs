@@ -537,6 +537,14 @@ h<sub>r</sub> = [g<sub>r</sub>/(1+exp(−g<sub>r</sub>))]u<sub>r</sub></div>
 <p><a href="https://github.com/lightrock/numerion/commit/0abc66407074fe53d5159e1d40a934ab8d60d3e7">Verified native checkpoint</a> · <a href="executable-experience.html#qwen-atg-28">Mathematical execution increment</a>.</p>
 </section>
 
+<section id="newqwen-cli-01">
+<h2>NEWQWEN-CLI-01 — Run the model in a terminal</h2>
+<p>The same pinned Qwen2.5-0.5B-Instruct archive used for ATG-25 and ATG-28 has a PC terminal entry point: <code>newqwen.cmd</code> on Windows with WSL, and <code>tools/newqwen</code> on Linux. The default is the native C CPU affine-panel/borrowed-prefix cohort route, not the experimental maximum-only path. Interactive chat, one-shot prompts, up to sixteen independent prompts and the exact original benchmark token-ID panels are supported. The lightweight terminal adapter uses the official tokenizer at the text boundary; no external numerical inference engine or GPU requirement.</p>
+<table><thead><tr><th>ATG-25 workload</th><th>Serial</th><th>Joint</th><th>Ratio</th></tr></thead><tbody><tr><td>8 independent</td><td>28.91</td><td>100.31</td><td>3.47×</td></tr><tr><td>8 shared history</td><td>26.78</td><td>116.75</td><td>4.36×</td></tr><tr><td>16 independent</td><td>28.24</td><td>190.30</td><td>6.74×</td></tr></tbody></table>
+<p>Fresh single-pair aggregate useful CPU forwards/s via the terminal client with eight native workers; all generated token IDs matched the serial control. Shared prompt execution inherits 350 of 436 positions. Not the previous VM medians or a single-conversation speed guarantee. The Windows/WSL launcher and real official tokenizer text path require a PC smoke test; the ID-based inference and all three cohorts were exercised. The current interactive adapter restarts the native process per turn; it is not yet a persistent streaming server.</p>
+<p><a href="https://github.com/lightrock/numerion/commit/595959e23ac97a2c0259584b563b581be0ae8344">Verified terminal checkpoint</a> · <a href="executable-experience.html#newqwen-cli-01">Cross-linked execution evidence</a>.</p>
+</section>
+
 <section id="references-related-work"><h2>References and related work</h2>
 <p>Mathematical precedents and related approaches to executable tensor representations, automatic linear-circuit discovery, quantization, and inference scheduling. These are independent research contributions, not Numerion results. Approximation, measured throughput, and exact retention of the chosen source representation are distinct claims.</p>
 <ol>

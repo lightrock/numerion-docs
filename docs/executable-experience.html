@@ -714,6 +714,13 @@ h<sub>r</sub> = [g<sub>r</sub>/(1+exp(−g<sub>r</sub>))]u<sub>r</sub></div>
 <p><a href="a-new-kind-of-llm.html#qwen-atg-26">Model evidence and timing controls</a> · <a href="https://github.com/lightrock/numerion/commit/4c57972e5d7d83625ba3ecf44ed28d18b7a57cc6">Verified native checkpoint</a>.</p>
 </section>
 
+<section id="qwen-atg-27">
+<h2>QWEN-ATG-27 — Exact observable demand cuts and measured finite cost</h2>
+<p>An exact causal state and a position-local output observable are distinct. For a unique-sibling trie, walk the known exact next-symbol oracles; when a required oracle is absent, return its node as the next demand, not a completed path. All parent nodes plus the singleton root form a sufficient first cut with at most one late selected leaf; strict frontier from the root demands only the selected path. Reuse the original normalization and contraction at each demanded node. Compete admitted equivalent schedules by measured cost per useful committed position, not proposed width, retaining a small hysteresis band and retrying stale estimates. Empirical selection is not future optimality.</p>
+<p>Native 1,719 exact lazy paths, 458 late leaves, 3,503 omitted observables in synthetic tests; arbitrary empty-mask demand progression, malformed/grant controls, measured policy tests. Three new canonical rule bindings. Actual Qwen 156.34 million exact emitted logits and 46.23 MB used KV byte comparisons; native and actual-model ASan/UBSan, original complete-logit and certified maximum regressions. Strict path-only omits 54 of 383 tentative full vocabulary vectors, but on long repetitive input its 107.98 useful forwards/s trails leaf-cut 152.36. Preserve more expressive mathematics and measured alternatives rather than equating arithmetic reduction with speed. No GPU, hereditary closure, dynamic service or durable-transaction claim.</p>
+<p><a href="a-new-kind-of-llm.html#qwen-atg-27">Model evidence and timing controls</a> · <a href="https://github.com/lightrock/numerion/commit/39863edd5fbc605a4daa615a7b1fd43642af71f9">Verified native checkpoint</a>.</p>
+</section>
+
 </main>
 <footer>Numerion · <a href="index.html">Home</a> · <a href="reference.html">Reference</a> · <a href="working-examples.html">Working examples</a></footer>
 </body>

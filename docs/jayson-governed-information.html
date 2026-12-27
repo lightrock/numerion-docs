@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Jayson Jordon Maxfield's governed information architecture and Numerion's mathematical compiler: shared principles, mathematical pitfalls, independent evidence and research directions.">
+<title>Jayson’s Idea — Governed Information and Executable Mathematics</title>
+<style>
+:root { color-scheme:light; --paper:#f4efe3; --panel:#fdfaf3; --ink:#292722; --muted:#5e574d; --accent:#315363; --green:#466f59; --rule:#d5cbb8 }
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.65 system-ui,sans-serif }
+main { max-width:62rem; margin:auto; padding:clamp(1.25rem,5vw,3.5rem) }
+a { color:var(--accent); text-underline-offset:.18em }
+nav { margin-bottom:2rem }
+h1,h2,h3 { font-family:Georgia,"Palatino Linotype",Palatino,serif; font-weight:600; line-height:1.18; letter-spacing:-.025em }
+h1 { font-size:clamp(2.25rem,6vw,3.8rem); margin:.35rem 0 1rem; max-width:24ch }
+h2 { font-size:clamp(1.45rem,3vw,2rem); margin:2.4rem 0 1rem }
+h3 { font-size:1.2rem; margin:1.5rem 0 .5rem }
+p { margin:.65rem 0 1rem }
+.eyebrow,.caption { color:var(--muted); font-size:.87rem }
+.eyebrow { text-transform:uppercase; letter-spacing:.07em; font-weight:600 }
+.lead { font-size:1.2rem; max-width:58ch; color:var(--muted) }
+.quote { font:1.3rem/1.5 Georgia,serif; margin:1.5rem 0; padding:1rem 1.25rem; border-left:3px solid var(--green); background:var(--panel) }
+.panel { background:var(--panel); border:1px solid var(--rule); border-radius:5px; padding:1.25rem; margin:1.1rem 0 }
+.formula { background:var(--panel); border-left:3px solid var(--accent); padding:.85rem 1rem; font:1.12rem/1.65 Georgia,serif; overflow-wrap:anywhere; margin:.8rem 0 }
+.table-wrap { overflow-x:auto; border:1px solid var(--rule); border-radius:4px; background:var(--panel); margin:1.2rem 0 }
+table { width:100%; border-collapse:collapse; font-size:.94rem }
+th,td { padding:.7rem .8rem; border-bottom:1px solid var(--rule); vertical-align:top; text-align:left }
+thead th { background:#eee7d8; color:var(--muted) }
+tr:last-child th,tr:last-child td { border-bottom:0 }
+td:last-child { font-weight:600; color:var(--green) }
+ul,ol { padding-left:1.3rem }
+li { margin:.45rem 0 }
+footer { border-top:1px solid var(--rule); margin-top:2.8rem; padding-top:1rem; color:var(--muted) }
+@media(max-width:620px){th,td{padding:.6rem .55rem}table{font-size:.87rem}.panel{padding:1rem}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Documentation"><a href="index.html">← Numerion documentation</a></nav>
+<header>
+<div class="eyebrow">An independent research comparison · December 26, 2026</div>
+<h1>Jayson’s Idea: Governed Information and Executable Mathematics</h1>
+<p class="lead">Jayson Jordon Maxfield’s proposal and Numerion approach the problem of intelligent memory from different directions. Their convergence is becoming more interesting as the mathematics beneath Numerion becomes reusable.</p>
+</header>
+<div class="quote">Jayson is thinking about how intelligence should govern information. Numerion is thinking about how mathematics should represent and execute information. Those are complementary problems.</div>
+<p>Jayson’s architecture distinguishes exact local information and rare details from progressively summarized history. It proposes provenance-aware aggregation, adaptive resolution, error gates, stability checks and resource-aware promotion. Numerion’s ambition is to discover, compile, verify and execute the mathematical representations themselves, with explicit domains and governed costs, rather than prescribing a specialized implementation for each problem.</p>
+<p class="caption">This discussion compares principles shared with the project owner. It is not a reproduction of Jayson’s unpublished specifications, a measurement of his implementation, or a claim of priority for established mathematical tools.</p>
+
+<section id="convergence">
+<h2>Where the approaches converge</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Jayson’s architectural goal</th><th scope="col">Numerion’s corresponding machinery</th><th scope="col">Conceptual alignment</th></tr></thead>
+<tbody>
+<tr><th scope="row">DAG deduplication</th><td>Shared recursive graphs; proved mathematical equivalence and graph selection</td><td>Very strong</td></tr>
+<tr><th scope="row">Progressive bitplanes and summaries</th><td>Hereditary representations, radix discovery and residual overlays</td><td>Very strong</td></tr>
+<tr><th scope="row">Error-gated precision</th><td>Certified enclosures, local observations and adaptive precision</td><td>Very strong</td></tr>
+<tr><th scope="row">Exact retrieval of rare details</th><td>Local value extraction and exact residual corrections</td><td>Strong</td></tr>
+<tr><th scope="row">Cost-based promotion</th><td>Governor and joint mathematical program optimization</td><td>Very strong</td></tr>
+<tr><th scope="row">Bias-aware consensus</th><td>Exact probability, covariance and stochastic mathematical research</td><td>Partial</td></tr>
+<tr><th scope="row">Authenticated provenance</th><td>Guardian, post-quantum research and distributed work orders</td><td>Strong</td></tr>
+<tr><th scope="row">Continuous-time dynamics</th><td>Symbolic differential equations and operator algebra</td><td>Mathematical foundation</td></tr>
+<tr><th scope="row">Neuromorphic hardware placement</th><td>Native, hardware-independent mathematical semantics</td><td>Different emphasis</td></tr>
+</tbody>
+</table>
+</div>
+<p class="caption">Qualitative research alignment, not an implementation-completeness score. Each Numerion capability retains its published admission and scope conditions.</p>
+</section>
+
+<section id="deduplication">
+<h2>Beyond deduplicating a graph: prove the mathematics</h2>
+<p>For an additive measure on sets of identified contributions, inclusion–exclusion gives</p>
+<div class="formula">M(A ∪ B) = M(A) + M(B) − M(A ∩ B).</div>
+<p>Two paths sharing an observation must count that observation only once when the intended semantics are a union. Numerion also asks a deeper question: are two structurally different mathematical expressions actually equivalent on the whole authorized domain? If so, their computational representation can potentially be shared, and exact correction data may survive the substitution.</p>
+<div class="panel">
+<h3>One observation is not the same as two equal observations</h3>
+<p>Suppose the shared observation has mass 5, and two branches add distinct masses 7 and 11. Summing the branches gives 12 + 16 = 28; subtracting the shared mass gives 23. But if two independent observations each have value 5, both belong in an additive total. A compiler may share their numerical calculation without erasing their distinct identities.</p>
+<p>Likewise, a repeated operator must not lose the multiplicity of its uses. Shared computation, evidence identity and algebraic multiplicity are three different things.</p>
+</div>
+<p>Whole-function equivalence requires more than matching a few observations. The expressions 0 and n(n − 1)(n − 2)(n − 3) agree at n = 0, 1, 2, 3, yet disagree at n = 4. A successful finite-prefix test is evidence for a candidate, not permission to substitute it everywhere.</p>
+</section>
+
+<section id="pitfalls">
+<h2>Pitfalls that equations alone do not catch</h2>
+<p>These are established mathematical concerns, not discoveries that other mathematicians have overlooked. Numerion’s distinctive goal is to make the relevant conditions part of an executable mathematical object, so that a proposed shortcut is proved, bounded, retained conditionally, or refused instead of silently assumed.</p>
+<h3>1. Separately normalized summaries cannot simply be averaged</h3>
+<p>A group with weight 1 and mean 0, combined with a group of weight 4 and mean 10, has mean 8, not 5. When aggregating normalized contributions, retain both the numerator and the normalization mass; the shared denominator belongs to the combined measure. For overlapping groups, remove the identified intersection from both. An intersection of ancestry nodes need not itself describe the intersection of contributions.</p>
+<h3>2. Logarithmic subtraction is not ordinary subtraction</h3>
+<p>Log-sum-exp is naturally additive in positive mass space, not in log space. Subtracting two nearly equal masses can be catastrophically ill-conditioned numerically. Zero mass, exact cancellation, scaling and admissible signs must be handled explicitly. A positive or negative residual may require a different representation from a nonnegative mass.</p>
+<h3>3. Mathematical identity has a domain and a scope</h3>
+<p>Even x/x = 1 requires x ≠ 0. A formula proved on a finite extent does not automatically authorize continuation. Numerion’s guarded symbolic and recipe routes preserve such conditions in supported operations; a failed premise is not a license to extrapolate.</p>
+<h3>4. Finite moments do not determine arbitrary nonlinear responses</h3>
+<p>A compressed summary can match its low-order moments while differing in the tails, an exponential response, or the relationship between two variables. Preserving a few moments is not a proof of exact reconstruction. Use a certified error enclosure, exact exceptions, or further refinement. If the available summary cannot certify the answer, retrieve more information or refuse the requested observation.</p>
+<h3>5. Consensus is not independence, and signatures are not truth</h3>
+<p>Repeated copies of an observation do not create independent evidence. Two distinct but perfectly correlated noisy observations can retain the same uncertainty as one. A common bias does not vanish simply by increasing the number of reports. Cryptographic signatures can authenticate origin and integrity; they cannot establish that a measurement or its interpretation is correct.</p>
+<h3>6. Local error bounds do not automatically survive composition</h3>
+<p>Consider a normalized result y = a/z with approximations â, ẑ, error bounds ε<sub>a</sub>, ε<sub>z</sub>, and ẑ &gt; ε<sub>z</sub> ≥ 0. Writing ŷ = â/ẑ gives a valid derived bound:</p>
+<div class="formula">‖y − ŷ‖ ≤ (ε<sub>a</sub> + ‖ŷ‖ ε<sub>z</sub>) / (ẑ − ε<sub>z</sub>).</div>
+<p>The positive lower denominator bound matters: a tiny denominator can amplify small component errors. A valid local bound is not by itself an end-to-end decision guarantee. Time variation, switching, correlated noise, clock drift, and nonlinear feedback require their own justified models. A spectral-radius or information-transfer threshold is not a universal stability or causal-isolation certificate.</p>
+<h3>7. Exact exceptions do not make an approximate model exact</h3>
+<p>Exact residual coordinates can coexist with omitted or approximated coordinates. Independently verify the complete promised result, not merely the retained exceptions. A mathematically exact identity may also change floating-point evaluation order; claiming bitwise equivalence requires a separate numerical argument or replay.</p>
+<h3>8. Small representations do not necessarily calculate faster</h3>
+<p>Price the complete executable graph, including metadata, shared programs, residual payloads, refinement, restoration and memory traffic. Mathematical work credits, serialized bytes, peak memory and elapsed time are separate quantities. A compressed representation is not a throughput claim. A bounded optimizer can return its best admitted result and mark an incomplete search without pretending to know the global optimum.</p>
+</section>
+
+<section id="evidence">
+<h2>Where Numerion already has independent evidence</h2>
+<p>The two living papers document native research that predates this comparison. Of particular relevance:</p>
+<div class="panel">
+<h3>Shared recursive mathematical operators</h3>
+<p>In <a href="a-new-kind-of-llm.html#qwen-atg-05">QWEN-ATG-05</a>, joint selection of recursive projection paths counts shared intermediate operations once instead of independently optimizing each projection. The published experiment reports 65.625% fewer butterfly-axis executions on its tested graph while preserving tested full logits byte for byte. This is a specific experiment, not a universal speed or equivalence theorem.</p>
+<h3>Stable grouped attention and exact protected information</h3>
+<p><a href="a-new-kind-of-llm.html#qwen-atg-08">QWEN-ATG-08</a> uses disjoint group contributions (m, z, a): a local exponent maximum, scaled mass and scaled value-weighted mass. The merge first chooses a common maximum m, rescales both mass pairs, and normalizes only after merging:</p>
+<div class="formula">m = max(m<sub>1</sub>, m<sub>2</sub>),<br>
+(z, a) = exp(m<sub>1</sub> − m)(z<sub>1</sub>, a<sub>1</sub>) + exp(m<sub>2</sub> − m)(z<sub>2</sub>, a<sub>2</sub>),<br>
+y = a/z.</div>
+<p>For disjoint groups this is an exact real-arithmetic identity. Protected initial and recent positions stay exact, and a covering-radius bound motivates refinement of a summary when its error is too large. The paper explicitly distinguishes a mathematical inequality from an outward-rounded numerical certificate and local error from end-to-end logit quality. That is close to Jayson’s hierarchical, error-controlled concept without asserting that both systems are identical.</p>
+<h3>Governed mathematical execution</h3>
+<p>The <a href="executable-experience.html">Executable Experience</a> paper and <a href="reference.html#verified-recipes">verified-recipe reference</a> describe admitted formal recipes, exact hereditary observations, proof replay and economics of shared representations. The <a href="native-work.html#governed-work">native work</a>, <a href="native-work.html#parallel-recovery">distributed recovery</a> and <a href="native-work.html#post-quantum">post-quantum research</a> pages document related governance and provenance foundations. They are not a finished implementation of Jayson’s consensus or sensory architecture.</p>
+</div>
+</section>
+
+<section id="research">
+<h2>A common mathematical research direction</h2>
+<p>What we would borrow is the combination of hierarchical summaries, exact exceptions, error-controlled refinement, provenance-aware aggregation and cost-controlled transitions between representations. Rather than hard-coding a separate implementation for each zone, let a mathematical compiler search the admitted representation family:</p>
+<div class="formula">min<sub>P,R,α</sub> [c<sub>1</sub>S(P) + c<sub>2</sub>S(R) + c<sub>3</sub>W(P,R,α)]<br>
+subject to E(P,R,α) ≤ ε.</div>
+<p>P is an executable mathematical program, R is its residual correction data, α is a refinement level, S measures complete storage, W measures a declared execution workload, and E is a justified error bound. The nonnegative prices translate competing cost units into one declared objective. In a shared system, storage and work must be priced with the actual union of live dependencies, not by adding isolated estimates. Exactness is the special case ε = 0.</p>
+<ol>
+<li>Define reusable hierarchical summaries with precise merge and refinement laws, keeping source provenance and multiplicity independent of graph sharing.</li>
+<li>Discover and prove equivalent executable alternatives; include exact residuals and certify the domain of substitution.</li>
+<li>Compose rigorous error enclosures and preserve the distinction between exact, conditionally certified, empirical and unknown results.</li>
+<li>Jointly choose representations and refinement levels using complete native costs under resource constraints.</li>
+<li>Test consensus and stability on independent, correlated, biased and drifting observations, with explicit dynamics and adversarial controls before making a general stability claim.</li>
+</ol>
+<p>These are research directions inspired by the comparison, not completed features. We need not commit Numerion to particular sensor hardware, memory tiers or neuromorphic accelerators. Let the mathematical semantics and the measured execution constraints determine which hardware placements are worthwhile.</p>
+</section>
+<footer>
+<p><strong>Related research:</strong> <a href="executable-experience.html">Executable Experience and Hereditary Predictive Mathematics</a> · <a href="a-new-kind-of-llm.html">A New Kind of LLM</a> · <a href="kv-mathematical-recipes.html">Mathematical Recipe Memory</a> · <a href="index.html">Documentation home</a>.</p>
+<p>Independent Numerion discussion, with acknowledgment of Jayson Jordon Maxfield’s architectural proposal. No performance, stability, or implementation claims about Jayson’s system are made here.</p>
+</footer>
+</main>
+</body>
+</html>

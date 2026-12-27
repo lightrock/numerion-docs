@@ -487,6 +487,20 @@ h<sub>r</sub> = [g<sub>r</sub>/(1+exp(−g<sub>r</sub>))]u<sub>r</sub></div>
 <p><a href="https://github.com/lightrock/numerion/commit/a7b82b3459c9e9291eb47f4e93c7d68d55c4f6b1">Verified native checkpoint</a> · <a href="executable-experience.html#qwen-atg-23">Reusable mathematical capability</a>.</p>
 </section>
 
+<section id="qwen-atg-24">
+<h2>QWEN-ATG-24 — Exact row/query panels: useful work sharing, not another compressed codec</h2>
+<p>Change the direction of contraction: P[g,b,k,r,j] = W[16g+r,64b+4k+j]+128, preserving each original frame scale. Sixteen independent output rows now occupy vector lanes; sixteen four-coordinate integer stripes form each complete dot. Subtract the same fresh query correction 128Σx, then apply the original binary32 scale and ordered frame addition. Four independent queries reuse the loaded weight vectors without per-row horizontal reductions. The scalar product count, original learned coefficients and 24-layer topology are unchanged. A hybrid admits panels only on wider query tiles and uses the retained raw VNNI source on single-query decode.</p>
+<p>On the pinned 542.5 MB Qwen checkpoint on the eight-thread EPYC 9V45 VM, all three 48-token generation workloads preserved every committed logit across four routes: 65,636,352 byte-exact binary32 comparisons. The aligned-code and panel routes each preload an additional 509,244,855 bytes over the retained archive; no extra full copy for the hybrid. Setup is separate.</p>
+<table><thead><tr><th>Route</th><th>Ordinary decode (tok/s)</th><th>Repeated exact speculation (tok/s)</th><th>72-token prefill (s)</th></tr></thead><tbody>
+<tr><td>Raw affine VNNI</td><td>42.09</td><td>121.02</td><td>0.370</td></tr>
+<tr><td>Aligned row-major</td><td>45.74</td><td>111.47</td><td>0.593</td></tr>
+<tr><td>Row/query panels</td><td>48.38</td><td>151.49</td><td>0.231</td></tr>
+<tr><td>Multi-query panels / raw single-query</td><td>45.03</td><td>154.02</td><td>0.286</td></tr>
+</tbody></table>
+<p>Three rotated repeats per cell; an earlier independent chart also favored panel prefill (0.200 vs raw 0.332 s) and repetitive exact speculation (171.79 vs raw 122.92 tok/s) but lost ordinary decode. VM timing variability is material. Repetition is deliberately favorable, not general-text sustained throughput; cold preload cost is real. These are matched native controls, not conventional llama.cpp comparisons or BF16 quality equivalence. Opt-in only. No new physical GPU test. Modern integer matrix-tile hardware is a natural candidate for the same row/query factorization and frame-local scaling, not a measured accelerator result.</p>
+<p><a href="https://github.com/lightrock/numerion/commit/1db8e7a23f96b6a2b8fcfb849f972503948ff726">Verified native checkpoint</a> · <a href="executable-experience.html#qwen-atg-24">Reusable mathematical capability</a>.</p>
+</section>
+
 <section id="references-related-work"><h2>References and related work</h2>
 <p>Mathematical precedents and related approaches to executable tensor representations, automatic linear-circuit discovery, quantization, and inference scheduling. These are independent research contributions, not Numerion results. Approximation, measured throughput, and exact retention of the chosen source representation are distinct claims.</p>
 <ol>

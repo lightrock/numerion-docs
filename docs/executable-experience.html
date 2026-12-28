@@ -787,6 +787,13 @@ h<sub>r</sub> = [g<sub>r</sub>/(1+exp(−g<sub>r</sub>))]u<sub>r</sub></div>
 <p>See <a href="a-new-kind-of-llm.html#aheadkitecture-01">A new kind of LLM: resident scheduling</a> for the control table and limits.</p>
 </section>
 
+<section id="aheadkitecture-02">
+<h2>Aheadkitecture-02 — shared generators and certified residuals</h2>
+<p>Executable mathematical knowledge can describe several inputs to one resident operator together. Numerion discovers exact rational relations <code>b_i x_i = a_i x_p + r_i</code> between bounded quantized query frames, proves them by coefficient replay, and minimizes the declared root-and-edge cost across the resulting single-parent forest. An operator contracts the parent once and evaluates sparse corrections with exact integer division. Per-lane scales and the original ordered floating-point accumulation remain unchanged. Plans are immutable for their input epoch and reusable across compatible sibling operators.</p>
+<p>Frenet–Serret is a useful analogy: the three axes of a moving frame obey a single skew generator; a constant one obeys <code>K³ = −(κ²+τ²)K</code>. Existing native polynomial and matrix machinery discovered this relation at κ=3, τ=4 and verified a circle generator's exact hereditary-scale power. Variable generators need ordered transport when they do not commute, and the ordinary frame needs nonzero curvature. No dedicated curve function or claim that LLM activations obey Frenet–Serret is required.</p>
+<p>On actual Qwen activations, in one paired traced run per cohort, 48 token IDs, 7,292,928 binary32 logit coordinates and 2,678,784 used KV bytes were identical. Selected logical products fell from 12.356B to 3.596B for identical requests (70.9%) and from 11.141B to 10.630B for mixed requests (4.6%). Yet CPU forwards/s fell from 33.27 to 5.87 and from 23.27 to 4.51 respectively. Arithmetic elimination does not guarantee efficient physical execution: the scalar residual gather route stays opt-in. No GPU performance is claimed.</p>
+<p>The next research step is a reusable expression of root panels and bounded residual tiles, with accuracy admission independent of measured placement cost. Neither a second scheduler nor an online intelligence claim follows from these experiments. See <a href="a-new-kind-of-llm.html#aheadkitecture-02">the model experiment</a>.</p>
+</section>
 </main>
 <footer>Numerion · <a href="index.html">Home</a> · <a href="reference.html">Reference</a> · <a href="working-examples.html">Working examples</a></footer>
 </body>

@@ -600,6 +600,15 @@ h<sub>r</sub> = [g<sub>r</sub>/(1+exp(−g<sub>r</sub>))]u<sub>r</sub></div>
 <p>See also <a href="executable-experience.html#aheadkitecture-01">Executable experience: topology and persistent mathematical knowledge</a>.</p>
 </section>
 
+<section id="aheadkitecture-02">
+<h2>Aheadkitecture-02 — discover shared generators, not merely device placement</h2>
+<p>The native exact query-frame generator discovers a minimum-cost single-parent rational forest over signed-byte activations: <code>b_i x_i = a_i x_p + r_i</code>. Each admitted edge is independently checked coefficient by coefficient, with sparse residual support and exact integer division. The shared resident operator then evaluates <code>(a_i (W x_p) + W r_i)/b_i</code>; the original per-lane scaling and ordered floating-point accumulation are retained. One bounded plan may be reused across compatible sibling Q8 operators.</p>
+<p>Real Qwen2.5-0.5B-Instruct, pinned speed04.nto, eight CPU threads, width four, one paired traced run per cohort: all 48 generated token IDs, 7,292,928 binary32 logit coordinates, winning scores and 2,678,784 used KV bytes matched exactly.</p>
+<table><thead><tr><th>Cohort</th><th>Selected logical products, dense → generator</th><th>Baseline → generator forwards/s</th></tr></thead><tbody><tr><td>Identical requests</td><td>12.356B → 3.596B</td><td>33.27 → 5.87</td></tr><tr><td>Mixed shared/independent</td><td>11.141B → 10.630B</td><td>23.27 → 4.51</td></tr></tbody></table>
+<p>The selected tiles removed about 70.9% and 4.6% of logical products, respectively, but scalar residual gathers and loss of efficient panel execution outweighed the savings. These counts are not measured bus traffic or hardware instructions. The research route remains opt-in: no default change, no reported speedup, no modern GPU measurement. Regular shared root panels and residual tiles are preserved as an accelerator research opportunity.</p>
+<p>The Frenet–Serret moving frame offers the mathematical analogy: for unit-speed curves of nonzero curvature, <code>F' = FK</code> with skew-symmetric <code>K</code> determined by curvature and torsion. A constant generator satisfies <code>K³ = −(κ²+τ²)K</code>. The existing native calculator discovered the minimal polynomial for κ=3, τ=4, checked powers and skew-symmetry, and evaluated a circle-generator power at hereditary exponent 2^(2^100). Distinct nonproportional generators may not commute and require ordered transport; this is a structural analogy, not a claim about the geometry of Qwen activations.</p>
+<p>See <a href="executable-experience.html#aheadkitecture-02">the executable-knowledge interpretation</a> for reuse, certification and the limits on physical placement.</p>
+</section>
 <section id="references-related-work"><h2>References and related work</h2>
 <p>Mathematical precedents and related approaches to executable tensor representations, automatic linear-circuit discovery, quantization, and inference scheduling. These are independent research contributions, not Numerion results. Approximation, measured throughput, and exact retention of the chosen source representation are distinct claims.</p>
 <ol>

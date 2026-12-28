@@ -875,6 +875,20 @@ realdecimalcoefficient(record.field(R,1),40,4)
 record.field(R,2)</code></pre><pre><code>239077878738501135361516648471434067562735
 239077878738501135361516648471434067562735
 pair(1,0)</code></pre><p>The 40-place result is 23.9077878738501135361516648471434067562735; pair(1,0) records the achieved tolerance and zero quadrature panels. One fresh local process took 0.008 s; the 32-observation batch took 0.026 s under default grants. The independent earlier derivation and alternating-series validation are retained. Changed exponents, signed and reversed intervals, factored denominators, odd and unequal-coefficient moments, a deliberately capped enclosure, exact parity, and divergent-domain refusal were checked. The separate native operator <code>calculus.integral.mellin_moment(s,q,k,bits)</code> returns directed bounds on the full positive axis only with 0&lt;s&lt;q, k in [0,128]. No arbitrary improper-integral, symbolic-parameter, or end-to-end LLM performance claim is made.</p></section>
+<section id="fastecpp-ahead-01">
+<h2>FAST-ECPP-AHEAD-01: native proof discovery and reusable execution</h2>
+<p>The opt-in fastECPP route uses signed-prime discriminant products, request-resident class geometry, modulus-bound Tonelli plans, segmented exact smoothness extraction and a bounded descendant-first search for wider nodes. It shares prime-product segments across eligible descent moduli without sharing modulus-dependent residues. The native calculator exposes the route through <code>ecpp.discover_cm_factored(N,record.triple(0,maxD,2),depth,trialLimits,factorLimits)</code>. The ordinary route remains available.</p>
+<p>Matched native frozen-subject tests used an eight-billion-credit grant and 256 MiB memory allowance for each route. All eight runs returned independently verified certificates; these are discovery work credits, not calibrated wall-clock speed measurements.</p>
+<table><thead><tr><th>Input bits</th><th>Ordinary route credits</th><th>Fast candidate credits</th></tr></thead><tbody>
+<tr><td>127</td><td>12,868,890</td><td>12,944,510</td></tr>
+<tr><td>256</td><td>119,210,458</td><td>110,801,847</td></tr>
+<tr><td>512</td><td>1,801,703,571</td><td>1,516,019,791</td></tr>
+<tr><td>521</td><td>814,607,574</td><td>6,652,897,704</td></tr>
+</tbody></table>
+<p>Intermediate wide diagnostics found no qualifying subgroup for the 1024-bit subject and reached depth 19 on the 2048-bit subject before exhausting the grant. The subsequent broad segmented 1024-bit run also exhausted its work allowance. Neither wide result is a completed proof. The 521-bit regression and wide misses preclude changing the default or claiming fastECPP parity with FLINT. No new FLINT comparison was performed.</p>
+<p>Consolidated native tests passed exact segmented smooth extraction, deterministic 64-bit terminal verification, full-chain independent replay, cold certificate admission and retained-proof reuse, and shared-math regression checks. The search geometry is resident during a request; actual multicore/GPU speedup and durable geometry reuse remain open. The next frontier is calibrated candidate yield/cost selection and class-field up-run execution, before returning to Rule 30.</p>
+<p>Implementation and reproducible evidence: <a href="https://github.com/lightrock/numerion/commit/946ad577ca14163086fca956e0de6600f6bb00f6">FAST-ECPP-AHEAD-01</a>, <code>evidence/fastecpp-01/</code>.</p>
+</section>
 </main>
 <footer>Numerion · <a href="index.html">Home</a> · <a href="reference.html">Reference</a> · <a href="working-examples.html">Working examples</a></footer>
 </body>
